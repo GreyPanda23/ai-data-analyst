@@ -1,0 +1,31 @@
+# CLAUDE.md
+
+AI Data Analyst: takes raw CSV/Excel business data and produces data-quality checks, analysis, charts and a report.
+This is a learning project (beginner–intermediate), so keep the code simple and readable and explain design choices.
+
+## Hard constraints
+- **The LLM never calculates.** Every number comes from pandas or SQL. The LLM writes code and prose from computed facts.
+- **Never run LLM-written Python.** Show it and let the user download it. LLM-written SQL may run, but only read-only, on an in-memory copy.
+- **No paid APIs and no Anthropic API key.** Use free OpenRouter models; the key is in git-ignored `.env`.
+- Never print, log or commit the contents of `.env`.
+- The user's own files live in `data/` (git-ignored). Never commit them. `samples/` is fictional and is committed.
+- Never change the user's data silently: report each problem and every fix applied. An outlier isn't automatically a mistake.
+- Target machine: Apple M1, 8 GB RAM.
+- Work one phase at a time. Wait for the user's go-ahead before starting the next.
+
+## Conventions
+- Python 3.12, venv at `.venv/`. Run things with `.venv/bin/python` / `.venv/bin/pytest`.
+- All settings live in `config.py`. Modules in `analyst/` hold the logic; `app.py` is UI only.
+- Short docstrings plus comments that explain *why*. Type hints on public functions.
+- Unit tests must not need the internet or an API key.
+- `samples/answer_key.json` is the truth for tests and evals. Code in `analyst/` must never read it.
+- Don't edit files in `samples/` by hand: change `scripts/make_sample_data.py` and re-run it.
+
+## Commands
+- Install: `.venv/bin/pip install -r requirements.txt`
+- Test: `.venv/bin/pytest`
+- Recreate sample data: `.venv/bin/python scripts/make_sample_data.py`
+
+## Build phases
+0. Setup and sample data (done) · 1. Load + data quality · 2. EDA + charts · 3. AI layer (SQL/Python) ·
+4. Insights + Word report · 5. Streamlit app · 6. Testing, eval, deployment

@@ -1,0 +1,1216 @@
+order_id,order_date,region,customer,sales_rep,product,category,units,unit_price,discount_pct,delivery_days,rating,revenue,currency
+ORD-00001,2024-01-02,KSA,Customer 046,Mei Tan,Standing Desk,Furniture,7,1600.0,10,10,2,10080.0,AED
+ORD-00002,02 Jan 2024,UAE,Customer 022,Omar Siddiqui,Filing Cabinet,Furniture,7,700.0,0,7,3,4900.0,AED
+ORD-00003,2024-01-03,UAE,Customer 005,Daniel Costa,Monitor 27in,Electronics,14,900.0,5,4,5,11970.0,AED
+ORD-00004,2024-01-03,UAE,Customer 047,Layla Haddad,Office Chair,Furniture,13,450.0,5,3,5,5557.5,AED
+ORD-00005,2024-01-04,KSA,Customer 023,Layla Haddad,Standing Desk,Furniture,9,1600.0,15,10,3,12240.0,AED
+ORD-00006,2024-01-04,ksa,Customer 047,Daniel Costa,Paper Box,Supplies,59,85.0,0,10,3,5015.0,AED
+ORD-00007,2024-01-05,KSA,Customer 052,Priya Menon,Standing Desk,Furniture,7,1600.0,20,8,4,8960.0,AED
+ORD-00008,2024-01-05,UAE,Customer 001,Mei Tan,Standing Desk,Furniture,6,1600.0,5,6,4,9120.0,AED
+ORD-00009,2024-01-06,UAE,Customer 037,Layla Haddad,Standing Desk,Furniture,4,1600.0,0,2,5,6400.0,AED
+ORD-00010,2024-01-07,UAE,Customer 005,Priya Menon,Laser Printer,Electronics,5,1200.0,0,5,4,6000.0,AED
+ORD-00011,09/01/2024,KSA,Customer 060,Daniel Costa,Monitor 27in,Electronics,15,900.0,5,10,3,12825.0,AED
+ORD-00012,2024-01-10,KSA,Customer 021,Layla Haddad,Laser Printer,Electronics,4,1200.0,10,11,3,4320.0,AED
+ORD-00013,2024-01-10,UAE,Customer 047,Layla Haddad,Paper Box,Supplies,42,85.0,0,3,5,3570.0,AED
+ORD-00014,11/01/2024,KSA,Customer 052,Layla Haddad,Paper Box,Supplies,69,85.0,5,6,4,5571.75,AED
+ORD-00015,2024-01-11,Qatar,Customer 034,Mei Tan,Office Chair,Furniture,18,450.0,5,7,3,7695.0,AED
+ORD-00016,2024-01-12,KSA,Customer 040,Layla Haddad,Toner Cartridge,Supplies,25,260.0,15,11,2,5525.0,AED
+ORD-00017,2024-01-13,Oman,Customer 033,Layla Haddad,Toner Cartridge,Supplies,16,260.0,0,7,4,4160.0,AED
+ORD-00018,2024-01-13,KSA,Customer 038,Omar Siddiqui,Toner Cartridge,Supplies,32,260.0,15,6,,7072.0,AED
+ORD-00019,2024-01-14,KSA,Customer 061,Daniel Costa,Paper Box,Supplies,56,85.0,10,10,2,4284.0,AED
+ORD-00020,15/01/2024,KSA,Customer 032,Omar Siddiqui,Filing Cabinet,Furniture,4,700.0,0,9,3,2800.0,AED
+ORD-00021,2024-01-15,UAE,Customer 070,Priya Menon,Paper Box,Supplies,119,85.0,15,7,4,8597.75,AED
+ORD-00022,2024-01-15,UAE,Customer 049,Priya Menon,Laser Printer,Electronics,3,1200.0,5,3,,3420.0,AED
+ORD-00023,2024-01-17,UAE,Customer 037,Daniel Costa,Laser Printer,Electronics,8,1200.0,15,4,,8160.0,AED
+ORD-00024,17 Jan 2024,UAE,Customer 009,Daniel Costa,Paper Box,Supplies,77,85.0,10,3,4,5890.5,AED
+ORD-00025,2024-01-18,KSA,Customer 047,Layla Haddad,Monitor 27in,Electronics,14,900.0,0,11,3,12600.0,AED
+ORD-00026,2024-01-20,Oman,Customer 057,Omar Siddiqui,Standing Desk,Furniture,3,1600.0,0,4,5,4800.0,AED
+ORD-00027,2024-01-21,ksa,Customer 054,Layla Haddad,Standing Desk,Furniture,7,1600.0,15,8,3,9520.0,AED
+ORD-00028,2024-01-22,UAE,Customer 048,Daniel Costa,Laser Printer,Electronics,8,1200.0,10,7,3,8640.0,AED
+ORD-00029,2024-01-23,UAE,Customer 002,Layla Haddad,Paper Box,Supplies,79,85.0,10,5,4,6043.5,AED
+ORD-00030,2024-01-26,KSA,Customer 053,Mei Tan,Standing Desk,Furniture,3,1600.0,0,8,3,4800.0,AED
+ORD-00031,2024-01-27,KSA,Customer 075,Priya Menon,Paper Box,Supplies,55,85.0,0,6,5,4675.0,AED
+ORD-00032,2024-01-28,Oman,Customer 052,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,0,2,5,6000.0,AED
+ORD-00033,2024-02-01,UAE,Customer 021,Layla Haddad,Monitor 27in,Electronics,9,900.0,10,4,4,7290.0,AED
+ORD-00034,2024-02-01,UAE,Customer 021,Layla Haddad,Laser Printer,Electronics,4,1200.0,0,4,,4800.0,AED
+ORD-00035,2024-02-02,KSA,Customer 020,Daniel Costa,Paper Box,Supplies,42,85.0,0,11,3,3570.0,AED
+ORD-00036,2024-02-03,KSA,Customer 030,Layla Haddad,Toner Cartridge,Supplies,26,260.0,10,11,3,6084.0,AED
+ORD-00037,2024-02-03,KSA,,Layla Haddad,Monitor 27in,Electronics,9,900.0,5,6,3,7695.0,AED
+ORD-00038,2024-02-04,UAE,Customer 001,Omar Siddiqui,Paper Box,Supplies,69,85.0,0,3,5,5865.0,AED
+ORD-00039,2024-02-04,UAE,Customer 036,Daniel Costa,Laser Printer,Electronics,5,1200.0,0,5,5,6000.0,AED
+ORD-00040,2024-02-04,Oman,Customer 020,Mei Tan,Standing Desk,Furniture,10,1600.0,10,6,4,14400.0,AED
+ORD-00041,2024-02-04,KSA,Customer 073,Mei Tan,Laser Printer,Electronics,4,1200.0,0,7,4,4800.0,AED
+ORD-00042,2024-02-06,KSA,Customer 016,Daniel Costa,Monitor 27in,Electronics,12,900.0,0,7,5,10800.0,AED
+ORD-00043,2024-02-06,KSA,Customer 075,Layla Haddad,Office Chair,Furniture,7,450.0,0,7,3,3150.0,AED
+ORD-00044,2024-02-09,uae,Customer 059,Omar Siddiqui,Monitor 27in,Electronics,14,900.0,20,4,5,10080.0,AED
+ORD-00045,2024-02-10,UAE,Customer 032,Mei Tan,Office Chair,Furniture,9,450.0,0,2,5,4050.0,AED
+ORD-00046,2024-02-11,UAE,Customer 034,Daniel Costa,Monitor 27in,Electronics,9,900.0,5,7,4,7695.0,AED
+ORD-00047,2024-02-12,KSA,Customer 071,Mei Tan,Paper Box,Supplies,99,85.0,10,9,2,7573.5,AED
+ORD-00048,2024-02-12,UAE,Customer 024,N/A,Laser Printer,Electronics,4,1200.0,0,3,5,4800.0,AED
+ORD-00049,2024-02-12,KSA,Customer 031,Mei Tan,Toner Cartridge,Supplies,30,260.0,10,11,2,7020.0,AED
+ORD-00050,2024-02-15,UAE,Customer 054,Omar Siddiqui,Standing Desk,Furniture,7,1600.0,0,2,5,11200.0,AED
+ORD-00051,2052-06-15,UAE,Customer 061,Priya Menon,Monitor 27in,Electronics,11,900.0,0,2,5,9900.0,AED
+ORD-00052,2024-02-16,UAE,Customer 001,Daniel Costa,Filing Cabinet,Furniture,7,700.0,0,3,4,4900.0,AED
+ORD-00053,2024-02-16,Qatar,Customer 035,Layla Haddad,Paper Box,Supplies,93,85.0,10,2,5,7114.5,AED
+ORD-00054,2024-02-17,KSA,Customer 029,Omar Siddiqui,Paper Box,Supplies,44,85.0,0,8,4,3740.0,AED
+ORD-00055,2024-02-17,KSA,Customer 035,Mei Tan,Office Chair,Furniture,10,450.0,5,10,3,4275.0,AED
+ORD-00056,2024-02-17,UAE,Customer 044,Priya Menon,Standing Desk,Furniture,7,1600.0,5,2,4,10640.0,AED
+ORD-00057,2024-02-18,UAE,Customer 004,Omar Siddiqui,Filing Cabinet,Furniture,7,700.0,0,2,5,4900.0,AED
+ORD-00058,2024-02-19,KSA,Customer 053,Layla Haddad,Filing Cabinet,Furniture,8,700.0,0,7,4,5600.0,AED
+ORD-00059,2024-02-19,KSA,Customer 078,Priya Menon,Standing Desk,Furniture,4,1600.0,5,9,3,6080.0,AED
+ORD-00060,2024-02-20,UAE,Customer 004,Priya Menon,Laser Printer,Electronics,5,1200.0,0,2,5,6000.0,AED
+ORD-00061,2024-02-20,Qatar,Customer 057,Daniel Costa,Paper Box,Supplies,63,85.0,0,4,4,5355.0,AED
+ORD-00062,2024-02-20,UAE,Customer 060,Daniel Costa,Monitor 27in,Electronics,12,900.0,0,6,4,10800.0,AED
+ORD-00063,21/02/2024,KSA,Customer 080,Layla Haddad,Filing Cabinet,Furniture,5,700.0,0,9,4,3500.0,AED
+ORD-00064,2024-02-21,UAE,Customer 069,Omar Siddiqui,Filing Cabinet,Furniture,7,700.0,10,7,5,4410.0,AED
+ORD-00065,22/02/2024,UAE,Customer 021,Mei Tan,Paper Box,Supplies,84,85.0,10,2,5,6426.0,AED
+ORD-00066,2024-02-23,UAE,Customer 017,Daniel Costa,Filing Cabinet,Furniture,5,700.0,0,5,4,3500.0,AED
+ORD-00067,2024-02-23,UAE,Customer 060,Omar Siddiqui,Toner Cartridge,Supplies,15,260.0,5,2,,3705.0,AED
+ORD-00068,2024-02-23,UAE,Customer 061,Daniel Costa,Paper Box,Supplies,92,85.0,150,5,4,6647.0,AED
+ORD-00069,2024-02-26,UAE,,Mei Tan,Monitor 27in,Electronics,10,900.0,5,2,5,8550.0,AED
+ORD-00070,2024-02-26,KSA,Customer 026,Layla Haddad,Office Chair,Furniture,12,450.0,0,8,3,5400.0,AED
+ORD-00071,2024-02-27,UAE,,Omar Siddiqui,Office Chair,Furniture,19,450.0,10,7,4,7695.0,AED
+ORD-00072,27/02/2024,KSA,Customer 054,Layla Haddad,Office Chair,Furniture,20,450.0,5,6,4,8550.0,AED
+ORD-00073,2024-02-28,Oman,Customer 059,Layla Haddad,Laser Printer,Electronics,4,1200.0,10,2,5,4320.0,AED
+ORD-00074,2024-03-02, Oman,Customer 001,Mei Tan,Office Chair,Furniture,16,450.0,0,6,4,7200.0,AED
+ORD-00075,2024-03-02,UAE,Customer 053,Priya Menon,Filing Cabinet,Furniture,4,700.0,0,5,4,2800.0,AED
+ORD-00076,2024-03-03,UAE,Customer 018,Priya Menon,Paper Box,Supplies,84,85.0,0,5,5,7140.0,AED
+ORD-00077,2024-03-03,UAE,Customer 078,Daniel Costa,Filing Cabinet,Furniture,9,700.0,5,6,4,5985.0,AED
+ORD-00078,2024-03-04,KSA,Customer 030,Layla Haddad,Office Chair,Furniture,14,450.0,15,6,4,5355.0,AED
+ORD-00079,2024-03-05,Oman,Customer 034,Layla Haddad,Laser Printer,Electronics,6,1200.0,0,3,4,7200.0,AED
+ORD-00080,2024-03-07,UAE,Customer 043,Omar Siddiqui,Paper Box,Supplies,79,85.0,5,2,5,6379.25,AED
+ORD-00081,2024-03-08,UAE,Customer 035,Mei Tan,Monitor 27in,Electronics,8,900.0,5,7,3,6840.0,AED
+ORD-00082,2024-03-08,Oman,Customer 024,Omar Siddiqui,Standing Desk,Furniture,5,1600.0,10,5,3,7200.0,AED
+ORD-00083,2024-03-09,KSA ,Customer 027,Daniel Costa,Office Chair,Furniture,14,450.0,10,9,3,5670.0,AED
+ORD-00084,2024-03-09,UAE,Customer 002,Omar Siddiqui,Laser Printer,Electronics,4,1200.0,5,4,5,4560.0,AED
+ORD-00085,2024-03-10,Oman,Customer 060,Layla Haddad,Filing Cabinet,Furniture,7,700.0,0,6,3,4900.0,AED
+ORD-00085,2024-03-10,Oman,Customer 060,Layla Haddad,Filing Cabinet,Furniture,7,700.0,0,6,3,4900.0,AED
+ORD-00086,2024-03-10,KSA,Customer 065,Priya Menon,Laser Printer,Electronics,4,"AED 1,200.00",0,8,3,4800.0,AED
+ORD-00087,2024-03-11,Qatar,Customer 074,Priya Menon,Toner Cartridge,Supplies,13,260.0,0,5,5,3380.0,AED
+ORD-00088,2024-03-12,UAE,Customer 053,Priya Menon,Laser Printer,Electronics,3,1200.0,5,6,4,3420.0,AED
+ORD-00089,2024-03-14,Qatar,Customer 047,Layla Haddad,Laser Printer,Electronics,3,1200.0,0,4,4,3600.0,AED
+ORD-00090,2024-03-15,KSA,Customer 036,Daniel Costa,Filing Cabinet,Furniture,5,700.0,5,6,4,3325.0,AED
+ORD-00091,2024-03-22,oman,Customer 037,Priya Menon,Monitor 27in,Electronics,20,900.0,15,5,4,15300.0,AED
+ORD-00092,2024-03-22,UAE,Customer 012,Mei Tan,Standing Desk,Furniture,5,1600.0,5,3,5,7600.0,AED
+ORD-00093,2024-03-24,oman,Customer 017,Mei Tan,Paper Box,Supplies,78,85.0,10,5,4,5967.0,AED
+ORD-00094,2024-03-27,KSA,Customer 043,Layla Haddad,Standing Desk,Furniture,10,1600.0,10,10,4,14400.0,AED
+ORD-00095,2024-04-01,U.A.E.,Customer 036,Priya Menon,Paper Box,Supplies,80,85.0,10,6,5,6120.0,AED
+ORD-00096,2024-04-02,UAE,Customer 068,Priya Menon,Laser Printer,Electronics,4,1200.0,15,2,5,4080.0,AED
+ORD-00097,2024-04-02,UAE,Customer 031,Priya Menon,Toner Cartridge,Supplies,25,260.0,10,7,4,5850.0,AED
+ORD-00098,2024-04-03,KSA,Customer 018,Priya Menon,Laser Printer,Electronics,5,1200.0,20,8,4,4800.0,AED
+ORD-00099,2024-04-04,U.A.E.,Customer 031,Mei Tan,Office Chair,Furniture,12,450.0,0,5,5,5400.0,AED
+ORD-00100,2024-04-05,KSA,Customer 010,Daniel Costa,Standing Desk,Furniture,9,1600.0,10,6,4,12960.0,AED
+ORD-00101,2024-04-05,KSA,Customer 027,Daniel Costa,Office Chair,Furniture,9,450.0,0,7,4,4050.0,AED
+ORD-00102,2024-04-06,KSA,Customer 015,Mei Tan,Paper Box,Supplies,140,85.0,20,9,3,9520.0,AED
+ORD-00103,2024-04-06,Qatar,Customer 024,Mei Tan,Filing Cabinet,Furniture,9,700.0,10,6,4,5670.0,AED
+ORD-00104,2024-04-07,KSA,Customer 041,Priya Menon,Monitor 27in,Electronics,11,900.0,0,10,2,9900.0,AED
+ORD-00105,2024-04-07,KSA,Customer 061,Daniel Costa,Office Chair,Furniture,15,450.0,20,6,4,5400.0,AED
+ORD-00106,2024-04-07,UAE,Customer 016,Layla Haddad,Standing Desk,Furniture,4,1600.0,5,4,4,6080.0,AED
+ORD-00107,2024-04-08,UAE,Customer 058,Priya Menon,Toner Cartridge,Supplies,21,260.0,0,4,4,5460.0,AED
+ORD-00108,2024-04-08,UAE,Customer 030,Layla Haddad,Laser Printer,Electronics,5,1200.0,10,2,4,5400.0,AED
+ORD-00109,2024-04-08,KSA,Customer 018,Layla Haddad,Monitor 27in,Electronics,10,900.0,0,11,3,9000.0,AED
+ORD-00110,2024-04-08,UAE,Customer 022,Daniel Costa,Paper Box,Supplies,49,85.0,0,4,5,4165.0,AED
+ORD-00111,2024-04-09,KSA,Customer 075,Layla Haddad,Paper Box,Supplies,58,85.0,0,11,3,4930.0,AED
+ORD-00112,2024-04-09,UAE,Customer 003,Daniel Costa,Laser Printer,Electronics,4,1200.0,0,7,3,4800.0,AED
+ORD-00113,2024-04-09,Oman,Customer 067,Layla Haddad,Toner Cartridge,Supplies,32,260.0,15,5,4,7072.0,AED
+ORD-00114,2024-04-11,Qatar,Customer 011,Priya Menon,Standing Desk,Furniture,4,1600.0,5,5,4,6080.0,AED
+ORD-00115,2024-04-12,UAE,Customer 041,Mei Tan,Laser Printer,Electronics,3,1200.0,5,5,3,3420.0,AED
+ORD-00116,2024-04-12,KSA,Customer 061,Daniel Costa,Standing Desk,Furniture,7,1600.0,5,7,4,10640.0,AED
+ORD-00117,2024-04-15,UAE,Customer 023,Layla Haddad,Standing Desk,Furniture,6,1600.0,10,7,4,8640.0,AED
+ORD-00118,2024-04-16,Qatar,Customer 063,Priya Menon,Paper Box,Supplies,69,85.0,15,2,5,6730.09,AED
+ORD-00119,2024-04-17,UAE,,Priya Menon,Standing Desk,Furniture,7,1600.0,0,4,4,11200.0,AED
+ORD-00120,2024-04-17,UAE,Customer 052,Daniel Costa,Monitor 27in,Electronics,13,900.0,0,4,4,11700.0,AED
+ORD-00121,2024-04-18,Oman,Customer 032,Omar Siddiqui,Paper Box,Supplies,81,85.0,10,7,4,6196.5,AED
+ORD-00122,2024-04-18,KSA,Customer 031,Mei Tan,Filing Cabinet,Furniture,4,700.0,0,8,4,2800.0,AED
+ORD-00123,2024-04-18,UAE,Customer 045,Priya Menon,Standing Desk,Furniture,4,1600.0,0,3,4,6400.0,AED
+ORD-00124,2024-04-18,KSA,Customer 026,Omar Siddiqui,Standing Desk,Furniture,8,1600.0,20,9,,10240.0,AED
+ORD-00125,2024-04-19,KSA,Customer 003,Layla Haddad,Toner Cartridge,Supplies,26,260.0,15,8,4,5746.0,AED
+ORD-00126,19/04/2024,KSA,Customer 080,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,0,9,3,6000.0,AED
+ORD-00127,2024-04-19,KSA,Customer 009,Priya Menon,Office Chair,Furniture,14,450.0,20,10,,5040.0,AED
+ORD-00128,2024-04-19,KSA,Customer 003,Layla Haddad,Laser Printer,Electronics,5,1200.0,20,9,3,4800.0,AED
+ORD-00129,2024-04-19,Oman,Customer 046,Layla Haddad,Laser Printer,Electronics,4,1200.0,10,3,5,4320.0,AED
+ORD-00130,2024-04-19,Oman,Customer 033,Daniel Costa,Laser Printer,Electronics,7,1200.0,10,6,4,7560.0,AED
+ORD-00131,2024-04-19,UAE,Customer 024,Priya Menon,Filing Cabinet,Furniture,5,700.0,5,3,4,3325.0,AED
+ORD-00132,2024-04-20,Qatar,Customer 033,Priya Menon,Laser Printer,Electronics,5,1200.0,10,2,5,5400.0,AED
+ORD-00133,2024-04-21,UAE,Customer 036,Priya Menon,Toner Cartridge,Supplies,35,260.0,10,6,4,8190.0,AED
+ORD-00134,2024-04-21,UAE,Customer 076,Layla Haddad,Toner Cartridge,Supplies,31,260.0,10,3,5,7254.0,AED
+ORD-00135,22/04/2024,UAE,Customer 076,Mei Tan,Filing Cabinet,Furniture,7,700.0,0,7,4,4900.0,AED
+ORD-00136,2024-04-23,KSA,Customer 073,Layla Haddad,Toner Cartridge,Supplies,22,260.0,0,10,3,5720.0,AED
+ORD-00137,2024-04-24,UAE,Customer 016,Omar Siddiqui,Office Chair,Furniture,11,450.0,0,3,,4950.0,AED
+ORD-00138,2024-04-25,Oman,Customer 014,Mei Tan,Office Chair,Furniture,10,450.0,5,4,4,4275.0,AED
+ORD-00139,2024-04-26,KSA,Customer 072,Layla Haddad,Filing Cabinet,Furniture,8,700.0,10,9,3,5040.0,AED
+ORD-00140,2024-04-26,Qatar,Customer 073,Priya Menon,Filing Cabinet,Furniture,8,700.0,5,5,,5320.0,AED
+ORD-00141,2024-04-28,KSA,Customer 035,Priya Menon,Laser Printer,Electronics,3,1200.0,0,8,,3600.0,AED
+ORD-00142,2024-04-28,Qatar,Customer 006,Daniel Costa,Standing Desk,Furniture,5,1600.0,10,3,4,7200.0,AED
+ORD-00143,2024-04-28,Oman,Customer 075,Mei Tan,Standing Desk,Furniture,5,1600.0,15,2,5,6800.0,AED
+ORD-00144,2024-04-28,KSA,Customer 006,Mei Tan,Paper Box,Supplies,105,85.0,10,11,3,8032.5,AED
+ORD-00145,2024-04-28,KSA,Customer 057,Omar Siddiqui,Filing Cabinet,Furniture,10,700.0,5,7,2,6650.0,AED
+ORD-00146,2024-05-01,Oman,Customer 017,Mei Tan,Filing Cabinet,Furniture,11,700.0,20,5,,6160.0,AED
+ORD-00147,2024-05-01,Oman,Customer 073,Mei Tan,Filing Cabinet,Furniture,8,AED 700.00,15,3,4,4760.0,AED
+ORD-00148,2024-05-01,UAE,Customer 024,Daniel Costa,Office Chair,Furniture,15,450.0,0,3,5,6750.0,AED
+ORD-00149,2024-05-02,Qatar,Customer 026,Daniel Costa,Paper Box,Supplies,126,85.0,15,2,5,9103.5,AED
+ORD-00150,2024-05-02,Oman,Customer 062,Layla Haddad,Filing Cabinet,Furniture,10,700.0,15,3,4,5950.0,AED
+ORD-00151,2024-05-02,Oman,Customer 033,Omar Siddiqui,Paper Box,Supplies,68,85.0,0,2,5,5780.0,AED
+ORD-00152,2024-05-02,KSA ,Customer 061,Daniel Costa,Office Chair,Furniture,15,450.0,0,11,3,6750.0,AED
+ORD-00153,2024-05-03,Oman,Customer 016,Omar Siddiqui,Laser Printer,Electronics,3,1200.0,0,2,4,3600.0,AED
+ORD-00154,2024-05-04,UAE,Customer 026,Priya Menon,Laser Printer,Electronics,5,1200.0,20,5,4,4800.0,AED
+ORD-00155,2024-05-05,UAE,Customer 014,Daniel Costa,Filing Cabinet,Furniture,9,AED 700.00,5,3,5,5985.0,AED
+ORD-00156,2024-05-05,UAE,Customer 005,Layla Haddad,Toner Cartridge,Supplies,28,260.0,5,3,4,6916.0,AED
+ORD-00157,2024-05-07,Oman,Customer 061,Omar Siddiqui,Paper Box,Supplies,51,85.0,0,3,5,4335.0,AED
+ORD-00158,07 May 2024,KSA,Customer 055,Omar Siddiqui,Standing Desk,Furniture,5,1600.0,0,9,4,8000.0,AED
+ORD-00159,2024-05-07,UAE,Customer 080,Omar Siddiqui,Laser Printer,Electronics,3,1200.0,0,2,5,3600.0,AED
+ORD-00160,2024-05-08,KSA,Customer 043,Priya Menon,Paper Box,Supplies,68,85.0,15,9,4,4913.0,AED
+ORD-00161,2024-05-08,KSA,Customer 033,Mei Tan,Office Chair,Furniture,23,450.0,10,8,3,9315.0,AED
+ORD-00162,2024-05-08,KSA,Customer 041,Daniel Costa,Monitor 27in,Electronics,7,900.0,0,11,3,6300.0,AED
+ORD-00162,2024-05-08,KSA,Customer 041,Daniel Costa,Monitor 27in,Electronics,8,900.0,0,11,3,7200.0,AED
+ORD-00163,2024-05-09,UAE,Customer 049,Daniel Costa,Office Chair,Furniture,8,450.0,0,4,5,3600.0,AED
+ORD-00164,2024-05-12,KSA,Customer 061,Layla Haddad,Toner Cartridge,Supplies,33,260.0,5,7,4,8151.0,AED
+ORD-00165,2024-05-12,Qatar,Customer 068,Omar Siddiqui,Monitor 27in,Electronics,9,900.0,0,2,5,8100.0,AED
+ORD-00166,2024-05-12,Qatar,Customer 002,Layla Haddad,Laser Printer,Electronics,4,1200.0,0,6,4,4800.0,AED
+ORD-00167,12 May 2024,UAE,Customer 076,Layla Haddad,Standing Desk,Furniture,3,1600.0,0,3,4,4800.0,AED
+ORD-00168,2024-05-12,Qatar,Customer 074,Layla Haddad,Office Chair,Furniture,14,450.0,5,4,4,5985.0,AED
+ORD-00169,2024-05-12,Oman,Customer 051,Priya Menon,Office Chair,Furniture,15,450.0,5,4,4,6412.5,AED
+ORD-00170,2024-05-13,UAE,Customer 016,Mei Tan,Laser Printer,Electronics,5,120000.0,0,5,5,6000.0,AED
+ORD-00171,2024-05-13,KSA,Customer 067,Layla Haddad,Toner Cartridge,Supplies,23,260.0,5,9,4,5681.0,AED
+ORD-00172,2024-05-13,Oman,Customer 033,Priya Menon,Toner Cartridge,Supplies,26,260.0,5,6,,6422.0,AED
+ORD-00173,2024-05-13,UAE,Customer 063,Mei Tan,Paper Box,Supplies,60,85.0,15,3,4,4335.0,AED
+ORD-00174,2024-05-14,UAE,Customer 073,Mei Tan,Filing Cabinet,Furniture,13,700.0,15,7,4,7735.0,AED
+ORD-00175,2024-05-14,Oman,Customer 017,Omar Siddiqui,Standing Desk,Furniture,7,1600.0,0,2,5,11200.0,AED
+ORD-00176,2024-05-14,UAE,,Mei Tan,Laser Printer,Electronics,5,1200.0,0,3,5,6000.0,AED
+ORD-00177,2024-05-16,Oman,Customer 001,Daniel Costa,Monitor 27in,Electronics,8,900.0,5,6,3,6840.0,AED
+ORD-00178,2024-05-17,UAE,Customer 019,Layla Haddad,Laser Printer,Electronics,5,1200.0,20,6,5,4800.0,AED
+ORD-00179,2024-05-17,Oman,Customer 024,Daniel Costa,Filing Cabinet,Furniture,8,700.0,5,4,5,5320.0,AED
+ORD-00180,2024-05-18,UAE,Customer 021,Mei Tan,Laser Printer,Electronics,3,1200.0,0,7,3,3600.0,AED
+ORD-00181,2024-05-19,Oman,Customer 023,Priya Menon,Toner Cartridge,Supplies,13,260.0,0,3,4,3380.0,AED
+ORD-00182,2024-05-20,UAE,Customer 004,Omar Siddiqui,Office Chair,Furniture,12,450.0,0,7,4,5400.0,AED
+ORD-00183,2024-05-20,UAE,Customer 053,Daniel Costa,Office Chair,Furniture,13,450.0,0,3,5,5850.0,AED
+ORD-00184,2024-05-21,UAE,Customer 050,Mei Tan,Office Chair,Furniture,15,AED 450.00,15,5,3,5737.5,AED
+ORD-00185,2024-05-21,KSA,Customer 018,Omar Siddiqui,Laser Printer,Electronics,6,1200.0,5,11,3,6840.0,AED
+ORD-00186,2024-05-21,KSA,Customer 058,Priya Menon,Paper Box,Supplies,52,85.0,0,11,4,4420.0,AED
+ORD-00187,2024-05-21,United Arab Emirates,Customer 054,Layla Haddad,Standing Desk,Furniture,3,1600.0,0,4,4,4800.0,AED
+ORD-00188,2024-05-21,Qatar,Customer 034,Priya Menon,Office Chair,Furniture,13,450.0,0,5,4,5850.0,AED
+ORD-00189,2024-05-22,Oman,Customer 066,Omar Siddiqui,Office Chair,Furniture,28,450.0,20,7,3,10080.0,AED
+ORD-00190,2024-05-22,KSA,Customer 064,Daniel Costa,Monitor 27in,Electronics,16,900.0,10,7,3,12960.0,AED
+ORD-00191,2024-05-23,UAE,Customer 007,Omar Siddiqui,Paper Box,Supplies,108,85.0,10,7,4,8262.0,AED
+ORD-00192,2024-05-24,KSA,Customer 057,Priya Menon,Monitor 27in,Electronics,12,900.0,0,9,4,10800.0,AED
+ORD-00193,2024-05-24,KSA,Customer 008,Mei Tan,Laser Printer,Electronics,8,1200.0,15,8,2,8160.0,AED
+ORD-00194,2024-05-25,Qatar,Customer 075,Layla Haddad,Standing Desk,Furniture,5,1600.0,0,5,3,8000.0,AED
+ORD-00195,26/05/2024,KSA,Customer 045,Mei Tan,Monitor 27in,Electronics,13,900.0,0,6,4,11700.0,AED
+ORD-00196,2024-05-26,KSA,,Priya Menon,Toner Cartridge,Supplies,27,260.0,5,7,3,6669.0,AED
+ORD-00197,2024-05-26,Qatar,Customer 066,Daniel Costa,Standing Desk,Furniture,7,1600.0,15,5,4,9520.0,AED
+ORD-00198,2024-05-26,UAE,Customer 044,Daniel Costa,Toner Cartridge,Supplies,45,260.0,20,7,4,9360.0,AED
+ORD-00199,2024-06-01,Oman,Customer 008,Priya Menon,Laser Printer,Electronics,7,1200.0,20,4,5,6720.0,AED
+ORD-00200,2024-06-02, Oman,Customer 008,Priya Menon,Standing Desk,Furniture,4,1600.0,0,4,4,6400.0,AED
+ORD-00201,2024-06-02,Oman,Customer 058,Daniel Costa,Monitor 27in,Electronics,14,900.0,10,7,3,11340.0,AED
+ORD-00202,2024-06-02,KSA,Customer 057,Omar Siddiqui,Toner Cartridge,Supplies,26,260.0,0,9,,6760.0,AED
+ORD-00203,2024-06-02,UAE,Customer 046,Daniel Costa,Office Chair,Furniture,9,450.0,0,4,4,4050.0,AED
+ORD-00204,2024-06-03,KSA,Customer 027,Daniel Costa,Filing Cabinet,Furniture,5,700.0,0,9,2,3500.0,AED
+ORD-00205,2024-06-04,UAE,Customer 023,Priya Menon,Laser Printer,Electronics,4,1200.0,10,2,5,4320.0,AED
+ORD-00206,04 Jun 2024,UAE,Customer 002,Daniel Costa,Office Chair,Furniture,16,450.0,5,2,5,6840.0,AED
+ORD-00207,2024-06-04,UAE,,Omar Siddiqui,Paper Box,Supplies,72,85.0,0,3,5,6120.0,AED
+ORD-00208,2024-06-05,KSA ,Customer 052,Layla Haddad,Toner Cartridge,Supplies,36,260.0,15,11,2,7956.0,AED
+ORD-00209,2024-06-06,KSA,Customer 035,Omar Siddiqui,Laser Printer,Electronics,6,1200.0,5,9,3,6840.0,AED
+ORD-00210,2024-06-06,KSA,Customer 048,Daniel Costa,Standing Desk,Furniture,9,1600.0,15,11,,12240.0,AED
+ORD-00211,2024-06-06,Qatar,Customer 057,Priya Menon,Laser Printer,Electronics,5,1200.0,20,3,5,4800.0,AED
+ORD-00212,2024-06-08,UAE,Customer 043,Priya Menon,Monitor 27in,Electronics,14,900.0,0,2,5,12600.0,AED
+ORD-00213,2024-06-09,Oman,Customer 055,Mei Tan,Office Chair,Furniture,23,450.0,10,5,4,9315.0,AED
+ORD-00214,2024-06-09,UAE,Customer 070,Priya Menon,Paper Box,Supplies,83,85.0,5,3,5,6702.25,AED
+ORD-00215,2024-06-09,UAE,Customer 047,Priya Menon,Filing Cabinet,Furniture,12,700.0,20,4,4,6720.0,AED
+ORD-00216,2024-06-10,KSA,Customer 038,Mei Tan,Paper Box,Supplies,82,85.0,0,7,4,6970.0,AED
+ORD-00217,2024-06-10,U.A.E.,Customer 049,Daniel Costa,Standing Desk,Furniture,5,1600.0,5,7,4,7600.0,AED
+ORD-00218,12/06/2024,UAE,Customer 017,Priya Menon,Toner Cartridge,Supplies,15,260.0,0,3,5,3900.0,AED
+ORD-00219,2024-06-13,Oman,Customer 063,Layla Haddad,Office Chair,Furniture,13,450.0,5,6,4,5557.5,AED
+ORD-00220,15/06/2024,KSA,Customer 024,Daniel Costa,Monitor 27in,Electronics,17,900.0,15,6,5,13005.0,AED
+ORD-00221,2024-06-15,UAE,Customer 018,Omar Siddiqui,Toner Cartridge,Supplies,32,260.0,10,6,4,7488.0,AED
+ORD-00222,2024-06-15,Qatar,Customer 045,Priya Menon,Office Chair,Furniture,22,450.0,15,6,4,8415.0,AED
+ORD-00223,2024-06-15,UAE,Customer 058,Layla Haddad,Laser Printer,Electronics,4,1200.0,0,7,3,4800.0,AED
+ORD-00224,2024-06-15,KSA,Customer 065,Omar Siddiqui,Monitor 27in,Electronics,15,900.0,15,11,3,11475.0,AED
+ORD-00225,2024-06-17,UAE,Customer 075,Daniel Costa,Laser Printer,Electronics,5,1200.0,0,5,5,6000.0,AED
+ORD-00226,2024-06-17,UAE,Customer 058,Mei Tan,Filing Cabinet,Furniture,6,700.0,5,6,5,3990.0,AED
+ORD-00227,2024-06-17,UAE,Customer 075,Priya Menon,Standing Desk,Furniture,5,1600.0,10,4,5,7200.0,AED
+ORD-00228,2024-06-18,KSA,Customer 044,Omar Siddiqui,Laser Printer,Electronics,7,1200.0,15,10,3,7140.0,AED
+ORD-00229,2024-06-18,Qatar,Customer 005,Priya Menon,Laser Printer,Electronics,4,1200.0,0,5,5,4800.0,AED
+ORD-00230,2024-06-21,UAE,Customer 080,Mei Tan,Filing Cabinet,Furniture,5,700.0,0,6,4,3500.0,AED
+ORD-00231,2024-06-21,UAE,Customer 044,Daniel Costa,Laser Printer,Electronics,3,1200.0,0,4,4,3600.0,AED
+ORD-00232,2024-06-21,UAE,Customer 027,Layla Haddad,Office Chair,Furniture,10,450.0,5,6,4,4275.0,AED
+ORD-00233,2024-06-21,UAE,Customer 013,unknown,Laser Printer,Electronics,7,1200.0,20,5,4,6720.0,AED
+ORD-00234,2024-06-22,UAE,Customer 009,Daniel Costa,Paper Box,Supplies,82,85.0,0,3,4,6970.0,AED
+ORD-00235,2024-06-22,UAE,Customer 033,Layla Haddad,Paper Box,Supplies,74,85.0,0,5,4,6290.0,AED
+ORD-00236,2024-06-23,KSA,,Mei Tan,Paper Box,Supplies,111,85.0,15,8,2,8019.75,AED
+ORD-00237,2024-06-24,Oman,Customer 020,Omar Siddiqui,Office Chair,Furniture,18,450.0,15,7,4,6885.0,AED
+ORD-00238,2024-06-24,KSA,Customer 028,Omar Siddiqui,Filing Cabinet,Furniture,11,700.0,15,6,4,6545.0,AED
+ORD-00239,2024-06-24,U.A.E.,Customer 016,Daniel Costa,Paper Box,Supplies,79,85.0,5,3,5,6379.25,AED
+ORD-00240,2024-06-27,UAE,Customer 012,Omar Siddiqui,Standing Desk,Furniture,8,1600.0,5,5,5,12160.0,AED
+ORD-00241,2024-06-28,KSA,Customer 072,Omar Siddiqui,Paper Box,Supplies,900,85.0,0,9,3,76500.0,AED
+ORD-00242,2024-06-28,UAE,Customer 011,Omar Siddiqui,Office Chair,Furniture,10,450.0,0,6,4,4500.0,AED
+ORD-00243,2024-07-02,KSA,Customer 041,Daniel Costa,Filing Cabinet,Furniture,7,700.0,0,6,4,4900.0,AED
+ORD-00244,2024-07-02,UAE,Customer 017,Omar Siddiqui,Paper Box,Supplies,91,85.0,5,7,4,7348.25,AED
+ORD-00245,2024-07-03,Oman,Customer 026,Layla Haddad,Paper Box,Supplies,118,85.0,20,4,4,8024.0,AED
+ORD-00246,2024-07-03,United Arab Emirates,Customer 060,Daniel Costa,Filing Cabinet,Furniture,6,700.0,15,4,4,3570.0,AED
+ORD-00247,2024-07-04,UAE,Customer 026,Omar Siddiqui,Standing Desk,Furniture,5,1600.0,0,4,5,8000.0,AED
+ORD-00248,2024-07-04,Oman,Customer 041,Layla Haddad,Toner Cartridge,Supplies,14,260.0,0,7,3,3640.0,AED
+ORD-00249,2024-07-04,Qatar,Customer 068,Mei Tan,Standing Desk,Furniture,7,1600.0,15,4,,9520.0,AED
+ORD-00250,2024-07-05,UAE,Customer 071,Daniel Costa,Office Chair,Furniture,11,450.0,0,3,5,4950.0,AED
+ORD-00251,2024-07-06,Qatar,Customer 045,Daniel Costa,Office Chair,Furniture,20,450.0,15,7,4,7650.0,AED
+ORD-00252,2024-07-09,KSA,Customer 039,Daniel Costa,Paper Box,Supplies,38,85.0,0,8,4,3230.0,AED
+ORD-00253,2024-07-09,UAE,Customer 047,Daniel Costa,Standing Desk,Furniture,5,160000.0,5,5,4,7600.0,AED
+ORD-00254,2024-07-10,Qatar,Customer 057,Omar Siddiqui,Paper Box,Supplies,90,85.0,5,3,4,7267.5,AED
+ORD-00255,2024-07-10,KSA,Customer 048,Daniel Costa,Standing Desk,Furniture,9,1600.0,10,9,,12960.0,AED
+ORD-00256,2024-07-11,Qatar,,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,0,5,3,6000.0,AED
+ORD-00257,2024-07-11,UAE,Customer 024,Priya Menon,Office Chair,Furniture,11,450.0,5,4,3,4702.5,AED
+ORD-00257,2024-07-11,UAE,Customer 024,Priya Menon,Office Chair,Furniture,11,450.0,5,4,3,4702.5,AED
+ORD-00258,2024-07-12,KSA,Customer 035,Mei Tan,Office Chair,Furniture,22,450.0,20,11,2,7920.0,AED
+ORD-00259,2024-07-12,Qatar,Customer 013,Mei Tan,Standing Desk,Furniture,6,1600.0,0,7,4,9600.0,AED
+ORD-00260,2024-07-14,KSA,Customer 071,Omar Siddiqui,Toner Cartridge,Supplies,34,260.0,20,10,2,7072.0,AED
+ORD-00261,2024-07-15,UAE,Customer 003,Daniel Costa,Filing Cabinet,Furniture,9,700.0,15,3,5,5355.0,AED
+ORD-00262,2024-07-16,UAE,Customer 073,Daniel Costa,Filing Cabinet,Furniture,5,700.0,0,4,4,3500.0,AED
+ORD-00263,2024-07-16,KSA,Customer 006,Omar Siddiqui,Monitor 27in,Electronics,14,900.0,5,6,4,11970.0,AED
+ORD-00264,2024-07-17,UAE,Customer 060,Mei Tan,Monitor 27in,Electronics,21,900.0,20,3,5,15120.0,AED
+ORD-00265,2024-07-17,Qatar,Customer 029,Priya Menon,Toner Cartridge,Supplies,22,260.0,0,6,3,5720.0,AED
+ORD-00266,2024-07-18,uae,Customer 046,Layla Haddad,Monitor 27in,Electronics,9,900.0,5,4,4,7695.0,AED
+ORD-00267,2024-07-19,UAE,Customer 059,Mei Tan,Toner Cartridge,Supplies,26,260.0,10,2,5,6084.0,AED
+ORD-00268,2024-07-20,UAE,Customer 078,Priya Menon,Paper Box,Supplies,98,85.0,10,5,5,7497.0,AED
+ORD-00269,2024-07-20,KSA,Customer 052,Daniel Costa,Office Chair,Furniture,10,450.0,0,7,5,4500.0,AED
+ORD-00270,2024-07-21,UAE,Customer 014,Layla Haddad,Standing Desk,Furniture,5,1600.0,5,3,5,7600.0,AED
+ORD-00271,2024-07-24,UAE,Customer 022,Omar Siddiqui,Standing Desk,Furniture,4,1600.0,5,4,4,6080.0,AED
+ORD-00272,2024-07-25,UAE,Customer 057,Mei Tan,Paper Box,Supplies,50,85.0,0,5,,4250.0,AED
+ORD-00273,2024-07-26,KSA,Customer 007,Daniel Costa,Laser Printer,Electronics,3,1200.0,0,7,4,3600.0,AED
+ORD-00274,2024-07-26,UAE,Customer 057,Omar Siddiqui,Filing Cabinet,Furniture,6,700.0,0,2,5,4200.0,AED
+ORD-00275,2024-07-27,Oman,Customer 080,Layla Haddad,Laser Printer,Electronics,6,1200.0,5,7,3,6840.0,AED
+ORD-00276,2024-07-27,Oman,Customer 068,Priya Menon,Office Chair,Furniture,11,450.0,0,5,4,4950.0,AED
+ORD-00277,2024-07-28,UAE,Customer 005,Priya Menon,Monitor 27in,Electronics,10,900.0,10,6,,8100.0,AED
+ORD-00278,03/08/2024,UAE,Customer 052,Omar Siddiqui,Standing Desk,Furniture,3,1600.0,0,2,5,4800.0,AED
+ORD-00279,2024-08-03,Oman,Customer 033,Omar Siddiqui,Office Chair,Furniture,7,450.0,0,3,,3150.0,AED
+ORD-00280,2024-08-03,UAE,Customer 001,Priya Menon,Paper Box,Supplies,77,85.0,0,4,4,6545.0,AED
+ORD-00281,2024-08-05,KSA,Customer 043,Omar Siddiqui,Toner Cartridge,Supplies,21,260.0,0,8,3,5460.0,AED
+ORD-00282,2024-08-06,KSA,Customer 069,Priya Menon,Filing Cabinet,Furniture,5,700.0,5,8,3,3325.0,AED
+ORD-00283,2024-08-06,UAE,Customer 013,Layla Haddad,Paper Box,Supplies,85,85.0,5,2,4,6863.75,AED
+ORD-00284,2024-08-07,Oman,Customer 079,Omar Siddiqui,Toner Cartridge,Supplies,29,260.0,5,3,4,7163.0,AED
+ORD-00284,2024-08-07,Oman,Customer 079,Omar Siddiqui,Toner Cartridge,Supplies,29,260.0,5,3,4,7163.0,AED
+ORD-00285,2024-08-07,Qatar,Customer 061,Layla Haddad,Monitor 27in,Electronics,10,900.0,0,3,4,9000.0,AED
+ORD-00286,2024-08-07,UAE,Customer 050,Layla Haddad,Monitor 27in,Electronics,6,900.0,0,6,4,5400.0,AED
+ORD-00287,2024-08-07,Oman,Customer 057,Priya Menon,Toner Cartridge,Supplies,26,260.0,10,5,4,6084.0,AED
+ORD-00288,07/08/2024,UAE,Customer 080,Priya Menon,Office Chair,Furniture,20,450.0,5,4,4,8550.0,AED
+ORD-00289,2024-08-07,UAE,Customer 046,Daniel Costa,Standing Desk,Furniture,7,1600.0,0,7,3,11200.0,AED
+ORD-00290,2024-08-08,KSA,Customer 005,Mei Tan,Toner Cartridge,Supplies,44,260.0,20,8,3,9152.0,AED
+ORD-00291,2024-08-08,KSA,Customer 050,Daniel Costa,Laser Printer,Electronics,5,1200.0,0,11,2,6000.0,AED
+ORD-00292,2024-08-09,KSA,Customer 051,Daniel Costa,Laser Printer,Electronics,4,1200.0,10,11,3,4320.0,AED
+ORD-00293,2024-08-11,UAE,Customer 067,Omar Siddiqui,Paper Box,Supplies,68,85.0,5,5,5,5491.0,AED
+ORD-00294,2024-08-11,UAE,Customer 022,Mei Tan,Standing Desk,Furniture,7,1600.0,15,4,4,9520.0,AED
+ORD-00295,2024-08-11,KSA,Customer 008,Mei Tan,Office Chair,Furniture,17,AED 450.00,5,11,4,7267.5,AED
+ORD-00296,2024-08-11,UAE,Customer 062,Priya Menon,Standing Desk,Furniture,6,1600.0,5,3,5,9120.0,AED
+ORD-00297,2024-08-13,UAE,Customer 034,Omar Siddiqui,Monitor 27in,Electronics,14,900.0,10,7,4,11340.0,AED
+ORD-00298,2024-08-13,UAE,Customer 045,Priya Menon,Toner Cartridge,Supplies,39,260.0,10,4,4,9126.0,AED
+ORD-00299,2024-08-13,KSA,Customer 057,Priya Menon,Filing Cabinet,Furniture,7,700.0,0,8,3,4900.0,AED
+ORD-00300,2024-08-15,UAE,Customer 054,Daniel Costa,Filing Cabinet,Furniture,13,700.0,15,7,3,7735.0,AED
+ORD-00301,2024-08-15,UAE,Customer 015,Priya Menon,Standing Desk,Furniture,7,1600.0,5,4,4,10640.0,AED
+ORD-00302,2024-08-18,Qatar,Customer 003,Daniel Costa,Paper Box,Supplies,65,85.0,15,3,5,4696.25,AED
+ORD-00303,2024-08-19,Oman,Customer 026,Omar Siddiqui,Toner Cartridge,Supplies,36,260.0,15,7,4,7956.0,AED
+ORD-00304,2024-08-19,Oman,Customer 013,Layla Haddad,Laser Printer,Electronics,6,1200.0,15,3,5,6120.0,AED
+ORD-00305,2024-08-19,Oman,Customer 017,Priya Menon,Monitor 27in,Electronics,8,900.0,0,3,5,7200.0,AED
+ORD-00306,2024-08-22,Oman,Customer 066,Priya Menon,Office Chair,Furniture,10,450.0,0,5,3,4500.0,AED
+ORD-00307,2024-08-22,Qatar,Customer 079,Daniel Costa,Office Chair,Furniture,19,450.0,5,6,4,8122.5,AED
+ORD-00308,2024-08-22,KSA,Customer 039,Layla Haddad,Standing Desk,Furniture,7,1600.0,5,10,2,10640.0,AED
+ORD-00309,2024-08-23,UAE,Customer 049,N/A,Toner Cartridge,Supplies,22,260.0,0,5,4,5720.0,AED
+ORD-00310,2024-08-23,KSA,Customer 078,Daniel Costa,Monitor 27in,Electronics,12,900.0,15,11,3,9180.0,AED
+ORD-00311,2024-08-23,UAE,Customer 054,Priya Menon,Standing Desk,Furniture,5,1600.0,0,6,5,8000.0,AED
+ORD-00312,2024-08-24,KSA,Customer 033,Omar Siddiqui,Monitor 27in,Electronics,14,900.0,0,6,4,12600.0,AED
+ORD-00313,2024-08-24,Qatar,Customer 044,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,0,3,4,6000.0,AED
+ORD-00314,2024-08-25,UAE,Customer 030,Mei Tan,Office Chair,Furniture,14,450.0,0,5,,6300.0,AED
+ORD-00315,2024-08-26,KSA,Customer 055,Mei Tan,Office Chair,Furniture,20,450.0,10,7,4,8100.0,AED
+ORD-00316,2024-08-28,UAE,Customer 019,Mei Tan,Filing Cabinet,Furniture,6,700.0,10,4,5,3780.0,AED
+ORD-00317,2024-09-02,UAE,Customer 047,Priya Menon,Office Chair,Furniture,14,450.0,15,7,,5355.0,AED
+ORD-00318,2024-09-03,UAE,Customer 053,Omar Siddiqui,Office Chair,Furniture,14,450.0,15,4,4,5355.0,AED
+ORD-00319,2024-09-04,KSA,Customer 017,Daniel Costa,Laser Printer,Electronics,9,1200.0,15,7,4,9180.0,AED
+ORD-00320,2024-09-05,Oman,,Daniel Costa,Monitor 27in,Electronics,9,900.0,5,7,3,7695.0,AED
+ORD-00321,2024-09-05,UAE,Customer 004,Priya Menon,Filing Cabinet,Furniture,8,700.0,0,4,5,5600.0,AED
+ORD-00322,2024-09-05,KSA,Customer 065,Layla Haddad,Toner Cartridge,Supplies,13,260.0,0,7,3,3380.0,AED
+ORD-00323,2024-09-08,KSA,Customer 052,Mei Tan,Toner Cartridge,Supplies,17,260.0,10,10,3,3978.0,AED
+ORD-00324,2024-09-08,UAE,Customer 040,Daniel Costa,Toner Cartridge,Supplies,25,260.0,5,3,4,6175.0,AED
+ORD-00325,2024-09-09,UAE,Customer 002,Priya Menon,Office Chair,Furniture,11,450.0,0,6,,4950.0,AED
+ORD-00326,2024-09-10,uae,Customer 021,Layla Haddad,Standing Desk,Furniture,7,1600.0,10,7,4,10080.0,AED
+ORD-00327,2024-09-10,Qatar,Customer 012,Daniel Costa,Office Chair,Furniture,9,45000.0,0,4,5,4050.0,AED
+ORD-00328,2024-09-13,UAE,Customer 057,Priya Menon,Laser Printer,Electronics,5,1200.0,20,7,5,4800.0,AED
+ORD-00329,2024-09-13,Oman,Customer 074,Daniel Costa,Filing Cabinet,Furniture,9,700.0,5,6,4,5985.0,AED
+ORD-00330,2024-09-14, Oman,Customer 043,Daniel Costa,Standing Desk,Furniture,4,1600.0,0,6,3,6400.0,AED
+ORD-00331,2024-09-15,KSA,Customer 062,Daniel Costa,Toner Cartridge,Supplies,37,260.0,10,8,4,8658.0,AED
+ORD-00332,2024-09-15,KSA,Customer 031,Layla Haddad,Laser Printer,Electronics,5,1200.0,0,8,3,6000.0,AED
+ORD-00333,2024-09-16,KSA,Customer 009,Priya Menon,Paper Box,Supplies,124,85.0,20,9,3,8432.0,AED
+ORD-00334,2024-09-16,Oman,Customer 079,Layla Haddad,Paper Box,Supplies,99,85.0,5,3,5,7994.25,AED
+ORD-00335,2024-09-17,UAE,Customer 006,Mei Tan,Paper Box,Supplies,62,85.0,5,5,5,5006.5,AED
+ORD-00336,17/09/2024,Oman,Customer 002,Omar Siddiqui,Filing Cabinet,Furniture,4,700.0,0,4,4,2800.0,AED
+ORD-00337,2024-09-17,Qatar,Customer 043,Omar Siddiqui,Standing Desk,Furniture,7,1600.0,15,3,5,9520.0,AED
+ORD-00338,2024-09-18,U.A.E.,Customer 007,Omar Siddiqui,Toner Cartridge,Supplies,18,260.0,0,6,4,4680.0,AED
+ORD-00339,2024-09-20,UAE,Customer 065,Daniel Costa,Filing Cabinet,Furniture,6,700.0,0,5,4,4200.0,AED
+ORD-00340,2024-09-22,Oman,Customer 016,Mei Tan,Toner Cartridge,Supplies,21,260.0,5,6,4,5187.0,AED
+ORD-00341,2024-09-22,United Arab Emirates,Customer 004,Layla Haddad,Toner Cartridge,Supplies,22,260.0,5,5,4,5434.0,AED
+ORD-00342,2024-09-22,Qatar,Customer 042,Omar Siddiqui,Standing Desk,Furniture,5,1600.0,0,7,3,8000.0,AED
+ORD-00343,2024-09-23,Qatar,Customer 050,Daniel Costa,Standing Desk,Furniture,7,1600.0,20,6,3,8960.0,AED
+ORD-00344,2024-09-23,Oman,,Daniel Costa,Monitor 27in,Electronics,12,900.0,5,4,5,10260.0,AED
+ORD-00345,2024-09-23,UAE,Customer 003,Layla Haddad,Office Chair,Furniture,17,450.0,0,7,4,7650.0,AED
+ORD-00346,2024-09-23,KSA,Customer 001,Omar Siddiqui,Laser Printer,Electronics,6,1200.0,20,10,3,5760.0,AED
+ORD-00347,2024-09-24,KSA,Customer 036,Priya Menon,Filing Cabinet,Furniture,7,700.0,0,6,4,4900.0,AED
+ORD-00348,2024-09-24,KSA,Customer 057,Mei Tan,Filing Cabinet,Furniture,4,700.0,0,9,3,2800.0,AED
+ORD-00349,2024-09-26,KSA,Customer 020,Layla Haddad,Monitor 27in,Electronics,7,900.0,0,11,3,6300.0,AED
+ORD-00350,2024-09-26,UAE,Customer 026,Daniel Costa,Office Chair,Furniture,29,450.0,20,4,4,10440.0,AED
+ORD-00351,2024-09-28,UAE,Customer 069,Layla Haddad,Standing Desk,Furniture,5,1600.0,0,7,3,8000.0,AED
+ORD-00352,2024-10-01,UAE,Customer 074,Layla Haddad,Paper Box,Supplies,52,85.0,0,5,4,4420.0,AED
+ORD-00353,2024-10-02,Oman,Customer 058,Layla Haddad,Office Chair,Furniture,20,450.0,15,3,,7650.0,AED
+ORD-00354,03/10/2024,KSA,Customer 058,Daniel Costa,Filing Cabinet,Furniture,10,700.0,10,6,4,6300.0,AED
+ORD-00355,2024-10-03,UAE,,Layla Haddad,Standing Desk,Furniture,3,1600.0,0,5,4,4800.0,AED
+ORD-00356,2024-10-03,KSA,Customer 054,Priya Menon,Filing Cabinet,Furniture,6,700.0,0,8,4,4200.0,AED
+ORD-00357,2024-10-04,KSA,Customer 010,Omar Siddiqui,Filing Cabinet,Furniture,9,700.0,5,11,3,5985.0,AED
+ORD-00358,2024-10-05,Qatar,Customer 025,Daniel Costa,Laser Printer,Electronics,3,1200.0,0,5,,3600.0,AED
+ORD-00359,2024-10-05,KSA,Customer 002,Omar Siddiqui,Office Chair,Furniture,21,450.0,10,9,3,8505.0,AED
+ORD-00360,2024-10-05,UAE,Customer 046,Daniel Costa,Filing Cabinet,Furniture,6,700.0,10,6,3,3780.0,AED
+ORD-00361,2024-10-06,KSA,Customer 054,Layla Haddad,Laser Printer,Electronics,3,"AED 1,200.00",0,9,3,3600.0,AED
+ORD-00362,2024-10-06,Oman,Customer 045,Omar Siddiqui,Toner Cartridge,Supplies,14,260.0,0,6,4,3640.0,AED
+ORD-00363,2024-10-06,KSA,Customer 016,Mei Tan,Laser Printer,Electronics,5,1200.0,0,8,,6000.0,AED
+ORD-00364,2024-10-07,UAE,Customer 023,Mei Tan,Office Chair,Furniture,11,450.0,0,2,5,4950.0,AED
+ORD-00365,2024-10-07,KSA,Customer 002,Mei Tan,Toner Cartridge,Supplies,31,260.0,10,9,4,7254.0,AED
+ORD-00366,2024-10-07,UAE,Customer 004,Mei Tan,Filing Cabinet,Furniture,7,700.0,0,5,4,4900.0,AED
+ORD-00367,2024-10-07,UAE,Customer 019,Layla Haddad,Laser Printer,Electronics,5,1200.0,0,7,4,6000.0,AED
+ORD-00368,2024-10-08,KSA,Customer 001,Mei Tan,Monitor 27in,Electronics,9,900.0,0,11,3,8100.0,AED
+ORD-00369,2024-10-08,UAE,Customer 049,Omar Siddiqui,Monitor 27in,Electronics,17,900.0,10,6,3,13770.0,AED
+ORD-00370,2024-10-08,KSA,Customer 053,Daniel Costa,Filing Cabinet,Furniture,11,700.0,10,8,3,6930.0,AED
+ORD-00371,2024-10-08,UAE,Customer 061,Layla Haddad,Monitor 27in,Electronics,13,AED 900.00,10,7,3,10530.0,AED
+ORD-00372,2024-10-09,UAE,Customer 078,Daniel Costa,Filing Cabinet,Furniture,10,700.0,5,3,4,6650.0,AED
+ORD-00373,2024-10-09,UAE,Customer 040,Mei Tan,Monitor 27in,Electronics,18,900.0,10,7,3,14580.0,AED
+ORD-00374,2024-10-09,Oman,Customer 028,Priya Menon,Toner Cartridge,Supplies,16,AED 260.00,0,3,5,4160.0,AED
+ORD-00375,2024-10-09,United Arab Emirates,Customer 029,Layla Haddad,Monitor 27in,Electronics,20,900.0,20,5,4,14400.0,AED
+ORD-00376,2024-10-09,KSA,Customer 020,Omar Siddiqui,Filing Cabinet,Furniture,4,700.0,0,8,4,2800.0,AED
+ORD-00377,2024-10-09,KSA,Customer 077,Mei Tan,Monitor 27in,Electronics,12,900.0,0,8,4,10800.0,AED
+ORD-00378,2024-10-10,KSA,Customer 026,Omar Siddiqui,Paper Box,Supplies,76,85.0,15,10,3,5491.0,AED
+ORD-00379,2024-10-10,KSA,Customer 044,Mei Tan,Laser Printer,Electronics,5,1200.0,0,8,3,6000.0,AED
+ORD-00380,2024-10-11,KSA,Customer 004,Priya Menon,Paper Box,Supplies,78,85.0,0,7,4,6630.0,AED
+ORD-00381,2024-10-11,UAE,Customer 079,Omar Siddiqui,Filing Cabinet,Furniture,7,700.0,5,5,5,4655.0,AED
+ORD-00382,2024-10-11,KSA,Customer 045,Priya Menon,Monitor 27in,Electronics,8,900.0,0,6,5,7200.0,AED
+ORD-00383,2024-10-11,UAE,Customer 063,Omar Siddiqui,Office Chair,Furniture,18,450.0,10,5,3,7290.0,AED
+ORD-00384,2024-10-12,KSA,Customer 043,-,Toner Cartridge,Supplies,20,260.0,10,9,4,4680.0,AED
+ORD-00385,2024-10-12,UAE,,Layla Haddad,Standing Desk,Furniture,6,1600.0,0,7,4,9600.0,AED
+ORD-00386,2024-10-13,Qatar,Customer 005,Priya Menon,Standing Desk,Furniture,4,1600.0,10,7,3,5760.0,AED
+ORD-00387,2024-10-13,UAE,Customer 040,Daniel Costa,Paper Box,Supplies,64,85.0,15,7,3,4624.0,AED
+ORD-00388,2024-10-14,UAE,Customer 049,Layla Haddad,Toner Cartridge,Supplies,19,260.0,5,2,,4693.0,AED
+ORD-00389,2024-10-14,KSA,Customer 080,Daniel Costa,Monitor 27in,Electronics,14,900.0,5,7,4,11970.0,AED
+ORD-00390,2024-10-15,UAE,Customer 051,Mei Tan,Toner Cartridge,Supplies,24,260.0,5,7,,5928.0,AED
+ORD-00391,2024-10-16,UAE,Customer 019,Omar Siddiqui,Paper Box,Supplies,-85,85.0,10,7,4,6502.5,AED
+ORD-00392,2024-10-16,oman,Customer 055,Priya Menon,Toner Cartridge,Supplies,28,260.0,10,7,4,6552.0,AED
+ORD-00393,2024-10-17,Oman,Customer 078,Omar Siddiqui,Paper Box,Supplies,65,85.0,0,4,,5525.0,AED
+ORD-00394,2024-10-17,UAE,Customer 036,Priya Menon,Filing Cabinet,Furniture,10,700.0,20,6,5,5600.0,AED
+ORD-00395,2024-10-17,UAE,Customer 077,Omar Siddiqui,Laser Printer,Electronics,3,1200.0,0,3,4,3600.0,AED
+ORD-00396,2024-10-18,Qatar,Customer 050,Mei Tan,Filing Cabinet,Furniture,8,700.0,5,6,4,5320.0,AED
+ORD-00397,2024-10-18,UAE,Customer 062,Priya Menon,Monitor 27in,Electronics,-9,900.0,10,4,4,7290.0,AED
+ORD-00398,2024-10-18,UAE,Customer 012,Daniel Costa,Monitor 27in,Electronics,13,900.0,0,2,5,11700.0,AED
+ORD-00399,2024-10-19,KSA,,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,0,11,2,6000.0,AED
+ORD-00400,2024-10-19,KSA,Customer 068,Daniel Costa,Toner Cartridge,Supplies,44,260.0,15,9,,9724.0,AED
+ORD-00401,2024-10-20,UAE,Customer 016,Layla Haddad,Monitor 27in,Electronics,13,900.0,0,2,5,11700.0,AED
+ORD-00402,2024-10-20,UAE,Customer 052,Daniel Costa,Toner Cartridge,Supplies,39,260.0,20,6,4,8112.0,AED
+ORD-00403,2024-10-22,KSA,Customer 062,Daniel Costa,Office Chair,Furniture,19,450.0,10,8,4,7695.0,AED
+ORD-00404,2024-10-22,oman,Customer 014,Layla Haddad,Laser Printer,Electronics,5,1200.0,0,3,5,6000.0,AED
+ORD-00405,2024-10-22,UAE,Customer 037,Daniel Costa,Filing Cabinet,Furniture,5,700.0,0,5,4,3500.0,AED
+ORD-00406,2024-10-23,UAE,Customer 080,Omar Siddiqui,Laser Printer,Electronics,6,1200.0,5,5,4,6840.0,AED
+ORD-00407,2024-10-23,KSA,Customer 058,Omar Siddiqui,Standing Desk,Furniture,10,1600.0,10,6,4,14400.0,AED
+ORD-00408,2024-10-24,KSA,Customer 001,Priya Menon,Paper Box,Supplies,67,85.0,10,7,4,5125.5,AED
+ORD-00409,2024-10-24,KSA,Customer 052,Mei Tan,Monitor 27in,Electronics,24,900.0,20,11,3,17280.0,AED
+ORD-00410,2024-10-25,KSA,Customer 056,Layla Haddad,Toner Cartridge,Supplies,19,260.0,5,7,3,4693.0,AED
+ORD-00411,2024-10-25,UAE,Customer 071,Daniel Costa,Office Chair,Furniture,9,AED 450.00,0,2,5,4050.0,AED
+ORD-00412,2024-10-27,KSA,Customer 053,Daniel Costa,Office Chair,Furniture,30,450.0,20,6,4,10800.0,AED
+ORD-00413,2024-10-28,UAE,Customer 053,Omar Siddiqui,Standing Desk,Furniture,6,1600.0,15,5,4,8160.0,AED
+ORD-00414,2024-10-28,Qatar,,Omar Siddiqui,Standing Desk,Furniture,4,1600.0,0,3,4,6400.0,AED
+ORD-00415,2024-10-28,KSA,Customer 078,Mei Tan,Office Chair,Furniture,14,450.0,0,11,3,6300.0,AED
+ORD-00416,2024-11-01,UAE,Customer 062,Omar Siddiqui,Laser Printer,Electronics,3,1200.0,0,7,3,3600.0,AED
+ORD-00417,2024-11-03,UAE,Customer 023,Layla Haddad,Toner Cartridge,Supplies,21,260.0,10,5,4,4914.0,AED
+ORD-00418,2024-11-03,KSA,Customer 045,Layla Haddad,Toner Cartridge,Supplies,26,260.0,5,6,4,6422.0,AED
+ORD-00419,2024-11-04,KSA,Customer 003,Layla Haddad,Toner Cartridge,Supplies,20,260.0,0,10,2,5200.0,AED
+ORD-00420,04 Nov 2024,Oman,Customer 036,Daniel Costa,Filing Cabinet,Furniture,9,700.0,5,5,5,5985.0,AED
+ORD-00421,2024-11-05,KSA,Customer 007,Priya Menon,Laser Printer,Electronics,3,1200.0,0,10,3,3600.0,AED
+ORD-00422,2024-11-05,KSA,Customer 070,Layla Haddad,Filing Cabinet,Furniture,8,700.0,0,10,3,5600.0,AED
+ORD-00423,2024-11-05,UAE,Customer 027,Priya Menon,Standing Desk,Furniture,11,1600.0,20,7,4,14080.0,AED
+ORD-00424,2024-11-05,UAE,Customer 034,Omar Siddiqui,Standing Desk,Furniture,10,1600.0,20,6,4,12800.0,AED
+ORD-00425,2024-11-06,KSA,Customer 072,Priya Menon,Standing Desk,Furniture,6,1600.0,0,10,2,9600.0,AED
+ORD-00426,2024-11-06,KSA,Customer 041,Priya Menon,Toner Cartridge,Supplies,14,260.0,0,11,3,3640.0,AED
+ORD-00427,2024-11-08,Oman,Customer 007,Layla Haddad,Toner Cartridge,Supplies,30,260.0,10,3,5,7020.0,AED
+ORD-00428,2024-11-08,UAE,Customer 060,Priya Menon,Paper Box,Supplies,44,85.0,5,5,4,3553.0,AED
+ORD-00429,2024-11-09,Qatar,Customer 028,Layla Haddad,Filing Cabinet,Furniture,8,700.0,20,3,5,4480.0,AED
+ORD-00430,2024-11-09,UAE,Customer 025,Priya Menon,Toner Cartridge,Supplies,25,260.0,0,5,4,6500.0,AED
+ORD-00431,2024-11-10,KSA,Customer 028,Mei Tan,Laser Printer,Electronics,5,1200.0,20,7,4,4800.0,AED
+ORD-00432,2024-11-10,U.A.E.,Customer 014,Layla Haddad,Monitor 27in,Electronics,9,900.0,0,5,5,8100.0,AED
+ORD-00433,2024-11-12,UAE,,Priya Menon,Paper Box,Supplies,63,85.0,10,6,5,4819.5,AED
+ORD-00434,2024-11-12,Qatar,Customer 059,Mei Tan,Paper Box,Supplies,87,85.0,20,5,4,5916.0,AED
+ORD-00435,2024-11-12,Oman,Customer 066,Mei Tan,Toner Cartridge,Supplies,47,260.0,20,7,4,9776.0,AED
+ORD-00436,2024-11-13,KSA,Customer 035,Omar Siddiqui,Monitor 27in,Electronics,16,900.0,20,9,4,11520.0,AED
+ORD-00437,2024-11-14,U.A.E.,Customer 008,Omar Siddiqui,Laser Printer,Electronics,10,1200.0,20,6,4,9600.0,AED
+ORD-00438,2024-11-14,Oman,Customer 035,Daniel Costa,Standing Desk,Furniture,11,1600.0,15,6,3,14960.0,AED
+ORD-00439,2024-11-15,KSA,Customer 037,Layla Haddad,Paper Box,Supplies,57,85.0,0,10,2,4845.0,AED
+ORD-00440,2024-11-16,Qatar,Customer 074,Priya Menon,Standing Desk,Furniture,9,1600.0,10,6,,12960.0,AED
+ORD-00441,2024-11-16,Qatar,Customer 039,Omar Siddiqui,Monitor 27in,Electronics,12,900.0,5,7,4,10260.0,AED
+ORD-00442,2024-11-19,KSA,Customer 080,Omar Siddiqui,Monitor 27in,Electronics,11,900.0,5,6,3,9405.0,AED
+ORD-00443,2024-11-19,UAE,Customer 034,Omar Siddiqui,Monitor 27in,Electronics,15,900.0,15,5,4,11475.0,AED
+ORD-00444,2024-11-20,Oman,Customer 061,Daniel Costa,Office Chair,Furniture,14,450.0,20,4,5,5040.0,AED
+ORD-00445,2024-11-20,UAE,Customer 005,Omar Siddiqui,Standing Desk,Furniture,6,1600.0,0,5,,9600.0,AED
+ORD-00446,2024-11-20,KSA,Customer 050,Mei Tan,Standing Desk,Furniture,4,1600.0,0,10,,6400.0,AED
+ORD-00447,2024-11-21,Oman,Customer 062,Omar Siddiqui,Office Chair,Furniture,13,450.0,0,7,4,5850.0,AED
+ORD-00448,2024-11-21,UAE,Customer 026,Daniel Costa,Monitor 27in,Electronics,9,900.0,0,7,3,8100.0,AED
+ORD-00449,2024-11-22,U.A.E.,Customer 055,Omar Siddiqui,Filing Cabinet,Furniture,8,700.0,20,6,4,4480.0,AED
+ORD-00450,2024-11-22,KSA,Customer 046,Omar Siddiqui,Monitor 27in,Electronics,9,900.0,0,10,2,8100.0,AED
+ORD-00451,2024-11-22,UAE,Customer 055,Mei Tan,Monitor 27in,Electronics,15,900.0,20,6,4,10800.0,AED
+ORD-00452,2024-11-24,Oman,Customer 061,Daniel Costa,Office Chair,Furniture,11,450.0,5,2,5,4702.5,AED
+ORD-00453,2024-11-24,UAE,Customer 045,Priya Menon,Toner Cartridge,Supplies,12,260.0,0,2,4,3120.0,AED
+ORD-00454,2024-11-25,United Arab Emirates,Customer 006,Daniel Costa,Paper Box,Supplies,139,85.0,20,2,5,9452.0,AED
+ORD-00455,2024-11-25,Oman,Customer 074,Mei Tan,Filing Cabinet,Furniture,10,700.0,10,5,4,6300.0,AED
+ORD-00456,2024-11-25,Oman,Customer 061,Mei Tan,Paper Box,Supplies,117,85.0,10,5,4,8950.5,AED
+ORD-00457,2024-11-26,UAE,Customer 078,Omar Siddiqui,Paper Box,Supplies,72,85.0,15,2,4,5202.0,AED
+ORD-00458,2024-11-26,UAE,Customer 040,Mei Tan,Paper Box,Supplies,108,85.0,20,5,3,7344.0,AED
+ORD-00459,2024-11-28,UAE,,Daniel Costa,Paper Box,Supplies,68,85.0,5,3,5,5491.0,AED
+ORD-00460,2024-11-28,UAE,Customer 074,Priya Menon,Paper Box,Supplies,71,85.0,5,5,4,5733.25,AED
+ORD-00461,2024-11-28,KSA,Customer 024,Mei Tan,Filing Cabinet,Furniture,7,700.0,0,10,3,4900.0,AED
+ORD-00462,2024-11-28,UAE,Customer 021,Mei Tan,Office Chair,Furniture,11,450.0,0,2,5,4950.0,AED
+ORD-00463,2024-12-01,Oman,Customer 079,Layla Haddad,Monitor 27in,Electronics,15,900.0,5,3,5,12825.0,AED
+ORD-00464,2024-12-01,Oman,Customer 002,Priya Menon,Office Chair,Furniture,13,450.0,15,3,4,6712.88,AED
+ORD-00465,2024-12-01,KSA,Customer 011,Daniel Costa,Paper Box,Supplies,97,85.0,10,7,3,7420.5,AED
+ORD-00466,2024-12-02,KSA,Customer 064,Priya Menon,Office Chair,Furniture,7,450.0,0,11,3,3150.0,AED
+ORD-00467,2024-12-02,Qatar,Customer 054,Mei Tan,Filing Cabinet,Furniture,5,700.0,0,6,4,3500.0,AED
+ORD-00468,2024-12-02,Oman,Customer 042,Omar Siddiqui,Standing Desk,Furniture,3,1600.0,0,6,3,4800.0,AED
+ORD-00469,2024-12-03,KSA,Customer 071,Daniel Costa,Laser Printer,Electronics,4,1200.0,0,7,3,4800.0,AED
+ORD-00470,2024-12-03,Oman,Customer 064,Daniel Costa,Monitor 27in,Electronics,15,900.0,5,3,5,12825.0,AED
+ORD-00471,2024-12-03,UAE,Customer 024,Mei Tan,Standing Desk,Furniture,8,1600.0,5,7,4,12160.0,AED
+ORD-00472,2024-12-04,KSA,Customer 059,Layla Haddad,Office Chair,Furniture,11,450.0,5,6,5,4702.5,AED
+ORD-00473,2025-02-30,Oman,Customer 035,Omar Siddiqui,Office Chair,Furniture,16,450.0,0,2,5,7200.0,AED
+ORD-00474,04 Dec 2024,Oman,Customer 074,Priya Menon,Paper Box,Supplies,42,85.0,0,5,4,3570.0,AED
+ORD-00475,2024-12-05,UAE,Customer 031,Mei Tan,Monitor 27in,Electronics,11,900.0,0,7,4,9900.0,AED
+ORD-00476,2024-12-06,UAE,Customer 060,Omar Siddiqui,Standing Desk,Furniture,5,1600.0,5,6,3,7600.0,AED
+ORD-00477,2024-12-06,UAE,Customer 006,Priya Menon,Paper Box,Supplies,69,85.0,0,4,4,5865.0,AED
+ORD-00478,2024-12-06,KSA,Customer 078,Layla Haddad,Paper Box,Supplies,61,85.0,5,11,2,4925.75,AED
+ORD-00479,2024-12-08,UAE,Customer 006,Priya Menon,Filing Cabinet,Furniture,4,700.0,5,6,3,2660.0,AED
+ORD-00480,2024-12-09,UAE,Customer 056,Priya Menon,Toner Cartridge,Supplies,31,260.0,5,2,5,7657.0,AED
+ORD-00481,2024-12-10,KSA,Customer 053,Layla Haddad,Paper Box,Supplies,51,85.0,0,7,3,4335.0,AED
+ORD-00482,2024-12-10,UAE,Customer 017,Daniel Costa,Paper Box,Supplies,75,85.0,0,5,4,6375.0,AED
+ORD-00483,10/12/2024,Oman,Customer 029,Daniel Costa,Paper Box,Supplies,81,85.0,0,2,5,6885.0,AED
+ORD-00484,2024-12-11,KSA,Customer 037,Mei Tan,Standing Desk,Furniture,7,1600.0,0,6,4,11200.0,AED
+ORD-00485,2024-12-11,UAE,Customer 050,Mei Tan,Monitor 27in,Electronics,13,900.0,10,7,5,10530.0,AED
+ORD-00486,2024-12-11,Qatar,Customer 055,Mei Tan,Toner Cartridge,Supplies,13,260.0,0,6,4,3380.0,AED
+ORD-00487,2024-12-12,KSA,Customer 046,Mei Tan,Filing Cabinet,Furniture,4,700.0,5,6,5,2660.0,AED
+ORD-00488,2024-12-12,Qatar,Customer 056,Priya Menon,Office Chair,Furniture,10,450.0,0,3,4,4500.0,AED
+ORD-00489,2024-12-12,Oman,Customer 059,Omar Siddiqui,Standing Desk,Furniture,5,1600.0,0,5,4,8000.0,AED
+ORD-00490,2024-12-13,UAE,Customer 036,Mei Tan,Office Chair,Furniture,9,450.0,0,5,4,4050.0,AED
+ORD-00491,2024-12-13,UAE,Customer 078,Daniel Costa,Standing Desk,Furniture,5,1600.0,5,3,4,7600.0,AED
+ORD-00492,2024-12-14,UAE,Customer 080,Layla Haddad,Paper Box,Supplies,92,85.0,20,3,5,6256.0,AED
+ORD-00493,2024-12-14,Oman,Customer 077,Layla Haddad,Monitor 27in,Electronics,12,900.0,15,7,4,9180.0,AED
+ORD-00494,2024-12-15,KSA,Customer 052,Omar Siddiqui,Filing Cabinet,Furniture,6,700.0,10,6,5,3780.0,AED
+ORD-00495,2024-12-15,Oman,Customer 029,Mei Tan,Office Chair,Furniture,24,450.0,20,4,4,8640.0,AED
+ORD-00496,2024-12-15,U.A.E.,Customer 063,Priya Menon,Toner Cartridge,Supplies,17,260.0,0,6,4,4420.0,AED
+ORD-00497,2024-12-15,Oman,Customer 019,Mei Tan,Paper Box,Supplies,83,85.0,0,3,4,7055.0,AED
+ORD-00498,2024-12-16,KSA,Customer 073,Mei Tan,Toner Cartridge,Supplies,29,260.0,5,10,3,7163.0,AED
+ORD-00499,2024-12-16,UAE,Customer 042,Layla Haddad,Office Chair,Furniture,16,450.0,0,3,,7200.0,AED
+ORD-00500,2024-12-16,KSA,Customer 045,Layla Haddad,Office Chair,Furniture,12,450.0,0,7,4,5400.0,AED
+ORD-00501,2024-12-16,KSA,Customer 046,Omar Siddiqui,Office Chair,Furniture,11,450.0,5,8,3,4702.5,AED
+ORD-00502,2024-12-16,UAE,Customer 025,Daniel Costa,Filing Cabinet,Furniture,8,700.0,0,2,4,5600.0,AED
+ORD-00503,2024-12-16,KSA,Customer 050,Mei Tan,Paper Box,Supplies,83,85.0,0,9,,7055.0,AED
+ORD-00504,2024-12-17,KSA,Customer 028,Priya Menon,Monitor 27in,Electronics,14,900.0,5,7,3,11970.0,AED
+ORD-00505,2024-12-17,UAE,Customer 019,Omar Siddiqui,Paper Box,Supplies,63,85.0,0,2,4,5355.0,AED
+ORD-00506,2024-12-17,UAE,Customer 054,Omar Siddiqui,Paper Box,Supplies,147,85.0,20,7,3,9996.0,AED
+ORD-00507,2024-12-17,U.A.E.,Customer 069,Omar Siddiqui,Toner Cartridge,Supplies,32,260.0,15,2,5,7072.0,AED
+ORD-00508,2024-12-17,UAE,Customer 074,Priya Menon,Office Chair,Furniture,17,450.0,15,3,4,6502.5,AED
+ORD-00509,2024-12-18,Oman,Customer 068,Mei Tan,Standing Desk,Furniture,6,1600.0,15,6,4,8160.0,AED
+ORD-00510,2024-12-18,oman,Customer 006,Omar Siddiqui,Standing Desk,Furniture,12,1600.0,20,3,3,15360.0,AED
+ORD-00511,2024-12-19,KSA,,Priya Menon,Filing Cabinet,Furniture,8,700.0,10,11,3,5040.0,AED
+ORD-00512,2024-12-19,UAE,Customer 027,Layla Haddad,Monitor 27in,Electronics,9,900.0,10,2,4,7290.0,AED
+ORD-00513,2024-12-20,UAE,Customer 007,Mei Tan,Toner Cartridge,Supplies,22,AED 260.00,10,5,5,5148.0,AED
+ORD-00514,2024-12-21,UAE,Customer 016,Layla Haddad,Monitor 27in,Electronics,7,900.0,0,5,4,6300.0,AED
+ORD-00515,2024-12-21,Qatar,Customer 032,Omar Siddiqui,Toner Cartridge,Supplies,20,260.0,0,6,4,5200.0,AED
+ORD-00516,2024-12-21,KSA,Customer 024,Omar Siddiqui,Standing Desk,Furniture,8,1600.0,10,11,4,11520.0,AED
+ORD-00517,2024-12-22,UAE,Customer 064,Daniel Costa,Paper Box,Supplies,113,85.0,10,6,5,8644.5,AED
+ORD-00518,2024-12-24,Oman,Customer 035,Daniel Costa,Filing Cabinet,Furniture,8,700.0,0,7,4,5600.0,AED
+ORD-00519,2024-12-25,Saudi Arabia,Customer 049,Omar Siddiqui,Paper Box,Supplies,95,85.0,10,8,4,7267.5,AED
+ORD-00520,2024-12-25,UAE,Customer 012,Daniel Costa,Standing Desk,Furniture,6,"AED 1,600.00",0,6,4,9600.0,AED
+ORD-00521,2024-12-25,UAE,Customer 025,Omar Siddiqui,Filing Cabinet,Furniture,12,AED 700.00,10,3,4,7560.0,AED
+ORD-00522,2024-12-26,KSA,Customer 078,Priya Menon,Toner Cartridge,Supplies,14,260.0,0,7,4,3640.0,AED
+ORD-00523,2024-12-26,Oman,Customer 027,Layla Haddad,Standing Desk,Furniture,5,1600.0,0,6,5,8000.0,AED
+ORD-00524,2024-12-26,Oman,Customer 002,Mei Tan,Monitor 27in,Electronics,8,900.0,0,3,5,9720.0,AED
+ORD-00525,2024-12-26,UAE,Customer 048,Layla Haddad,Standing Desk,Furniture,10,1600.0,20,3,5,12800.0,AED
+ORD-00526,2024-12-26,KSA,Customer 005,N/A,Standing Desk,Furniture,7,1600.0,5,11,2,10640.0,AED
+ORD-00527,2024-12-27,Qatar,Customer 042,Daniel Costa,Toner Cartridge,Supplies,19,260.0,5,6,4,4693.0,AED
+ORD-00528,2024-12-27,Qatar,Customer 032,Mei Tan,Filing Cabinet,Furniture,8,700.0,0,4,,5600.0,AED
+ORD-00529,2024-12-28,UAE,Customer 072,Layla Haddad,Toner Cartridge,Supplies,27,260.0,5,2,4,6669.0,AED
+ORD-00530,2024-12-28,Qatar,Customer 058,Omar Siddiqui,Monitor 27in,Electronics,11,900.0,0,4,,9900.0,AED
+ORD-00531,2025-01-01,UAE,Customer 073,Mei Tan,Office Chair,Furniture,16,450.0,0,5,4,7200.0,AED
+ORD-00532,2025-01-01,Oman,Customer 035,Daniel Costa,Paper Box,Supplies,126,85.0,15,3,5,9103.5,AED
+ORD-00533,2025-01-01,KSA,Customer 047,Layla Haddad,Laser Printer,Electronics,5,1200.0,10,10,3,5400.0,AED
+ORD-00534,2025-01-02,Qatar,Customer 007,Daniel Costa,Office Chair,Furniture,15,450.0,0,2,,6750.0,AED
+ORD-00535,2025-01-03,Oman,Customer 016,Mei Tan,Standing Desk,Furniture,5,1600.0,0,7,3,8000.0,AED
+ORD-00536,2025-01-03,UAE,Customer 080,Priya Menon,Standing Desk,Furniture,4,1600.0,5,2,4,6080.0,AED
+ORD-00537,2025-01-03,KSA,Customer 036,Daniel Costa,Laser Printer,Electronics,3,1200.0,5,9,,3420.0,AED
+ORD-00538,2025-01-03,KSA,Customer 013,Layla Haddad,Office Chair,Furniture,7,450.0,0,6,3,3150.0,AED
+ORD-00539,2025-01-03,UAE,Customer 062,Priya Menon,Monitor 27in,Electronics,12,900.0,15,3,5,9180.0,AED
+ORD-00540,2025-01-04,Qatar,Customer 049,Layla Haddad,Toner Cartridge,Supplies,43,260.0,20,7,4,8944.0,AED
+ORD-00541,2025-01-04,UAE,Customer 002,Priya Menon,Office Chair,Furniture,9,450.0,0,3,,4050.0,AED
+ORD-00542,2025-01-04,UAE,Customer 056,Mei Tan,Toner Cartridge,Supplies,26,260.0,0,6,,6760.0,AED
+ORD-00543,2025-01-05,UAE,Customer 063,Omar Siddiqui,Laser Printer,Electronics,4,1200.0,0,6,,4800.0,AED
+ORD-00544,2025-01-05,Qatar,Customer 020,Priya Menon,Standing Desk,Furniture,6,1600.0,10,5,4,8640.0,AED
+ORD-00545,2025-01-06,UAE,Customer 024,Daniel Costa,Standing Desk,Furniture,7,1600.0,0,6,4,11200.0,AED
+ORD-00546,2025-01-06,Oman,Customer 052,Layla Haddad,Office Chair,Furniture,13,450.0,10,3,4,5265.0,AED
+ORD-00547,2025-01-07,UAE,Customer 030,Mei Tan,Filing Cabinet,Furniture,5,700.0,0,2,,3500.0,AED
+ORD-00548,2025-01-08,Oman,Customer 061,Omar Siddiqui,Paper Box,Supplies,66,85.0,0,6,,5610.0,AED
+ORD-00549,2025-01-09,UAE,Customer 039,Mei Tan,Toner Cartridge,Supplies,16,260.0,5,2,5,3952.0,AED
+ORD-00550,2025-01-09,KSA,Customer 031,Omar Siddiqui,Monitor 27in,Electronics,9,900.0,0,6,5,8100.0,AED
+ORD-00551,2025-01-10,Qatar,Customer 041,Omar Siddiqui,Paper Box,Supplies,69,85.0,0,2,5,5865.0,AED
+ORD-00552,2025-01-10,KSA,Customer 011,Daniel Costa,Laser Printer,Electronics,6,1200.0,10,11,2,6480.0,AED
+ORD-00553,2025-01-11,KSA,Customer 076,Priya Menon,Standing Desk,Furniture,4,1600.0,0,8,3,6400.0,AED
+ORD-00554,2025-01-12,UAE,Customer 040,Priya Menon,Standing Desk,Furniture,6,1600.0,20,7,3,7680.0,AED
+ORD-00555,2025-01-12,KSA,Customer 008,Omar Siddiqui,Standing Desk,Furniture,7,1600.0,0,10,3,11200.0,AED
+ORD-00555,2025-01-12,KSA,Customer 008,Omar Siddiqui,Standing Desk,Furniture,7,1600.0,0,10,3,11200.0,AED
+ORD-00556,2025-01-13,Oman,Customer 017,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,10,2,5,5400.0,AED
+ORD-00557,2025-01-13,UAE,Customer 004,Daniel Costa,Laser Printer,Electronics,4,1200.0,5,5,4,4560.0,AED
+ORD-00558,2025-01-13,Oman,Customer 069,Daniel Costa,Monitor 27in,Electronics,15,900.0,10,7,3,12150.0,AED
+ORD-00559,2025-01-14,UAE,Customer 065,Omar Siddiqui,Filing Cabinet,Furniture,10,700.0,20,3,5,5600.0,AED
+ORD-00560,2025-01-15,KSA,,Priya Menon,Paper Box,Supplies,37,85.0,0,9,3,3145.0,AED
+ORD-00561,2025-01-15,Qatar,Customer 007,Priya Menon,Laser Printer,Electronics,4,1200.0,5,2,5,4560.0,AED
+ORD-00562,16 Jan 2025,UAE,Customer 059,Priya Menon,Standing Desk,Furniture,9,1600.0,15,5,3,12240.0,AED
+ORD-00563,2025-01-16,Oman,Customer 066,Layla Haddad,Toner Cartridge,Supplies,27,260.0,0,4,5,7020.0,AED
+ORD-00564,17/01/2025,KSA,Customer 053,Daniel Costa,Standing Desk,Furniture,5,1600.0,0,8,4,8000.0,AED
+ORD-00565,2025-01-17,KSA,Customer 066,Priya Menon,Laser Printer,Electronics,3,1200.0,0,6,4,3600.0,AED
+ORD-00566,19/01/2025,KSA,Customer 071,Priya Menon,Monitor 27in,Electronics,15,900.0,10,11,3,12150.0,AED
+ORD-00567,2025-01-19,KSA,Customer 007,Layla Haddad,Standing Desk,Furniture,8,1600.0,15,6,4,10880.0,AED
+ORD-00568,2025-01-20,UAE,Customer 033,Omar Siddiqui,Filing Cabinet,Furniture,8,700.0,0,3,5,5600.0,AED
+ORD-00569,2025-01-21,UAE,Customer 019,Layla Haddad,Toner Cartridge,Supplies,21,260.0,5,3,5,5187.0,AED
+ORD-00570,2025-01-21,oman,Customer 053,Priya Menon,Standing Desk,Furniture,4,1600.0,0,7,4,6400.0,AED
+ORD-00571,2025-01-22,UAE,Customer 006,Daniel Costa,Standing Desk,Furniture,5,1600.0,5,5,4,7600.0,AED
+ORD-00572,2025-01-22,KSA,Customer 032,Daniel Costa,Laser Printer,Electronics,4,1200.0,0,7,4,4800.0,AED
+ORD-00573,2025-01-22,UAE,Customer 051,Mei Tan,Office Chair,Furniture,25,450.0,20,3,4,9000.0,AED
+ORD-00574,2025-01-23,UAE,Customer 064,Mei Tan,Filing Cabinet,Furniture,7,700.0,15,7,3,4165.0,AED
+ORD-00575,2025-01-24,Saudi Arabia,Customer 025,Layla Haddad,Paper Box,Supplies,42,85.0,0,9,3,3570.0,AED
+ORD-00576,24 Jan 2025,Qatar,Customer 068,Layla Haddad,Paper Box,Supplies,91,85.0,20,2,5,6188.0,AED
+ORD-00577,2025-01-24,Qatar,Customer 054,Omar Siddiqui,Monitor 27in,Electronics,17,900.0,5,6,4,14535.0,AED
+ORD-00578,2025-01-25,Oman,Customer 075,Daniel Costa,Paper Box,Supplies,72,85.0,0,7,4,6120.0,AED
+ORD-00579,2025-01-26,KSA,Customer 077,Priya Menon,Standing Desk,Furniture,8,1600.0,10,11,,11520.0,AED
+ORD-00580,2025-01-28,UAE,Customer 002,Layla Haddad,Laser Printer,Electronics,6,1200.0,10,3,5,6480.0,AED
+ORD-00581,2025-02-01,KSA,Customer 020,Priya Menon,Filing Cabinet,Furniture,5,700.0,10,10,3,3150.0,AED
+ORD-00582,2025-02-01,KSA,Customer 003,Layla Haddad,Monitor 27in,Electronics,10,900.0,0,11,2,9000.0,AED
+ORD-00583,2025-02-02,Qatar,Customer 039,Layla Haddad,Standing Desk,Furniture,7,1600.0,0,7,4,11200.0,AED
+ORD-00584,2025-02-02,Oman,Customer 067,Daniel Costa,Filing Cabinet,Furniture,7,700.0,0,4,4,4900.0,AED
+ORD-00585,2025-02-03,KSA,Customer 003,Mei Tan,Filing Cabinet,Furniture,6,700.0,10,7,3,3780.0,AED
+ORD-00586,2025-02-04,Qatar,Customer 073,-,Standing Desk,Furniture,5,1600.0,5,4,4,7600.0,AED
+ORD-00587,2025-02-04,KSA,Customer 002,Daniel Costa,Laser Printer,Electronics,4,"AED 1,200.00",0,8,4,4800.0,AED
+ORD-00588,2025-02-04,UAE,Customer 055,Daniel Costa,Monitor 27in,Electronics,10,900.0,5,4,4,8550.0,AED
+ORD-00589,2025-02-04,Qatar,Customer 010,Priya Menon,Office Chair,Furniture,9,450.0,0,2,5,4050.0,AED
+ORD-00590,2025-02-04,UAE,Customer 036,Daniel Costa,Paper Box,Supplies,79,85.0,0,6,4,6715.0,AED
+ORD-00590,2025-02-04,UAE,Customer 036,Daniel Costa,Paper Box,Supplies,79,85.0,0,6,4,6715.0,AED
+ORD-00591,2025-02-05,UAE,Customer 025,Layla Haddad,Toner Cartridge,Supplies,17,260.0,10,6,4,3978.0,AED
+ORD-00592,2025-02-08,UAE,Customer 035,Layla Haddad,Standing Desk,Furniture,4,1600.0,0,4,,6400.0,AED
+ORD-00593,2025-02-08,KSA,Customer 011,Priya Menon,Toner Cartridge,Supplies,23,260.0,10,10,3,5382.0,AED
+ORD-00594,2025-02-08,UAE,Customer 022,Layla Haddad,Toner Cartridge,Supplies,16,260.0,0,2,5,4160.0,AED
+ORD-00595,2025-02-08,UAE,Customer 014,Mei Tan,Monitor 27in,Electronics,9,900.0,5,7,,7695.0,AED
+ORD-00596,2025-02-09,KSA,Customer 049,Daniel Costa,Standing Desk,Furniture,6,1600.0,10,7,3,8640.0,AED
+ORD-00597,2025-02-09,Qatar,Customer 061,Layla Haddad,Office Chair,Furniture,26,450.0,15,4,4,9945.0,AED
+ORD-00598,2025-02-10,UAE,Customer 074,Daniel Costa,Office Chair,Furniture,12,450.0,0,4,4,5400.0,AED
+ORD-00599,2025-02-10,UAE,Customer 077,Daniel Costa,Paper Box,Supplies,49,85.0,0,5,4,4165.0,AED
+ORD-00600,2025-02-10,KSA,Customer 061,Omar Siddiqui,Office Chair,Furniture,14,450.0,10,7,3,5670.0,AED
+ORD-00601,2025-02-11,Oman,Customer 060,Layla Haddad,Office Chair,Furniture,16,450.0,0,5,4,7200.0,AED
+ORD-00602,2025-02-11,UAE,Customer 066,Priya Menon,Paper Box,Supplies,44,85.0,0,4,4,3740.0,AED
+ORD-00603,2025-02-12,UAE,Customer 043,Layla Haddad,Toner Cartridge,Supplies,33,260.0,5,7,4,8151.0,AED
+ORD-00604,2025-02-12,UAE,Customer 067,Omar Siddiqui,Toner Cartridge,Supplies,17,260.0,5,5,4,4199.0,AED
+ORD-00605,2025-02-14,UAE,Customer 011,Daniel Costa,Standing Desk,Furniture,6,1600.0,5,5,,9120.0,AED
+ORD-00606,15 Feb 2025,UAE,Customer 057,Mei Tan,Laser Printer,Electronics,7,1200.0,10,6,4,7560.0,AED
+ORD-00607,15/02/2025,KSA,Customer 007,Mei Tan,Filing Cabinet,Furniture,4,700.0,0,8,4,2800.0,AED
+ORD-00608,2025-02-15,KSA,Customer 002,Omar Siddiqui,Toner Cartridge,Supplies,25,260.0,20,11,3,5200.0,AED
+ORD-00609,2025-02-16,KSA,Customer 077,Daniel Costa,Laser Printer,Electronics,5,1200.0,0,9,3,6000.0,AED
+ORD-00610,2025-02-17,Qatar,Customer 029,Daniel Costa,Standing Desk,Furniture,9,1600.0,10,5,5,12960.0,AED
+ORD-00611,2025-02-21,UAE,Customer 028,Layla Haddad,Monitor 27in,Electronics,10,900.0,5,2,4,8550.0,AED
+ORD-00611,2025-02-21,UAE,Customer 028,Layla Haddad,Monitor 27in,Electronics,10,900.0,5,2,4,8550.0,AED
+ORD-00612,2025-02-22,KSA,Customer 074,Daniel Costa,Filing Cabinet,Furniture,8,700.0,0,11,3,5600.0,AED
+ORD-00613,2025-02-22,UAE,Customer 024,Mei Tan,Filing Cabinet,Furniture,14,700.0,20,3,5,7840.0,AED
+ORD-00614,2025-02-23,Qatar,Customer 026,Priya Menon,Standing Desk,Furniture,5,1600.0,0,5,4,8000.0,AED
+ORD-00615,2025-02-23,UAE,Customer 071,Layla Haddad,Standing Desk,Furniture,8,1600.0,15,5,,10880.0,AED
+ORD-00616,2025-02-24,KSA,Customer 054,Daniel Costa,Office Chair,Furniture,17,450.0,10,9,3,6885.0,AED
+ORD-00617,2025-02-24,UAE,Customer 037,Priya Menon,Filing Cabinet,Furniture,14,700.0,20,4,5,7840.0,AED
+ORD-00618,2025-02-26,UAE,Customer 030,Omar Siddiqui,Laser Printer,Electronics,4,1200.0,0,6,4,4800.0,AED
+ORD-00619,2025-02-26,UAE,Customer 019,Priya Menon,Filing Cabinet,Furniture,9,700.0,15,6,3,5355.0,AED
+ORD-00620,26/02/2025,UAE,Customer 020,Priya Menon,Toner Cartridge,Supplies,26,260.0,0,3,5,6760.0,AED
+ORD-00621,2025-02-27,KSA,Customer 010,Mei Tan,Monitor 27in,Electronics,8,900.0,0,9,3,7200.0,AED
+ORD-00622,2025-02-27,Oman,Customer 058,Mei Tan,Paper Box,Supplies,88,85.0,10,2,5,6732.0,AED
+ORD-00623,2025-02-28,Oman,Customer 039,Omar Siddiqui,Toner Cartridge,Supplies,15,260.0,5,4,4,3705.0,AED
+ORD-00624,2025-02-28,UAE,Customer 072,Omar Siddiqui,Toner Cartridge,Supplies,23,260.0,0,2,4,5980.0,AED
+ORD-00625,2025-02-28,KSA,Customer 021,Priya Menon,Toner Cartridge,Supplies,47,260.0,20,11,2,9776.0,AED
+ORD-00626,2025-03-01,KSA,Customer 049,Priya Menon,Laser Printer,Electronics,7,1200.0,15,11,3,7140.0,AED
+ORD-00627,2025-03-01,UAE,,Omar Siddiqui,Standing Desk,Furniture,4,1600.0,5,6,5,6080.0,AED
+ORD-00628,2025-03-02,Oman,Customer 075,Daniel Costa,Monitor 27in,Electronics,11,900.0,10,5,5,8910.0,AED
+ORD-00629,2025-03-02,KSA,Customer 043,Priya Menon,Office Chair,Furniture,11,450.0,5,8,3,4702.5,AED
+ORD-00630,2025-03-03,UAE,Customer 078,Omar Siddiqui,Toner Cartridge,Supplies,19,260.0,0,4,4,4940.0,AED
+ORD-00631,2025-03-04,KSA,Customer 045,Layla Haddad,Monitor 27in,Electronics,12,900.0,0,7,3,10800.0,AED
+ORD-00632,2025-03-04,Oman,Customer 060,Mei Tan,Office Chair,Furniture,14,450.0,20,4,5,5040.0,AED
+ORD-00633,2025-03-05,KSA,Customer 015,Omar Siddiqui,Office Chair,Furniture,18,450.0,20,11,3,6480.0,AED
+ORD-00634,2025-03-05,Qatar,Customer 070,Daniel Costa,Monitor 27in,Electronics,9,900.0,10,2,5,7290.0,AED
+ORD-00635,2025-03-06,UAE,Customer 030,Omar Siddiqui,Toner Cartridge,Supplies,18,260.0,5,6,4,4446.0,AED
+ORD-00636,2025-03-07,UAE,Customer 055,Mei Tan,Filing Cabinet,Furniture,5,700.0,0,3,5,3500.0,AED
+ORD-00637,2025-03-07,UAE,Customer 061,Mei Tan,Standing Desk,Furniture,9,1600.0,10,6,4,12960.0,AED
+ORD-00638,2025-03-07,KSA,Customer 044,Mei Tan,Standing Desk,Furniture,8,1600.0,5,10,3,12160.0,AED
+ORD-00639,2025-03-07,UAE,Customer 031,Mei Tan,Monitor 27in,Electronics,12,900.0,0,4,4,10800.0,AED
+ORD-00640,2025-03-08,UAE,Customer 014,Omar Siddiqui,Office Chair,Furniture,11,450.0,0,4,5,4950.0,AED
+ORD-00641,09 Mar 2025,UAE,Customer 034,Layla Haddad,Standing Desk,Furniture,7,1600.0,10,6,4,10080.0,AED
+ORD-00642,2025-03-09,UAE,Customer 077,Omar Siddiqui,Paper Box,Supplies,65,85.0,0,3,4,5525.0,AED
+ORD-00643,2025-03-10,KSA,Customer 076,Layla Haddad,Filing Cabinet,Furniture,10,700.0,10,7,3,6300.0,AED
+ORD-00644,2025-03-11,United Arab Emirates,Customer 068,Omar Siddiqui,Paper Box,Supplies,94,85.0,15,3,4,6791.5,AED
+ORD-00645,2025-03-11,UAE,Customer 016,Omar Siddiqui,Filing Cabinet,Furniture,8,700.0,15,5,4,4760.0,AED
+ORD-00646,2025-03-15,Qatar,Customer 005,Mei Tan,Paper Box,Supplies,82,85.0,5,7,4,6621.5,AED
+ORD-00647,2025-03-16,Oman,Customer 064,Priya Menon,Laser Printer,Electronics,4,1200.0,15,5,4,4080.0,AED
+ORD-00648,2025-03-17,UAE,Customer 047,Priya Menon,Monitor 27in,Electronics,7,900.0,0,5,5,6300.0,AED
+ORD-00648,2025-03-17,UAE,Customer 047,Priya Menon,Monitor 27in,Electronics,7,900.0,0,5,5,6300.0,AED
+ORD-00649,2025-03-17,UAE,Customer 035,Omar Siddiqui,Office Chair,Furniture,22,450.0,20,7,4,7920.0,AED
+ORD-00650,2025-03-17,Oman,Customer 031,Priya Menon,Filing Cabinet,Furniture,7,700.0,0,5,3,4900.0,AED
+ORD-00651,2025-03-20,UAE,Customer 007,Daniel Costa,Paper Box,Supplies,41,85.0,0,6,4,3485.0,AED
+ORD-00652,2025-03-21,Oman,Customer 055,Layla Haddad,Laser Printer,Electronics,5,1200.0,5,3,5,5700.0,AED
+ORD-00653,2025-03-21,UAE,Customer 033,Daniel Costa,Monitor 27in,Electronics,15,900.0,10,6,,12150.0,AED
+ORD-00654,2025-03-22,KSA,Customer 050,Daniel Costa,Office Chair,Furniture,27,450.0,20,8,4,9720.0,AED
+ORD-00655,2025-03-23,Oman,Customer 029,Omar Siddiqui,Standing Desk,Furniture,5,1600.0,5,2,5,7600.0,AED
+ORD-00656,2025-03-23,KSA,Customer 038,Omar Siddiqui,Standing Desk,Furniture,6,1600.0,0,10,2,9600.0,AED
+ORD-00657,2025-03-23,UAE,Customer 022,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,5,4,4,5700.0,AED
+ORD-00657,2025-03-23,UAE,Customer 022,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,5,4,4,5700.0,AED
+ORD-00658,2025-03-23,UAE,Customer 032,Mei Tan,Laser Printer,Electronics,5,1200.0,0,5,4,6000.0,AED
+ORD-00659,2025-03-23,UAE,Customer 014,Layla Haddad,Office Chair,Furniture,15,450.0,10,4,5,6075.0,AED
+ORD-00660,2025-03-23,KSA,Customer 061,Mei Tan,Paper Box,Supplies,75,85.0,20,7,3,5100.0,AED
+ORD-00661,2025-03-23, Oman,Customer 033,Mei Tan,Filing Cabinet,Furniture,4,700.0,0,6,4,2800.0,AED
+ORD-00662,2025-03-25,UAE,Customer 078,Layla Haddad,Standing Desk,Furniture,5,1600.0,5,7,3,7600.0,AED
+ORD-00663,2025-03-25,KSA,Customer 053,Priya Menon,Laser Printer,Electronics,5,1200.0,0,11,2,6000.0,AED
+ORD-00664,2025-03-26,UAE,Customer 054,Mei Tan,Toner Cartridge,Supplies,37,260.0,20,5,3,7696.0,AED
+ORD-00665,2025-03-26,Oman,Customer 024,Priya Menon,Paper Box,Supplies,110,85.0,10,5,4,11360.25,AED
+ORD-00666,2025-03-26,UAE,Customer 008,Daniel Costa,Monitor 27in,Electronics,17,900.0,10,6,,13770.0,AED
+ORD-00667,2025-03-28,KSA,Customer 002,Daniel Costa,Laser Printer,Electronics,8,1200.0,15,8,3,8160.0,AED
+ORD-00667,2025-03-28,KSA,Customer 002,Daniel Costa,Laser Printer,Electronics,8,1200.0,15,8,3,8160.0,AED
+ORD-00668,2025-04-01,UAE,Customer 041,Priya Menon,Office Chair,Furniture,18,450.0,20,6,4,6480.0,AED
+ORD-00669,2025-04-01,KSA,Customer 009,Mei Tan,Filing Cabinet,Furniture,4,700.0,0,7,3,2800.0,AED
+ORD-00670,2025-04-03,UAE,Customer 013,Layla Haddad,Filing Cabinet,Furniture,5,700.0,0,4,5,3500.0,AED
+ORD-00671,2025-04-04,KSA,Customer 036,Priya Menon,Paper Box,Supplies,75,85.0,10,9,4,5737.5,AED
+ORD-00672,04/04/2025,UAE,Customer 044,Mei Tan,Standing Desk,Furniture,10,1600.0,20,2,4,12800.0,AED
+ORD-00673,2025-04-05,UAE,Customer 043,Omar Siddiqui,Laser Printer,Electronics,6,1200.0,15,3,5,6120.0,AED
+ORD-00674,05/04/2025,KSA,Customer 006,Mei Tan,Monitor 27in,Electronics,11,900.0,10,10,3,8910.0,AED
+ORD-00675,06 Apr 2025,KSA,Customer 051,Daniel Costa,Office Chair,Furniture,10,450.0,0,7,3,4500.0,AED
+ORD-00676,2025-04-06,Oman,Customer 075,Omar Siddiqui,Monitor 27in,Electronics,18,900.0,20,7,3,12960.0,AED
+ORD-00677,2025-04-07,UAE,Customer 056,Layla Haddad,Standing Desk,Furniture,5,1600.0,5,6,4,7600.0,AED
+ORD-00678,2025-04-08,UAE,Customer 078,Priya Menon,Paper Box,Supplies,48,85.0,0,5,5,4080.0,AED
+ORD-00679,2025-04-08,Qatar,Customer 067,Priya Menon,Toner Cartridge,Supplies,25,260.0,10,3,4,5850.0,AED
+ORD-00679,2025-04-08,Qatar,Customer 067,Priya Menon,Toner Cartridge,Supplies,25,260.0,10,3,4,5850.0,AED
+ORD-00680,2025-04-09,Oman,Customer 062,Mei Tan,Toner Cartridge,Supplies,23,260.0,5,5,3,5681.0,AED
+ORD-00681,2025-04-12,KSA,Customer 016,Daniel Costa,Paper Box,Supplies,66,85.0,15,9,3,4768.5,AED
+ORD-00682,2025-04-12,UAE,Customer 052,Layla Haddad,Paper Box,Supplies,43,85.0,5,5,5,3472.25,AED
+ORD-00683,2025-04-12,Oman,Customer 064,Mei Tan,Toner Cartridge,Supplies,20,260.0,0,5,4,5200.0,AED
+ORD-00684,2025-04-13,UAE,Customer 057,Priya Menon,Laser Printer,Electronics,5,1200.0,5,3,,5700.0,AED
+ORD-00685,2025-04-14,Oman,Customer 031,Daniel Costa,Paper Box,Supplies,44,85.0,0,4,5,3740.0,AED
+ORD-00686,2025-04-14,UAE,Customer 064,Omar Siddiqui,Filing Cabinet,Furniture,4,700.0,0,4,4,2800.0,AED
+ORD-00687,2025-04-15,KSA,Customer 035,Priya Menon,Laser Printer,Electronics,5,1200.0,5,10,2,5700.0,AED
+ORD-00688,2025-04-16,ksa,Customer 049,Daniel Costa,Laser Printer,Electronics,5,1200.0,10,10,4,5400.0,AED
+ORD-00689,2025-04-16,KSA,Customer 056,Layla Haddad,Filing Cabinet,Furniture,11,AED 700.00,15,10,3,6545.0,AED
+ORD-00690,2025-04-16,KSA,Customer 041,Layla Haddad,Office Chair,Furniture,15,450.0,0,7,4,6750.0,AED
+ORD-00691,16 Apr 2025,UAE,Customer 051,Priya Menon,Standing Desk,Furniture,4,1600.0,5,4,4,6080.0,AED
+ORD-00692,2025-04-16,KSA ,Customer 021,Daniel Costa,Toner Cartridge,Supplies,19,260.0,0,10,3,4940.0,AED
+ORD-00693,2025-04-17,UAE,Customer 067,Mei Tan,Paper Box,Supplies,98,85.0,10,6,4,7497.0,AED
+ORD-00694,2025-04-17,KSA,Customer 072,Daniel Costa,Monitor 27in,Electronics,19,900.0,15,9,3,14535.0,AED
+ORD-00695,2025-04-17,Oman,Customer 079,Mei Tan,Toner Cartridge,Supplies,31,260.0,10,3,4,7254.0,AED
+ORD-00696,2025-04-18,ksa,Customer 018,Omar Siddiqui,Monitor 27in,Electronics,10,900.0,10,11,3,8100.0,AED
+ORD-00697,2025-04-18,UAE,Customer 020,Mei Tan,Paper Box,Supplies,39,85.0,0,4,5,3315.0,AED
+ORD-00698,20/04/2025,Oman,Customer 029,Layla Haddad,Toner Cartridge,Supplies,22,260.0,20,2,4,4576.0,AED
+ORD-00699,20/04/2025,UAE,Customer 077,Daniel Costa,Monitor 27in,Electronics,18,900.0,15,7,4,13770.0,AED
+ORD-00700,2025-04-20,United Arab Emirates,Customer 070,Omar Siddiqui,Toner Cartridge,Supplies,22,260.0,10,4,4,5148.0,AED
+ORD-00701,2025-04-21,UAE,Customer 011,Layla Haddad,Paper Box,Supplies,105,85.0,10,3,,8032.5,AED
+ORD-00702,2025-04-22,UAE,Customer 048,Omar Siddiqui,Paper Box,Supplies,-101,85.0,10,6,4,7726.5,AED
+ORD-00703,2025-04-22,UAE,Customer 079,Daniel Costa,Office Chair,Furniture,12,450.0,5,3,,5130.0,AED
+ORD-00704,2025-04-22,UAE,Customer 018,Layla Haddad,Office Chair,Furniture,14,450.0,10,2,5,5670.0,AED
+ORD-00705,2025-04-24,UAE,Customer 041,Daniel Costa,Filing Cabinet,Furniture,5,700.0,5,6,4,4488.75,AED
+ORD-00706,26 Apr 2025,KSA,Customer 063,Layla Haddad,Laser Printer,Electronics,5,1200.0,10,11,2,5400.0,AED
+ORD-00707,2025-04-27,KSA,Customer 049,Daniel Costa,Office Chair,Furniture,16,AED 450.00,5,7,4,6840.0,AED
+ORD-00708,2025-04-27,UAE,Customer 050,Layla Haddad,Toner Cartridge,Supplies,25,260.0,15,5,4,5525.0,AED
+ORD-00709,2025-04-27, Oman,Customer 067,Mei Tan,Standing Desk,Furniture,7,1600.0,0,4,4,11200.0,AED
+ORD-00710,2025-04-28,UAE,Customer 022,Mei Tan,Paper Box,Supplies,82,85.0,0,5,,6970.0,AED
+ORD-00711,2025-04-28,U.A.E.,Customer 077,Omar Siddiqui,Standing Desk,Furniture,6,1600.0,0,6,3,9600.0,AED
+ORD-00712,2025-05-01,KSA,Customer 047,Priya Menon,Paper Box,Supplies,53,85.0,5,10,3,4279.75,AED
+ORD-00713,2025-05-02,KSA,Customer 020,Mei Tan,Laser Printer,Electronics,5,1200.0,0,8,3,6000.0,AED
+ORD-00714,2025-05-03,UAE,Customer 058,Layla Haddad,Office Chair,Furniture,29,450.0,20,2,5,10440.0,AED
+ORD-00715,2025-05-03,UAE,Customer 074,Daniel Costa,Office Chair,Furniture,13,450.0,0,6,,5850.0,AED
+ORD-00716,2025-05-06,KSA,Customer 056,Daniel Costa,Toner Cartridge,Supplies,18,260.0,5,8,3,4446.0,AED
+ORD-00717,2025-05-06,UAE,Customer 066,Priya Menon,Filing Cabinet,Furniture,5,700.0,5,5,4,3325.0,AED
+ORD-00718,2025-05-09,KSA,Customer 063,Priya Menon,Office Chair,Furniture,19,450.0,20,8,3,6840.0,AED
+ORD-00719,2025-05-10,KSA,,Omar Siddiqui,Office Chair,Furniture,26,450.0,15,11,3,9945.0,AED
+ORD-00720,2025-05-10,UAE,Customer 019,Daniel Costa,Monitor 27in,Electronics,13,900.0,10,3,4,10530.0,AED
+ORD-00721,2025-05-10,KSA,Customer 037,-,Filing Cabinet,Furniture,7,700.0,20,8,2,3920.0,AED
+ORD-00722,2025-05-11,UAE,Customer 019,Omar Siddiqui,Standing Desk,Furniture,9,1600.0,20,7,3,11520.0,AED
+ORD-00723,2025-05-11,UAE,Customer 008,Omar Siddiqui,Filing Cabinet,Furniture,10,700.0,5,3,5,6650.0,AED
+ORD-00724,2025-05-12,KSA,Customer 024,Omar Siddiqui,Office Chair,Furniture,14,450.0,10,6,4,5670.0,AED
+ORD-00724,2025-05-12,KSA,Customer 024,Omar Siddiqui,Office Chair,Furniture,15,450.0,10,6,4,6075.0,AED
+ORD-00725,2025-05-12,Oman,Customer 072,Priya Menon,Toner Cartridge,Supplies,18,260.0,10,5,4,4212.0,AED
+ORD-00726,2025-05-14,KSA,Customer 052,Daniel Costa,Office Chair,Furniture,21,450.0,20,9,3,7560.0,AED
+ORD-00727,2025-05-14,UAE,Customer 078,Mei Tan,Standing Desk,Furniture,8,1600.0,5,4,3,12160.0,AED
+ORD-00728,2025-05-14,UAE,Customer 035,Priya Menon,Office Chair,Furniture,12,450.0,10,4,4,4860.0,AED
+ORD-00729,2025-02-30,UAE,Customer 016,Mei Tan,Monitor 27in,Electronics,9,900.0,0,7,5,8100.0,AED
+ORD-00730,2025-05-15,KSA,Customer 076,Mei Tan,Laser Printer,Electronics,6,1200.0,10,8,3,6480.0,AED
+ORD-00731,2025-05-15,UAE,Customer 051,Omar Siddiqui,Office Chair,Furniture,22,450.0,15,5,,8415.0,AED
+ORD-00732,2025-05-15,UAE,Customer 051,Daniel Costa,Monitor 27in,Electronics,18,900.0,10,7,3,14580.0,AED
+ORD-00733,2025-05-15,UAE,Customer 038,Omar Siddiqui,Toner Cartridge,Supplies,33,260.0,20,4,4,6864.0,AED
+ORD-00734,2025-05-16,KSA,Customer 017,Mei Tan,Monitor 27in,Electronics,17,900.0,10,10,3,13770.0,AED
+ORD-00735,2025-05-16,Qatar,Customer 020,Mei Tan,Laser Printer,Electronics,3,1200.0,0,4,5,3600.0,AED
+ORD-00736,2025-05-17,KSA,Customer 009,Daniel Costa,Filing Cabinet,Furniture,12,700.0,15,8,3,7140.0,AED
+ORD-00737,2025-05-18,UAE,Customer 015,Layla Haddad,Office Chair,Furniture,14,450.0,0,6,4,6300.0,AED
+ORD-00738,2025-05-18,KSA,Customer 009,Layla Haddad,Paper Box,Supplies,64,85.0,0,8,3,5440.0,AED
+ORD-00739,18 May 2025,UAE,Customer 017,Layla Haddad,Monitor 27in,Electronics,12,900.0,0,5,4,10800.0,AED
+ORD-00740,2025-05-19,KSA,Customer 017,Daniel Costa,Office Chair,Furniture,14,450.0,20,7,4,5040.0,AED
+ORD-00741,2025-05-20,KSA,Customer 047,Mei Tan,Office Chair,Furniture,28,450.0,20,6,4,10080.0,AED
+ORD-00742,2025-05-20,UAE,Customer 034,Layla Haddad,Laser Printer,Electronics,6,1200.0,5,6,4,6840.0,AED
+ORD-00743,2025-05-20,KSA,Customer 023,Layla Haddad,Monitor 27in,Electronics,9,900.0,0,9,4,8100.0,AED
+ORD-00744,2025-05-21,UAE,Customer 001,Layla Haddad,Toner Cartridge,Supplies,22,AED 260.00,0,3,5,5720.0,AED
+ORD-00745,2025-05-21,UAE,Customer 031,Omar Siddiqui,Monitor 27in,Electronics,16,900.0,5,4,4,13680.0,AED
+ORD-00745,2025-05-21,UAE,Customer 031,Omar Siddiqui,Monitor 27in,Electronics,17,900.0,5,4,4,14535.0,AED
+ORD-00746,2025-05-21,UAE,Customer 054,Layla Haddad,Paper Box,Supplies,60,85.0,0,4,,5100.0,AED
+ORD-00747,2025-05-22,UAE,Customer 056,Daniel Costa,Filing Cabinet,Furniture,4,700.0,0,7,4,2800.0,AED
+ORD-00747,2025-05-22,UAE,Customer 056,Daniel Costa,Filing Cabinet,Furniture,4,700.0,0,7,4,2800.0,AED
+ORD-00748,2025-05-22,UAE,Customer 037,Daniel Costa,Filing Cabinet,Furniture,6,700.0,0,6,4,4200.0,AED
+ORD-00749,2025-05-22, Oman,Customer 027,Daniel Costa,Standing Desk,Furniture,6,1600.0,0,6,4,9600.0,AED
+ORD-00750,2025-05-23,UAE,Customer 054,Layla Haddad,Toner Cartridge,Supplies,21,260.0,0,7,4,5460.0,AED
+ORD-00751,2025-05-23,Oman,Customer 065,Priya Menon,Filing Cabinet,Furniture,8,700.0,20,4,5,4480.0,AED
+ORD-00752,2025-05-23,UAE,Customer 012,Daniel Costa,Office Chair,Furniture,11,450.0,0,2,5,4950.0,AED
+ORD-00753,2025-05-24,UAE,Customer 019,Daniel Costa,Monitor 27in,Electronics,13,900.0,5,5,,11115.0,AED
+ORD-00754,2025-05-24,Qatar,Customer 055,Layla Haddad,Monitor 27in,Electronics,14,900.0,10,5,4,11340.0,AED
+ORD-00755,2025-05-25,UAE,Customer 040,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,0,7,4,6000.0,AED
+ORD-00756,2025-05-26,KSA,Customer 045,Omar Siddiqui,Paper Box,Supplies,60,85.0,0,10,2,5100.0,AED
+ORD-00757,2025-05-28,UAE,Customer 054,Omar Siddiqui,Monitor 27in,Electronics,9,900.0,0,5,4,8100.0,AED
+ORD-00758,2025-05-28, Oman,Customer 042,Priya Menon,Monitor 27in,Electronics,10,900.0,0,3,5,9000.0,AED
+ORD-00759,28/05/2025,UAE,Customer 005,Daniel Costa,Laser Printer,Electronics,3,1200.0,0,7,4,3600.0,AED
+ORD-00760,2025-06-01,Oman,Customer 066,Layla Haddad,Monitor 27in,Electronics,17,900.0,20,3,4,12240.0,AED
+ORD-00761,2025-06-03,UAE,Customer 062,Omar Siddiqui,Monitor 27in,Electronics,8,900.0,0,5,5,7200.0,AED
+ORD-00762,03 Jun 2025,KSA,Customer 037,Daniel Costa,Filing Cabinet,Furniture,8,700.0,20,8,3,4480.0,AED
+ORD-00763,2025-06-04,KSA,Customer 055,Mei Tan,Standing Desk,Furniture,8,1600.0,5,10,3,12160.0,AED
+ORD-00764,2025-06-05,Oman,Customer 031,Daniel Costa,Monitor 27in,Electronics,11,900.0,15,5,4,8415.0,AED
+ORD-00765,2025-06-05,UAE,Customer 062,Mei Tan,Paper Box,Supplies,93,85.0,5,7,4,7509.75,AED
+ORD-00766,07 Jun 2025,UAE,Customer 067,Daniel Costa,Standing Desk,Furniture,8,1600.0,20,2,5,10240.0,AED
+ORD-00767,2025-06-08,KSA,Customer 069,Omar Siddiqui,Monitor 27in,Electronics,7,900.0,0,11,2,6300.0,AED
+ORD-00768,2025-06-09,UAE,Customer 002,Daniel Costa,Toner Cartridge,Supplies,22,260.0,10,4,5,5148.0,AED
+ORD-00769,2025-06-09,KSA,Customer 050,Omar Siddiqui,Office Chair,Furniture,9,450.0,0,9,5,4050.0,AED
+ORD-00770,2025-06-09,Oman,Customer 048,Layla Haddad,Filing Cabinet,Furniture,4,700.0,0,4,,2800.0,AED
+ORD-00771,2025-06-09,Qatar,Customer 018,Daniel Costa,Monitor 27in,Electronics,14,900.0,5,7,3,11970.0,AED
+ORD-00772,2025-06-10,Qatar,Customer 029,Daniel Costa,Paper Box,Supplies,67,85.0,5,7,3,5410.25,AED
+ORD-00773,2025-06-10,KSA,Customer 036,Omar Siddiqui,Monitor 27in,Electronics,14,900.0,0,7,3,12600.0,AED
+ORD-00774,2025-06-10,UAE,Customer 063,N/A,Filing Cabinet,Furniture,4,700.0,0,3,4,2800.0,AED
+ORD-00775,2025-06-10,Oman,Customer 010,Priya Menon,Laser Printer,Electronics,5,1200.0,0,3,5,6000.0,AED
+ORD-00776,2025-06-10,UAE,Customer 035,Daniel Costa,Standing Desk,Furniture,7,1600.0,15,2,4,9520.0,AED
+ORD-00777,2025-06-11,UAE,Customer 076,Layla Haddad,Monitor 27in,Electronics,8,900.0,0,6,4,7200.0,AED
+ORD-00778,2025-06-11,UAE,Customer 076,Layla Haddad,Paper Box,Supplies,73,85.0,15,2,5,5274.25,AED
+ORD-00779,2025-06-12,KSA,Customer 064,Priya Menon,Standing Desk,Furniture,6,1600.0,0,9,3,9600.0,AED
+ORD-00780,2025-06-13,KSA,Customer 008,Mei Tan,Office Chair,Furniture,21,450.0,10,10,3,8505.0,AED
+ORD-00781,2025-06-13,UAE,Customer 011,Layla Haddad,Toner Cartridge,Supplies,19,260.0,0,7,4,4940.0,AED
+ORD-00782,2025-06-13,UAE,Customer 028,Layla Haddad,Paper Box,Supplies,74,85.0,0,3,4,6290.0,AED
+ORD-00783,2025-06-13,UAE,Customer 049,Layla Haddad,Filing Cabinet,Furniture,8,700.0,15,3,,4760.0,AED
+ORD-00784,2025-06-14,UAE,Customer 011,Layla Haddad,Monitor 27in,Electronics,17,900.0,20,4,3,12240.0,AED
+ORD-00785,2025-06-14,UAE,Customer 030,Layla Haddad,Paper Box,Supplies,71,85.0,10,3,5,5431.5,AED
+ORD-00786,2025-06-15,Oman,Customer 024,Daniel Costa,Monitor 27in,Electronics,12,900.0,0,7,3,10800.0,AED
+ORD-00787,2025-06-16,KSA,Customer 080,Layla Haddad,Office Chair,Furniture,18,450.0,20,9,4,6480.0,AED
+ORD-00788,2025-06-18,UAE,Customer 060,Daniel Costa,Office Chair,Furniture,16,AED 450.00,0,2,5,7200.0,AED
+ORD-00789,2025-06-18,UAE,Customer 052,Mei Tan,Monitor 27in,Electronics,13,900.0,0,4,4,11700.0,AED
+ORD-00790,2025-06-18,KSA,Customer 015,Omar Siddiqui,Filing Cabinet,Furniture,13,700.0,15,7,4,7735.0,AED
+ORD-00791,2025-06-18,UAE,Customer 030,Layla Haddad,Monitor 27in,Electronics,11,900.0,0,5,4,9900.0,AED
+ORD-00792,2025-06-18,UAE,Customer 005,Layla Haddad,Monitor 27in,Electronics,12,900.0,0,3,5,10800.0,AED
+ORD-00793,2025-06-19,Oman,Customer 017,Priya Menon,Office Chair,Furniture,13,450.0,5,7,4,5557.5,AED
+ORD-00794,2025-06-20,KSA,Customer 045,Daniel Costa,Standing Desk,Furniture,9,1600.0,15,10,,12240.0,AED
+ORD-00795,2025-06-20,UAE,Customer 006,Mei Tan,Standing Desk,Furniture,7,1600.0,10,3,4,10080.0,AED
+ORD-00796,2025-06-20,KSA,Customer 057,Priya Menon,Office Chair,Furniture,19,450.0,5,7,3,8122.5,AED
+ORD-00797,2025-06-23,KSA,Customer 035,Omar Siddiqui,Toner Cartridge,Supplies,19,260.0,0,8,3,4940.0,AED
+ORD-00798,2025-06-23,KSA,Customer 038,Priya Menon,Filing Cabinet,Furniture,13,700.0,20,11,,7280.0,AED
+ORD-00799,2025-06-24,Qatar,Customer 036,Daniel Costa,Filing Cabinet,Furniture,5,700.0,0,4,4,3500.0,AED
+ORD-00800,2025-06-25,Oman,Customer 043,Mei Tan,Standing Desk,Furniture,5,1600.0,5,3,5,7600.0,AED
+ORD-00801,2025-06-25,Oman,Customer 001,Priya Menon,Filing Cabinet,Furniture,6,700.0,5,7,,3990.0,AED
+ORD-00802,2025-06-26,Qatar,Customer 018,Layla Haddad,Filing Cabinet,Furniture,8,700.0,10,4,5,5040.0,AED
+ORD-00803,2025-06-26,KSA,Customer 011,Omar Siddiqui,Laser Printer,Electronics,5,1200.0,0,11,2,6000.0,AED
+ORD-00804,2025-06-26,UAE,Customer 051,Omar Siddiqui,Office Chair,Furniture,8,450.0,0,2,4,3600.0,AED
+ORD-00805,2025-06-27,KSA,Customer 025,Mei Tan,Standing Desk,Furniture,9,1600.0,10,6,4,12960.0,AED
+ORD-00806,2025-06-27,UAE,Customer 009,Layla Haddad,Monitor 27in,Electronics,20,900.0,10,2,4,16200.0,AED
+ORD-00807,2025-06-27,UAE,Customer 002,Omar Siddiqui,Paper Box,Supplies,110,85.0,20,6,4,7480.0,AED
+ORD-00808,2025-06-27,UAE,Customer 068,Omar Siddiqui,Office Chair,Furniture,11,450.0,0,2,5,4950.0,AED
+ORD-00809,2025-06-27,Oman,Customer 060,Omar Siddiqui,Toner Cartridge,Supplies,21,260.0,10,5,5,4914.0,AED
+ORD-00810,2025-06-27,UAE,Customer 040,Priya Menon,Office Chair,Furniture,18,450.0,10,5,4,7290.0,AED
+ORD-00811,2025-06-28,UAE,Customer 001,Priya Menon,Office Chair,Furniture,19,450.0,5,3,5,8122.5,AED
+ORD-00812,2025-06-28,Oman,Customer 018,Priya Menon,Standing Desk,Furniture,5,1600.0,0,2,5,8000.0,AED
+ORD-00813,2025-06-28,Oman,Customer 039,Priya Menon,Paper Box,Supplies,43,85.0,0,7,3,3655.0,AED
+ORD-00813,2025-06-28,Oman,Customer 039,Priya Menon,Paper Box,Supplies,43,85.0,0,7,3,3655.0,AED
+ORD-00814,01/07/2025,KSA,Customer 060,Omar Siddiqui,Laser Printer,Electronics,4,1200.0,20,6,5,3840.0,AED
+ORD-00815,2025-07-01,U.A.E.,Customer 062,Omar Siddiqui,Laser Printer,Electronics,3,1200.0,0,5,4,3600.0,AED
+ORD-00816,2025-07-01,KSA,Customer 046,Daniel Costa,Monitor 27in,Electronics,21,900.0,15,7,4,16065.0,AED
+ORD-00817,2025-07-02,UAE,Customer 031,Daniel Costa,Monitor 27in,Electronics,20,900.0,15,5,,15300.0,AED
+ORD-00818,2025-07-02,UAE,Customer 068,Mei Tan,Office Chair,Furniture,21,450.0,15,3,5,8032.5,AED
+ORD-00819,2025-07-02,UAE,Customer 022,Mei Tan,Office Chair,Furniture,20,450.0,10,3,,8100.0,AED
+ORD-00820,03/07/2025,Qatar,Customer 068,Omar Siddiqui,Monitor 27in,Electronics,12,900.0,5,5,4,10260.0,AED
+ORD-00821,2025-07-03,KSA,Customer 022,-,Filing Cabinet,Furniture,8,700.0,0,10,3,5600.0,AED
+ORD-00822,2025-07-04,Qatar,Customer 045,Mei Tan,Filing Cabinet,Furniture,10,700.0,10,5,,6300.0,AED
+ORD-00823,2025-07-04,Qatar,Customer 004,Mei Tan,Laser Printer,Electronics,7,1200.0,20,7,4,6720.0,AED
+ORD-00824,2025-07-07,UAE,,Mei Tan,Filing Cabinet,Furniture,6,700.0,0,3,5,4200.0,AED
+ORD-00825,2025-07-07,KSA,Customer 071,Layla Haddad,Monitor 27in,Electronics,17,900.0,10,10,3,13770.0,AED
+ORD-00826,2025-07-07,ksa,Customer 041,Priya Menon,Toner Cartridge,Supplies,23,260.0,0,7,4,5980.0,AED
+ORD-00827,09 Jul 2025,UAE,Customer 020,Omar Siddiqui,Laser Printer,Electronics,6,1200.0,20,6,4,5760.0,AED
+ORD-00828,2025-07-09,UAE,Customer 033,Layla Haddad,Paper Box,Supplies,60,85.0,10,3,3,4590.0,AED
+ORD-00829,2025-07-10,UAE,Customer 003,Layla Haddad,Monitor 27in,Electronics,16,900.0,5,5,4,13680.0,AED
+ORD-00830,2025-07-10,KSA,Customer 053,Mei Tan,Filing Cabinet,Furniture,15,700.0,20,9,3,8400.0,AED
+ORD-00831,2025-07-11,KSA,Customer 044,Omar Siddiqui,Office Chair,Furniture,21,450.0,10,8,3,8505.0,AED
+ORD-00832,2025-07-11,Qatar,Customer 058,Mei Tan,Toner Cartridge,Supplies,35,260.0,10,4,4,8190.0,AED
+ORD-00833,2025-07-11,KSA,Customer 009,Mei Tan,Monitor 27in,Electronics,13,900.0,15,9,,9945.0,AED
+ORD-00834,2025-07-12,KSA,Customer 043,Mei Tan,Paper Box,Supplies,42,85.0,0,8,4,3570.0,AED
+ORD-00835,14 Jul 2025,UAE,Customer 033,Priya Menon,Office Chair,Furniture,29,450.0,20,4,4,10440.0,AED
+ORD-00836,2025-07-16,UAE,Customer 010,Priya Menon,Filing Cabinet,Furniture,7,700.0,20,5,5,3920.0,AED
+ORD-00837,2025-07-16,UAE,,Priya Menon,Paper Box,Supplies,76,85.0,0,7,3,6460.0,AED
+ORD-00838,2025-07-17,KSA,Customer 080,Priya Menon,Laser Printer,Electronics,5,1200.0,5,7,3,5700.0,AED
+ORD-00839,2025-07-17,UAE,Customer 043,Priya Menon,Toner Cartridge,Supplies,26,260.0,0,5,4,6760.0,AED
+ORD-00840,2025-07-18,UAE,Customer 057,Daniel Costa,Monitor 27in,Electronics,12,900.0,0,5,4,10800.0,AED
+ORD-00841,2025-07-19,UAE,Customer 008,Omar Siddiqui,Toner Cartridge,Supplies,15,260.0,0,2,4,3900.0,AED
+ORD-00842,2025-07-19,UAE,Customer 077,Priya Menon,Paper Box,Supplies,119,85.0,15,7,3,8597.75,AED
+ORD-00843,2025-07-19,KSA,Customer 034,Omar Siddiqui,Toner Cartridge,Supplies,24,260.0,5,10,4,5928.0,AED
+ORD-00844,2025-07-20,UAE,Customer 018,Daniel Costa,Toner Cartridge,Supplies,19,260.0,0,7,3,4940.0,AED
+ORD-00845,2025-07-21,UAE,Customer 037,Daniel Costa,Monitor 27in,Electronics,12,900.0,20,6,4,8640.0,AED
+ORD-00846,21/07/2025,Qatar,Customer 039,Omar Siddiqui,Paper Box,Supplies,95,85.0,10,5,4,7267.5,AED
+ORD-00847,2025-07-22,KSA,Customer 071,Priya Menon,Laser Printer,Electronics,6,1200.0,20,8,4,5760.0,AED
+ORD-00848,2025-07-22,UAE,Customer 075,Layla Haddad,Toner Cartridge,Supplies,18,260.0,0,2,5,4680.0,AED
+ORD-00849,2025-07-22,UAE,Customer 046,Layla Haddad,Toner Cartridge,Supplies,39,260.0,10,6,5,9126.0,AED
+ORD-00850,2025-07-26,UAE,Customer 001,Mei Tan,Filing Cabinet,Furniture,7,700.0,15,7,4,4165.0,AED
+ORD-00851,2025-07-26,KSA,Customer 028,Daniel Costa,Filing Cabinet,Furniture,12,700.0,15,7,,7140.0,AED
+ORD-00852,2025-07-28,UAE,Customer 011,Omar Siddiqui,Toner Cartridge,Supplies,24,260.0,10,5,5,5616.0,AED
+ORD-00853,2025-07-28,KSA,Customer 027,Omar Siddiqui,Paper Box,Supplies,60,85.0,5,10,2,4845.0,AED
+ORD-00854,28/07/2025,KSA,Customer 032,Daniel Costa,Filing Cabinet,Furniture,10,700.0,20,9,3,5600.0,AED
+ORD-00855,2025-08-01,UAE,Customer 077,Omar Siddiqui,Standing Desk,Furniture,7,1600.0,0,7,4,11200.0,AED
+ORD-00856,2025-08-01,Oman,Customer 010,Omar Siddiqui,Paper Box,Supplies,84,85.0,10,5,3,6426.0,AED
+ORD-00857,2025-08-02,UAE,,Priya Menon,Filing Cabinet,Furniture,7,700.0,5,2,5,4655.0,AED
+ORD-00858,2025-08-02,UAE,Customer 061,Omar Siddiqui,Toner Cartridge,Supplies,24,260.0,0,3,5,6240.0,AED
+ORD-00859,2025-08-03,ksa,Customer 003,Priya Menon,Paper Box,Supplies,37,85.0,0,10,3,3145.0,AED
+ORD-00860,2025-08-03,Oman,Customer 005,Omar Siddiqui,Office Chair,Furniture,11,450.0,0,3,5,4950.0,AED
+ORD-00861,2025-08-03,Saudi Arabia,Customer 043,Mei Tan,Toner Cartridge,Supplies,34,260.0,10,6,4,7956.0,AED
+ORD-00862,2025-08-03,UAE,Customer 040,Omar Siddiqui,Toner Cartridge,Supplies,18,260.0,10,7,3,4212.0,AED
+ORD-00863,2025-08-04,UAE,Customer 064,Priya Menon,Filing Cabinet,Furniture,4,700.0,0,5,5,2800.0,AED
+ORD-00864,2025-08-04,KSA,Customer 024,Omar Siddiqui,Filing Cabinet,Furniture,8,700.0,150,10,3,5600.0,AED
+ORD-00865,2025-08-04,KSA,Customer 038,Mei Tan,Filing Cabinet,Furniture,5,700.0,0,9,3,3500.0,AED
+ORD-00866,2025-08-05,KSA,Customer 045,Priya Menon,Monitor 27in,Electronics,11,900.0,10,6,4,8910.0,AED
+ORD-00867,2025-08-05,UAE,Customer 001,Mei Tan,Paper Box,Supplies,54,85.0,5,5,4,4360.5,AED
+ORD-00868,2025-08-05,KSA,Customer 045,Layla Haddad,Filing Cabinet,Furniture,9,700.0,10,7,4,5670.0,AED
+ORD-00869,2025-08-06,Qatar,Customer 068,Mei Tan,Toner Cartridge,Supplies,16,260.0,5,2,5,3952.0,AED
+ORD-00870,2025-08-06,UAE,Customer 055,Mei Tan,Laser Printer,Electronics,5,1200.0,5,5,,5700.0,AED
+ORD-00871,2025-08-06,Oman,Customer 009,Mei Tan,Paper Box,Supplies,-72,85.0,0,4,4,6120.0,AED
+ORD-00872,2025-08-08,Qatar,Customer 046,Priya Menon,Standing Desk,Furniture,13,1600.0,20,7,3,16640.0,AED
+ORD-00873,2025-08-09,Oman,Customer 043,Priya Menon,Standing Desk,Furniture,6,1600.0,10,5,4,8640.0,AED
+ORD-00874,2025-08-09,KSA,Customer 047,Layla Haddad,Filing Cabinet,Furniture,8,700.0,0,11,3,5600.0,AED
+ORD-00875,2025-08-09,UAE,Customer 024,Mei Tan,Filing Cabinet,Furniture,6,700.0,0,4,4,4200.0,AED
+ORD-00876,2025-08-11,Qatar,Customer 046,Daniel Costa,Monitor 27in,Electronics,8,900.0,5,6,4,6840.0,AED
+ORD-00877,2025-08-11,oman,Customer 019,Daniel Costa,Monitor 27in,Electronics,8,900.0,0,7,3,7200.0,AED
+ORD-00878,2025-08-12,Oman,Customer 011,Priya Menon,Toner Cartridge,Supplies,24,260.0,0,4,4,6240.0,AED
+ORD-00879,2025-08-13,KSA,Customer 063,Daniel Costa,Laser Printer,Electronics,4,1200.0,0,6,3,4800.0,AED
+ORD-00880,2025-08-13,UAE,Customer 068,Omar Siddiqui,Paper Box,Supplies,76,85.0,10,6,3,5814.0,AED
+ORD-00881,2025-08-13,UAE,Customer 076,Layla Haddad,Laser Printer,Electronics,5,1200.0,5,6,4,7695.0,AED
+ORD-00882,2025-08-13,UAE,Customer 056,Mei Tan,Monitor 27in,Electronics,12,900.0,10,6,4,9720.0,AED
+ORD-00883,2025-08-13,UAE,,Mei Tan,Paper Box,Supplies,99,85.0,5,2,5,7994.25,AED
+ORD-00884,2025-08-13,UAE,Customer 050,Daniel Costa,Filing Cabinet,Furniture,8,700.0,0,5,4,5600.0,AED
+ORD-00885,2025-08-17,Oman,Customer 008,Mei Tan,Toner Cartridge,Supplies,25,260.0,0,2,4,6500.0,AED
+ORD-00886,2025-08-17,KSA,Customer 008,Mei Tan,Office Chair,Furniture,13,450.0,0,8,3,5850.0,AED
+ORD-00887,2025-08-17,KSA,Customer 031,Daniel Costa,Toner Cartridge,Supplies,24,260.0,5,11,2,5928.0,AED
+ORD-00888,2025-08-18,UAE,Customer 046,Priya Menon,Filing Cabinet,Furniture,11,700.0,15,7,4,6545.0,AED
+ORD-00889,2025-08-19,KSA,Customer 006,Priya Menon,Toner Cartridge,Supplies,41,260.0,20,11,3,8528.0,AED
+ORD-00890,2025-08-19,UAE,Customer 021,Layla Haddad,Toner Cartridge,Supplies,23,260.0,10,3,5,5382.0,AED
+ORD-00891,2025-08-19,UAE,Customer 015,Omar Siddiqui,Standing Desk,Furniture,9,1600.0,10,4,,12960.0,AED
+ORD-00892,2025-08-19,KSA,Customer 022,Priya Menon,Paper Box,Supplies,64,85.0,5,7,4,5168.0,AED
+ORD-00893,2025-08-19,UAE,Customer 066,Mei Tan,Laser Printer,Electronics,6,1200.0,5,7,4,6840.0,AED
+ORD-00894,2025-08-20,UAE,Customer 010,Layla Haddad,Filing Cabinet,Furniture,11,700.0,10,4,4,6930.0,AED
+ORD-00895,2025-08-21,UAE,Customer 051,Priya Menon,Toner Cartridge,Supplies,22,260.0,0,4,5,5720.0,AED
+ORD-00896,2025-08-21,UAE,Customer 041,Priya Menon,Standing Desk,Furniture,3,1600.0,0,2,5,4800.0,AED
+ORD-00897,2025-08-23,Oman,Customer 005,Daniel Costa,Filing Cabinet,Furniture,6,700.0,5,3,4,3990.0,AED
+ORD-00898,2025-08-24,Qatar,Customer 056,Omar Siddiqui,Office Chair,Furniture,11,450.0,10,2,5,4455.0,AED
+ORD-00899,2025-08-24,UAE,Customer 035,Daniel Costa,Filing Cabinet,Furniture,8,700.0,10,6,,5040.0,AED
+ORD-00900,2025-08-25,UAE,Customer 024,Layla Haddad,Office Chair,Furniture,23,450.0,20,3,4,8280.0,AED
+ORD-00901,2025-08-26,Qatar,Customer 029,Mei Tan,Standing Desk,Furniture,4,1600.0,0,3,4,6400.0,AED
+ORD-00902,2025-08-26,U.A.E.,Customer 048,Layla Haddad,Filing Cabinet,Furniture,8,700.0,0,5,4,5600.0,AED
+ORD-00903,2025-08-26,KSA,Customer 041,Mei Tan,Paper Box,Supplies,70,85.0,0,6,4,5950.0,AED
+ORD-00904,2025-08-26,UAE,Customer 007,Priya Menon,Paper Box,Supplies,73,85.0,0,5,,6205.0,AED
+ORD-00905,2025-08-27,KSA,Customer 032,Mei Tan,Standing Desk,Furniture,9,1600.0,20,10,,11520.0,AED
+ORD-00906,27/08/2025,UAE,Customer 065,Omar Siddiqui,Office Chair,Furniture,9,450.0,0,7,4,4050.0,AED
+ORD-00907,2025-08-27,KSA,,Layla Haddad,Standing Desk,Furniture,8,1600.0,15,6,5,10880.0,AED
+ORD-00908,2025-08-28,KSA,,Daniel Costa,Office Chair,Furniture,24,450.0,20,6,3,8640.0,AED
+ORD-00909,2025-08-28,UAE,Customer 039,Mei Tan,Laser Printer,Electronics,5,1200.0,0,7,,6000.0,AED
+ORD-00910,2025-09-01,KSA,Customer 001,Omar Siddiqui,Paper Box,Supplies,72,85.0,15,8,3,5202.0,AED
+ORD-00911,2025-09-01,UAE,Customer 049,Daniel Costa,Paper Box,Supplies,66,85.0,0,2,5,5610.0,AED
+ORD-00912,2025-09-01,UAE,Customer 057,Priya Menon,Office Chair,Furniture,21,450.0,10,2,5,8505.0,AED
+ORD-00913,2025-09-01,KSA,Customer 024,Priya Menon,Paper Box,Supplies,82,AED 85.00,5,6,4,6621.5,AED
+ORD-00914,2025-09-01,UAE,Customer 048,Priya Menon,Filing Cabinet,Furniture,7,700.0,20,5,4,3920.0,AED
+ORD-00915,2025-09-01,KSA,,Mei Tan,Laser Printer,Electronics,7,1200.0,15,8,3,7140.0,AED
+ORD-00916,2025-09-02,UAE,Customer 079,Mei Tan,Filing Cabinet,Furniture,7,700.0,5,3,4,4655.0,AED
+ORD-00917,2025-09-03,UAE,Customer 027,Layla Haddad,Paper Box,Supplies,60,85.0,0,4,4,5100.0,AED
+ORD-00918,04/09/2025,UAE,Customer 006,Daniel Costa,Toner Cartridge,Supplies,23,260.0,5,2,5,5681.0,AED
+ORD-00919,2025-09-04,UAE,Customer 029,Omar Siddiqui,Paper Box,Supplies,76,85.0,15,4,5,5491.0,AED
+ORD-00920,2025-09-05,KSA,Customer 066,Mei Tan,Filing Cabinet,Furniture,7,700.0,10,11,2,4410.0,AED
+ORD-00921,2025-09-06,KSA ,Customer 072,Mei Tan,Laser Printer,Electronics,6,1200.0,20,8,4,5760.0,AED
+ORD-00922,2025-09-06,UAE,Customer 074,Mei Tan,Office Chair,Furniture,12,450.0,5,5,4,5130.0,AED
+ORD-00923,2025-09-07,UAE,,Priya Menon,Paper Box,Supplies,38,85.0,0,4,3,3230.0,AED
+ORD-00924,2025-09-08,KSA,Customer 061,Layla Haddad,Filing Cabinet,Furniture,13,700.0,15,7,,7735.0,AED
+ORD-00925,2025-09-09,UAE,Customer 039,Daniel Costa,Standing Desk,Furniture,10,1600.0,20,5,5,12800.0,AED
+ORD-00926,2025-09-10,UAE,Customer 039,Mei Tan,Laser Printer,Electronics,4,1200.0,5,6,5,4560.0,AED
+ORD-00927,2025-09-10,KSA,Customer 031,Priya Menon,Monitor 27in,Electronics,15,900.0,10,6,4,12150.0,AED
+ORD-00928,2025-09-11,KSA,Customer 051,Priya Menon,Paper Box,Supplies,45,85.0,0,9,3,3825.0,AED
+ORD-00929,2025-09-11,UAE,Customer 033,Daniel Costa,Monitor 27in,Electronics,12,900.0,20,3,5,8640.0,AED
+ORD-00930,2025-09-11,UAE,Customer 026,Layla Haddad,Filing Cabinet,Furniture,6,700.0,5,5,,3990.0,AED
+ORD-00931,2025-09-11,KSA,Customer 049,Mei Tan,Standing Desk,Furniture,9,1600.0,10,11,2,12960.0,AED
+ORD-00932,2025-09-12,UAE,Customer 044,Layla Haddad,Toner Cartridge,Supplies,25,260.0,10,4,4,5850.0,AED
+ORD-00933,2025-09-12,UAE,Customer 064,Priya Menon,Standing Desk,Furniture,6,1600.0,5,3,5,9120.0,AED
+ORD-00934,2025-09-12,KSA,Customer 059,Mei Tan,Monitor 27in,Electronics,10,900.0,10,11,2,8100.0,AED
+ORD-00935,2025-09-13,UAE,Customer 071,Mei Tan,Office Chair,Furniture,19,450.0,5,4,4,8122.5,AED
+ORD-00936,2025-09-13,UAE,Customer 034,Mei Tan,Filing Cabinet,Furniture,5,700.0,0,6,3,3500.0,AED
+ORD-00937,2025-09-13,QATAR,Customer 010,Priya Menon,Standing Desk,Furniture,7,1600.0,0,5,3,11200.0,AED
+ORD-00938,2025-09-13,UAE,Customer 004,Priya Menon,Paper Box,Supplies,64,85.0,15,3,5,4624.0,AED
+ORD-00939,2025-09-14,KSA,,Priya Menon,Laser Printer,Electronics,3,1200.0,0,8,3,3600.0,AED
+ORD-00940,2025-09-14,KSA,Customer 067,Mei Tan,Office Chair,Furniture,24,450.0,20,11,3,8640.0,AED
+ORD-00941,2025-09-14,UAE,Customer 018,Priya Menon,Laser Printer,Electronics,3,1200.0,0,4,4,3600.0,AED
+ORD-00942,2025-09-14,KSA ,Customer 001,Omar Siddiqui,Filing Cabinet,Furniture,8,700.0,5,6,3,5320.0,AED
+ORD-00943,2025-09-14,Qatar,Customer 058,Layla Haddad,Filing Cabinet,Furniture,8,700.0,20,2,5,4480.0,AED
+ORD-00944,2025-09-15,UAE,Customer 054,Priya Menon,Paper Box,Supplies,96,85.0,15,4,3,6936.0,AED
+ORD-00945,2025-09-15,Qatar,Customer 058,Daniel Costa,Paper Box,Supplies,72,85.0,15,3,5,5202.0,AED
+ORD-00946,2025-09-16,UAE,Customer 016,Mei Tan,Office Chair,Furniture,26,450.0,20,2,4,9360.0,AED
+ORD-00947,2025-09-16,KSA,Customer 019,Priya Menon,Office Chair,Furniture,22,450.0,20,6,3,7920.0,AED
+ORD-00948,2025-09-16,UAE,Customer 023,Omar Siddiqui,Office Chair,Furniture,9,450.0,0,4,,4050.0,AED
+ORD-00949,2025-09-16,UAE,Customer 021,Daniel Costa,Laser Printer,Electronics,4,1200.0,5,3,5,4560.0,AED
+ORD-00950,2025-09-16,UAE,Customer 011,Mei Tan,Laser Printer,Electronics,5,1200.0,0,4,5,6000.0,AED
+ORD-00951,2025-09-17,UAE,Customer 071,Mei Tan,Paper Box,Supplies,50,85.0,5,2,5,4037.5,AED
+ORD-00952,2025-09-17,KSA,Customer 050,Omar Siddiqui,Paper Box,Supplies,66,85.0,10,9,2,5049.0,AED
+ORD-00953,2025-09-18,KSA,Customer 027,Omar Siddiqui,Standing Desk,Furniture,7,1600.0,15,9,3,9520.0,AED
+ORD-00954,2025-09-18,UAE,Customer 031,Daniel Costa,Office Chair,Furniture,11,450.0,0,2,5,4950.0,AED
+ORD-00955,2025-09-18,Oman,Customer 047,Daniel Costa,Laser Printer,Electronics,7,1200.0,10,7,3,7560.0,AED
+ORD-00956,2025-09-19,Qatar,Customer 046,Mei Tan,Standing Desk,Furniture,7,1600.0,5,4,5,10640.0,AED
+ORD-00957,2025-09-19,KSA,Customer 025,Omar Siddiqui,Toner Cartridge,Supplies,36,260.0,10,8,3,8424.0,AED
+ORD-00958,2025-09-20,Oman,Customer 038,Daniel Costa,Laser Printer,Electronics,4,1200.0,0,6,4,4800.0,AED
+ORD-00959,2025-09-21,Oman,Customer 038,Omar Siddiqui,Laser Printer,Electronics,4,1200.0,0,2,5,4800.0,AED
+ORD-00960,2025-09-22,UAE,Customer 003,Daniel Costa,Paper Box,Supplies,45,85.0,5,3,,3633.75,AED
+ORD-00961,2025-09-22,KSA,Customer 002,Omar Siddiqui,Office Chair,Furniture,18,450.0,5,7,3,7695.0,AED
+ORD-00962,2025-09-23,KSA,Customer 046,Omar Siddiqui,Toner Cartridge,Supplies,21,260.0,0,6,5,5460.0,AED
+ORD-00963,23 Sep 2025,UAE,Customer 051,Mei Tan,Toner Cartridge,Supplies,13,260.0,0,3,4,3380.0,AED
+ORD-00964,2025-09-23,Oman,Customer 045,Priya Menon,Standing Desk,Furniture,6,1600.0,10,2,5,8640.0,AED
+ORD-00965,24/09/2025,Qatar,Customer 052,Daniel Costa,Office Chair,Furniture,22,450.0,20,6,4,7920.0,AED
+ORD-00966,2025-09-25,UAE,Customer 003,Priya Menon,Laser Printer,Electronics,6,1200.0,20,6,,5760.0,AED
+ORD-00967,2025-09-25,UAE,Customer 075,Mei Tan,Standing Desk,Furniture,5,1600.0,0,6,4,8000.0,AED
+ORD-00968,2025-09-25,KSA,Customer 047,Daniel Costa,Office Chair,Furniture,17,450.0,0,7,3,7650.0,AED
+ORD-00969,2025-09-26,UAE,Customer 027,Priya Menon,Toner Cartridge,Supplies,21,260.0,0,7,4,5460.0,AED
+ORD-00970,2025-09-27,UAE,Customer 054,Daniel Costa,Laser Printer,Electronics,4,1200.0,10,5,,4320.0,AED
+ORD-00971,2025-09-27,UAE,Customer 073,Omar Siddiqui,Monitor 27in,Electronics,19,900.0,20,6,4,13680.0,AED
+ORD-00972,27/09/2025,UAE,Customer 051,Priya Menon,Monitor 27in,Electronics,13,900.0,10,4,4,10530.0,AED
+ORD-00973,2025-09-27,UAE,Customer 041,Priya Menon,Standing Desk,Furniture,6,1600.0,5,3,5,9120.0,AED
+ORD-00974,2025-10-01,Qatar,Customer 017,-,Monitor 27in,Electronics,8,900.0,0,4,3,7200.0,AED
+ORD-00975,2025-10-02,UAE,Customer 012,Omar Siddiqui,Laser Printer,Electronics,7,1200.0,10,2,4,7560.0,AED
+ORD-00976,2025-10-02,KSA,Customer 031,Priya Menon,Toner Cartridge,Supplies,18,260.0,10,10,4,4212.0,AED
+ORD-00977,2025-10-03,KSA,Customer 038,Priya Menon,Office Chair,Furniture,19,450.0,15,7,4,7267.5,AED
+ORD-00978,2025-10-03,UAE,Customer 032,Priya Menon,Paper Box,Supplies,110,85.0,15,5,4,7947.5,AED
+ORD-00979,2025-10-03,UAE,Customer 045,Omar Siddiqui,Paper Box,Supplies,73,85.0,10,2,4,5584.5,AED
+ORD-00980,2025-10-05,UAE,Customer 046,Mei Tan,Filing Cabinet,Furniture,6,700.0,5,4,4,3990.0,AED
+ORD-00981,2025-10-05,KSA,Customer 024,Mei Tan,Paper Box,Supplies,80,85.0,0,8,4,6800.0,AED
+ORD-00982,2025-10-06,Oman,Customer 069,Mei Tan,Paper Box,Supplies,70,85.0,0,5,4,5950.0,AED
+ORD-00983,2025-10-06,uae,Customer 046,Mei Tan,Paper Box,Supplies,72,85.0,5,2,4,5814.0,AED
+ORD-00984,2025-10-06,UAE,Customer 002,Omar Siddiqui,Office Chair,Furniture,11,450.0,5,7,3,4702.5,AED
+ORD-00985,2025-10-07,UAE,Customer 009,Omar Siddiqui,Office Chair,Furniture,22,450.0,10,7,3,8910.0,AED
+ORD-00986,2025-10-07,KSA,,Mei Tan,Office Chair,Furniture,9,450.0,5,8,3,3847.5,AED
+ORD-00987,2025-10-07,UAE,Customer 026,Omar Siddiqui,Office Chair,Furniture,14,450.0,20,2,5,5040.0,AED
+ORD-00988,2025-10-08,KSA,Customer 055,Mei Tan,Toner Cartridge,Supplies,23,260.0,0,7,3,5980.0,AED
+ORD-00989,2025-10-08,Saudi Arabia,Customer 043,Layla Haddad,Monitor 27in,Electronics,12,900.0,0,6,4,10800.0,AED
+ORD-00990,2025-10-09,UAE,Customer 030,Mei Tan,Laser Printer,Electronics,5,1200.0,10,7,4,5400.0,AED
+ORD-00991,2025-10-09,Qatar,Customer 013,Layla Haddad,Toner Cartridge,Supplies,17,260.0,0,6,4,4420.0,AED
+ORD-00992,2025-10-09,UAE,Customer 044,Priya Menon,Toner Cartridge,Supplies,22,260.0,10,3,5,5148.0,AED
+ORD-00993,2025-10-10,KSA,Customer 037,Priya Menon,Paper Box,Supplies,107,85.0,20,10,2,7276.0,AED
+ORD-00994,2025-10-10,UAE,Customer 051,Layla Haddad,Office Chair,Furniture,12,450.0,0,5,,5400.0,AED
+ORD-00995,2025-10-10,UAE,Customer 056,Omar Siddiqui,Toner Cartridge,Supplies,27,260.0,10,4,4,6318.0,AED
+ORD-00996,2025-10-10,KSA,Customer 033,Mei Tan,Standing Desk,Furniture,6,1600.0,10,7,,8640.0,AED
+ORD-00997,2025-10-11,UAE,Customer 060,Layla Haddad,Office Chair,Furniture,12,450.0,10,5,4,4860.0,AED
+ORD-00998,2025-10-11,UAE,Customer 032,Mei Tan,Toner Cartridge,Supplies,13,260.0,0,3,5,3380.0,AED
+ORD-00999,2025-10-11,Qatar,Customer 048,Omar Siddiqui,Paper Box,Supplies,113,85.0,10,2,4,8644.5,AED
+ORD-01000,2025-10-12,KSA,Customer 018,N/A,Standing Desk,Furniture,7,1600.0,5,7,4,10640.0,AED
+ORD-01001,2025-10-12,UAE,Customer 068,Priya Menon,Paper Box,Supplies,37,85.0,0,3,4,3145.0,AED
+ORD-01002,2025-10-13,Qatar,Customer 075,Priya Menon,Toner Cartridge,Supplies,26,260.0,0,6,4,6760.0,AED
+ORD-01003,13/10/2025,UAE,Customer 066,Layla Haddad,Paper Box,Supplies,81,85.0,0,6,3,6885.0,AED
+ORD-01004,2025-10-13,KSA,Customer 030,Omar Siddiqui,Monitor 27in,Electronics,10,900.0,0,7,4,9000.0,AED
+ORD-01005,2025-10-13,Qatar,Customer 056,Mei Tan,Monitor 27in,Electronics,20,900.0,20,4,4,14400.0,AED
+ORD-01006,2025-10-13,UAE,Customer 076,Priya Menon,Filing Cabinet,Furniture,12,700.0,20,7,5,6720.0,AED
+ORD-01007,2025-10-14,KSA,Customer 025,Mei Tan,Office Chair,Furniture,8,450.0,0,10,3,3600.0,AED
+ORD-01008,2025-10-14,UAE,Customer 017,Priya Menon,Filing Cabinet,Furniture,7,700.0,0,3,4,4900.0,AED
+ORD-01009,14 Oct 2025,UAE,Customer 038,Layla Haddad,Paper Box,Supplies,64,85.0,0,7,3,5440.0,AED
+ORD-01010,2025-10-14,UAE,Customer 056,Priya Menon,Filing Cabinet,Furniture,4,700.0,0,2,5,2800.0,AED
+ORD-01011,2025-10-14,UAE,Customer 059,unknown,Toner Cartridge,Supplies,27,260.0,5,3,4,6669.0,AED
+ORD-01012,2025-10-15,Oman,,Layla Haddad,Office Chair,Furniture,13,450.0,0,5,4,5850.0,AED
+ORD-01013,2025-10-15,U.A.E.,Customer 026,Mei Tan,Office Chair,Furniture,13,450.0,10,6,4,5265.0,AED
+ORD-01014,2025-10-15,uae,Customer 053,Omar Siddiqui,Paper Box,Supplies,50,85.0,5,5,4,4037.5,AED
+ORD-01015,2025-10-16,KSA,Customer 049,Omar Siddiqui,Paper Box,Supplies,71,85.0,5,9,3,5733.25,AED
+ORD-01016,2025-10-16,Qatar,Customer 021,Priya Menon,Office Chair,Furniture,19,450.0,15,6,5,7267.5,AED
+ORD-01017,2025-10-16,KSA,Customer 052,Mei Tan,Office Chair,Furniture,8,450.0,0,9,4,3600.0,AED
+ORD-01018,2025-10-16,Oman,Customer 018,Priya Menon,Standing Desk,Furniture,9,1600.0,10,3,5,12960.0,AED
+ORD-01019,2025-10-16,UAE,Customer 011,Omar Siddiqui,Laser Printer,Electronics,3,1200.0,0,2,5,3600.0,AED
+ORD-01020,2025-10-16,KSA,Customer 063,Priya Menon,Filing Cabinet,Furniture,8,700.0,0,6,4,5600.0,AED
+ORD-01021,2025-10-17,Qatar,Customer 018,Daniel Costa,Monitor 27in,Electronics,13,900.0,0,7,3,11700.0,AED
+ORD-01022,2025-10-17,Oman,Customer 037,Mei Tan,Monitor 27in,Electronics,23,900.0,20,4,4,16560.0,AED
+ORD-01023,2025-10-17,UAE,Customer 005,Daniel Costa,Toner Cartridge,Supplies,31,260.0,15,6,4,6851.0,AED
+ORD-01024,2025-10-17,UAE,Customer 080,Omar Siddiqui,Toner Cartridge,Supplies,36,260.0,10,6,4,8424.0,AED
+ORD-01025,2025-10-19,UAE,Customer 016,Omar Siddiqui,Standing Desk,Furniture,5,1600.0,0,2,4,8000.0,AED
+ORD-01026,2025-10-19,UAE,Customer 044,Priya Menon,Laser Printer,Electronics,5,1200.0,0,4,5,6000.0,AED
+ORD-01027,2025-10-20,KSA,Customer 024,Mei Tan,Office Chair,Furniture,14,450.0,10,9,3,5670.0,AED
+ORD-01028,2025-10-20,UAE,Customer 065,Daniel Costa,Paper Box,Supplies,76,85.0,0,6,,6460.0,AED
+ORD-01029,2025-10-21,UAE,Customer 064,Layla Haddad,Standing Desk,Furniture,4,1600.0,0,3,4,6400.0,AED
+ORD-01030,2025-10-21,UAE,Customer 060,Priya Menon,Toner Cartridge,Supplies,27,260.0,5,6,4,6669.0,AED
+ORD-01031,2025-10-21,UAE,Customer 068,Mei Tan,Office Chair,Furniture,9,450.0,0,5,4,4050.0,AED
+ORD-01032,2025-10-21,KSA,Customer 041,Daniel Costa,Filing Cabinet,Furniture,9,700.0,5,8,3,5985.0,AED
+ORD-01033,2025-10-21,UAE,Customer 079,Omar Siddiqui,Filing Cabinet,Furniture,8,700.0,20,2,5,4480.0,AED
+ORD-01034,2025-10-21,KSA,Customer 003,Mei Tan,Laser Printer,Electronics,5,1200.0,15,7,4,5100.0,AED
+ORD-01035,2025-10-22,UAE,Customer 026,Mei Tan,Toner Cartridge,Supplies,29,260.0,5,5,4,7163.0,AED
+ORD-01036,2025-10-23,KSA,Customer 037,Daniel Costa,Standing Desk,Furniture,4,1600.0,0,6,4,8640.0,AED
+ORD-01037,2025-10-24,UAE,Customer 006,Omar Siddiqui,Standing Desk,Furniture,3,1600.0,0,6,5,4800.0,AED
+ORD-01038,2025-10-25,UAE,Customer 020,Daniel Costa,Toner Cartridge,Supplies,26,260.0,0,5,4,6760.0,AED
+ORD-01039,2025-10-25,UAE,Customer 038,Daniel Costa,Office Chair,Furniture,16,450.0,20,4,4,5760.0,AED
+ORD-01040,2025-10-26,Qatar,Customer 031,Priya Menon,Paper Box,Supplies,58,85.0,0,4,5,4930.0,AED
+ORD-01041,2025-10-26,Qatar,Customer 075,Daniel Costa,Toner Cartridge,Supplies,25,260.0,0,7,3,6500.0,AED
+ORD-01042,2025-10-27,UAE,Customer 042,Mei Tan,Standing Desk,Furniture,9,1600.0,15,5,5,12240.0,AED
+ORD-01043,2025-10-27,UAE,Customer 012,Layla Haddad,Paper Box,Supplies,88,85.0,20,4,5,5984.0,AED
+ORD-01044,2025-10-27,UAE,Customer 048,unknown,Filing Cabinet,Furniture,7,700.0,0,7,4,4900.0,AED
+ORD-01045,2025-10-27,UAE,Customer 058,Mei Tan,Filing Cabinet,Furniture,7,700.0,20,7,4,3920.0,AED
+ORD-01046,2025-10-28,KSA,Customer 024,Daniel Costa,Office Chair,Furniture,14,450.0,15,9,3,5355.0,AED
+ORD-01047,2025-10-28,KSA,,Layla Haddad,Toner Cartridge,Supplies,14,260.0,0,7,4,3640.0,AED
+ORD-01048,2025-11-01,UAE,Customer 024,Priya Menon,Office Chair,Furniture,12,450.0,0,7,5,5400.0,AED
+ORD-01049,2025-11-01,UAE,Customer 031,Layla Haddad,Monitor 27in,Electronics,12,900.0,0,6,3,10800.0,AED
+ORD-01050,01/11/2025,UAE,Customer 051,Layla Haddad,Filing Cabinet,Furniture,7,700.0,0,5,4,4900.0,AED
+ORD-01051,2025-11-01,KSA,Customer 062,Layla Haddad,Standing Desk,Furniture,7,1600.0,0,6,3,11200.0,AED
+ORD-01052,2025-11-02,UAE,Customer 012,Layla Haddad,Office Chair,Furniture,14,450.0,15,6,3,5355.0,AED
+ORD-01053,02/11/2025,KSA,Customer 068,Omar Siddiqui,Paper Box,Supplies,48,85.0,0,11,2,4080.0,AED
+ORD-01054,2025-11-02,KSA,Customer 040,Priya Menon,Filing Cabinet,Furniture,8,700.0,10,8,3,5040.0,AED
+ORD-01055,2025-11-03,UAE,Customer 018,Mei Tan,Toner Cartridge,Supplies,22,260.0,0,3,4,5720.0,AED
+ORD-01056,2025-11-03,UAE,Customer 051,Omar Siddiqui,Toner Cartridge,Supplies,13,260.0,0,6,,3380.0,AED
+ORD-01057,2025-11-04,U.A.E.,Customer 040,Layla Haddad,Laser Printer,Electronics,6,1200.0,10,5,5,6480.0,AED
+ORD-01058,2025-11-04,KSA,Customer 006,Layla Haddad,Standing Desk,Furniture,4,1600.0,0,11,4,6400.0,AED
+ORD-01059,2025-11-04,KSA,Customer 064,Layla Haddad,Standing Desk,Furniture,6,1600.0,5,8,4,9120.0,AED
+ORD-01060,2025-11-04,UAE,Customer 029,Priya Menon,Standing Desk,Furniture,7,1600.0,0,4,5,11200.0,AED
+ORD-01061,2025-11-05,Qatar,Customer 011,Layla Haddad,Monitor 27in,Electronics,11,900.0,0,5,4,9900.0,AED
+ORD-01062,2025-11-05,UAE,Customer 057,Mei Tan,Standing Desk,Furniture,3,1600.0,0,6,5,4800.0,AED
+ORD-01063,2025-11-05,KSA,Customer 017,Layla Haddad,Laser Printer,Electronics,4,1200.0,0,11,3,4800.0,AED
+ORD-01064,2025-11-05,Qatar,Customer 068,Mei Tan,Standing Desk,Furniture,7,1600.0,5,4,3,10640.0,AED
+ORD-01065,2025-11-06,UAE,Customer 008,Mei Tan,Paper Box,Supplies,86,85.0,10,6,4,6579.0,AED
+ORD-01066,2025-11-07,KSA,Customer 046,Daniel Costa,Filing Cabinet,Furniture,11,700.0,10,7,4,6930.0,AED
+ORD-01067,2025-11-07, Oman,Customer 026,Omar Siddiqui,Paper Box,Supplies,88,85.0,15,5,4,6358.0,AED
+ORD-01068,2025-11-07,UAE,Customer 038,Daniel Costa,Toner Cartridge,Supplies,28,260.0,5,5,4,6916.0,AED
+ORD-01069,2025-11-08,UAE,Customer 009,Layla Haddad,Laser Printer,Electronics,4,1200.0,5,6,,4560.0,AED
+ORD-01070,2025-11-08,KSA,Customer 047,Omar Siddiqui,Laser Printer,Electronics,7,1200.0,10,6,4,7560.0,AED
+ORD-01071,2025-11-09,UAE,,Layla Haddad,Monitor 27in,Electronics,13,900.0,0,5,5,11700.0,AED
+ORD-01072,2025-11-09,KSA,Customer 013,Mei Tan,Filing Cabinet,Furniture,6,700.0,0,11,3,4200.0,AED
+ORD-01073,2025-11-10,Qatar,Customer 045,Layla Haddad,Standing Desk,Furniture,6,1600.0,5,6,3,9120.0,AED
+ORD-01074,2025-11-10,KSA ,Customer 079,Priya Menon,Laser Printer,Electronics,6,1200.0,20,7,3,5760.0,AED
+ORD-01075,2025-11-10,KSA,Customer 015,Priya Menon,Paper Box,Supplies,104,85.0,10,8,3,7956.0,AED
+ORD-01076,2025-11-11,UAE,Customer 079,Layla Haddad,Paper Box,Supplies,51,85.0,0,5,4,4335.0,AED
+ORD-01077,2025-11-12,KSA,Customer 062,Priya Menon,Filing Cabinet,Furniture,8,700.0,0,8,3,5600.0,AED
+ORD-01078,2025-11-12,UAE,Customer 033,Mei Tan,Laser Printer,Electronics,5,1200.0,20,3,5,4800.0,AED
+ORD-01079,2025-11-12,UAE,Customer 012,Omar Siddiqui,Filing Cabinet,Furniture,5,700.0,0,2,4,3500.0,AED
+ORD-01080,2025-11-12,UAE,Customer 012,Daniel Costa,Filing Cabinet,Furniture,4,700.0,0,4,4,2800.0,AED
+ORD-01081,2025-11-13,UAE,Customer 075,Omar Siddiqui,Standing Desk,Furniture,6,1600.0,10,4,5,8640.0,AED
+ORD-01082,2025-11-13,UAE,Customer 014,Mei Tan,Filing Cabinet,Furniture,7,700.0,5,7,5,4655.0,AED
+ORD-01083,2025-11-14,UAE,Customer 071,Omar Siddiqui,Monitor 27in,Electronics,23,900.0,20,5,4,16560.0,AED
+ORD-01084,2025-11-14,KSA,Customer 055,Omar Siddiqui,Filing Cabinet,Furniture,10,700.0,5,10,3,6650.0,AED
+ORD-01085,2025-11-15,UAE,Customer 041,Omar Siddiqui,Laser Printer,Electronics,4,1200.0,0,2,5,4800.0,AED
+ORD-01086,2025-11-15,KSA,Customer 027,Omar Siddiqui,Standing Desk,Furniture,6,1600.0,20,9,3,7680.0,AED
+ORD-01087,2025-11-15,UAE,Customer 023,Omar Siddiqui,Paper Box,Supplies,64,85.0,5,4,4,5168.0,AED
+ORD-01088,2025-11-16,UAE,Customer 048,Priya Menon,Office Chair,Furniture,11,450.0,10,3,5,4455.0,AED
+ORD-01089,2025-11-16,UAE,Customer 044,Layla Haddad,Monitor 27in,Electronics,17,900.0,20,6,4,12240.0,AED
+ORD-01090,2025-11-16,UAE,Customer 070,Daniel Costa,Monitor 27in,Electronics,17,900.0,20,6,4,12240.0,AED
+ORD-01091,2025-11-17,UAE,Customer 046,Layla Haddad,Laser Printer,Electronics,5,1200.0,15,6,4,5100.0,AED
+ORD-01092,2025-11-18,Oman,Customer 035,Omar Siddiqui,Office Chair,Furniture,22,450.0,15,2,5,8415.0,AED
+ORD-01093,2025-11-18,UAE,Customer 024,Priya Menon,Standing Desk,Furniture,7,"AED 1,600.00",5,4,4,10640.0,AED
+ORD-01094,2025-11-19,UAE,Customer 038,Priya Menon,Monitor 27in,Electronics,17,900.0,10,5,4,13770.0,AED
+ORD-01095,2025-11-19,UAE,Customer 064,Priya Menon,Laser Printer,Electronics,4,1200.0,5,2,4,4560.0,AED
+ORD-01096,2025-11-20,UAE,Customer 021,Priya Menon,Monitor 27in,Electronics,15,900.0,20,6,,10800.0,AED
+ORD-01097,2025-11-20,Saudi Arabia,Customer 013,Priya Menon,Laser Printer,Electronics,3,1200.0,0,10,3,3600.0,AED
+ORD-01098,2025-11-20,UAE,Customer 048,Omar Siddiqui,Filing Cabinet,Furniture,5,700.0,0,2,4,3500.0,AED
+ORD-01099,2025-11-20,UAE,Customer 038,Priya Menon,Office Chair,Furniture,12,450.0,0,4,5,5400.0,AED
+ORD-01100,2025-11-20,Oman,Customer 009,Daniel Costa,Standing Desk,Furniture,6,1600.0,0,3,5,9600.0,AED
+ORD-01101,2025-11-21,UAE,Customer 060,Daniel Costa,Paper Box,Supplies,56,85.0,0,7,3,4760.0,AED
+ORD-01102,2025-11-21,ksa,Customer 076,Omar Siddiqui,Laser Printer,Electronics,4,1200.0,0,7,4,4800.0,AED
+ORD-01103,2025-11-21,UAE,Customer 069,Layla Haddad,Office Chair,Furniture,17,450.0,15,6,,6502.5,AED
+ORD-01104,2025-11-22,UAE,Customer 037,Layla Haddad,Office Chair,Furniture,12,450.0,10,7,5,4860.0,AED
+ORD-01105,2025-11-22,KSA,Customer 072,Priya Menon,Monitor 27in,Electronics,20,900.0,20,9,3,14400.0,AED
+ORD-01106,2025-11-23,UAE,Customer 038,Omar Siddiqui,Paper Box,Supplies,69,85.0,0,5,4,5865.0,AED
+ORD-01107,2025-11-23,Qatar,Customer 055,Layla Haddad,Office Chair,Furniture,16,450.0,0,2,5,7200.0,AED
+ORD-01108,2025-11-24,UAE,Customer 026,Omar Siddiqui,Toner Cartridge,Supplies,25,260.0,0,5,5,6500.0,AED
+ORD-01109,2025-11-24,Qatar,Customer 025,Layla Haddad,Office Chair,Furniture,15,450.0,0,2,5,6750.0,AED
+ORD-01110,2025-11-24,KSA,,Priya Menon,Filing Cabinet,Furniture,4,700.0,5,9,4,2660.0,AED
+ORD-01111,2025-11-24,UAE,Customer 001,Layla Haddad,Paper Box,Supplies,79,85.0,0,7,3,6715.0,AED
+ORD-01112,2025-11-25,UAE,Customer 039,Layla Haddad,Toner Cartridge,Supplies,21,260.0,15,3,5,4641.0,AED
+ORD-01113,2025-11-25,KSA,Customer 061,Daniel Costa,Paper Box,Supplies,38,85.0,0,10,3,3230.0,AED
+ORD-01114,2025-11-26,KSA,Customer 068,Priya Menon,Paper Box,Supplies,74,85.0,10,10,3,5661.0,AED
+ORD-01115,26 Nov 2025,KSA,Customer 058,Mei Tan,Monitor 27in,Electronics,16,900.0,20,7,4,11520.0,AED
+ORD-01116,2025-11-26,Qatar,Customer 079,Mei Tan,Office Chair,Furniture,11,450.0,0,3,5,4950.0,AED
+ORD-01117,2025-11-26,KSA,Customer 004,Mei Tan,Standing Desk,Furniture,4,1600.0,10,11,3,5760.0,AED
+ORD-01118,2025-11-27,UAE,Customer 026,Mei Tan,Monitor 27in,Electronics,10,900.0,0,6,4,9000.0,AED
+ORD-01119,2025-11-27,KSA ,Customer 049,Daniel Costa,Laser Printer,Electronics,5,1200.0,0,8,4,6000.0,AED
+ORD-01120,2025-11-27,UAE,Customer 003,Layla Haddad,Office Chair,Furniture,16,450.0,20,5,4,5760.0,AED
+ORD-01121,2025-11-28,QATAR,Customer 044,Mei Tan,Standing Desk,Furniture,5,1600.0,0,3,5,8000.0,AED
+ORD-01122,2025-11-28,UAE,Customer 052,Mei Tan,Monitor 27in,Electronics,10,900.0,5,5,3,8550.0,AED
+ORD-01123,2025-11-28,UAE,Customer 068,Layla Haddad,Laser Printer,Electronics,3,1200.0,0,4,4,3600.0,AED
+ORD-01124,2025-11-28,KSA,Customer 037,Layla Haddad,Toner Cartridge,Supplies,36,260.0,10,10,4,8424.0,AED
+ORD-01125,2025-12-01,UAE,Customer 035,Omar Siddiqui,Filing Cabinet,Furniture,6,700.0,15,2,,3570.0,AED
+ORD-01126,2025-12-01,Qatar,Customer 026,Mei Tan,Filing Cabinet,Furniture,11,700.0,10,3,5,6930.0,AED
+ORD-01127,2025-12-01,KSA,Customer 072,Layla Haddad,Toner Cartridge,Supplies,17,260.0,0,10,3,4420.0,AED
+ORD-01128,2025-12-01,ksa,Customer 001,Daniel Costa,Office Chair,Furniture,18,450.0,5,8,4,7695.0,AED
+ORD-01129,2025-12-02,Qatar,Customer 016,Layla Haddad,Filing Cabinet,Furniture,5,700.0,0,3,4,4725.0,AED
+ORD-01130,2025-12-02,Qatar,Customer 012,Mei Tan,Standing Desk,Furniture,5,1600.0,0,2,4,8000.0,AED
+ORD-01131,2025-12-02,KSA,Customer 080,Layla Haddad,Monitor 27in,Electronics,14,900.0,5,8,4,11970.0,AED
+ORD-01132,2025-12-04,UAE,Customer 055,Omar Siddiqui,Filing Cabinet,Furniture,13,700.0,20,6,3,7280.0,AED
+ORD-01133,2025-12-04,UAE,Customer 012,Layla Haddad,Monitor 27in,Electronics,7,900.0,5,7,5,5985.0,AED
+ORD-01134,2025-12-04,UAE,Customer 005,Daniel Costa,Standing Desk,Furniture,6,1600.0,0,2,5,9600.0,AED
+ORD-01135,2025-12-05,KSA,Customer 010,Mei Tan,Paper Box,Supplies,36,85.0,0,8,,3060.0,AED
+ORD-01136,2025-12-05,Qatar,Customer 060,Layla Haddad,Filing Cabinet,Furniture,5,700.0,0,7,4,3500.0,AED
+ORD-01137,2025-12-05,QATAR,Customer 061,Omar Siddiqui,Standing Desk,Furniture,4,1600.0,0,4,4,6400.0,AED
+ORD-01138,2025-12-06,KSA,Customer 051,Omar Siddiqui,Paper Box,Supplies,42,85.0,0,11,3,3570.0,AED
+ORD-01139,2025-12-06,KSA,Customer 041,Mei Tan,Office Chair,Furniture,7,450.0,0,11,2,3150.0,AED
+ORD-01140,2025-12-06,KSA,Customer 042,Layla Haddad,Office Chair,Furniture,9,450.0,0,7,3,4050.0,AED
+ORD-01141,06 Dec 2025,UAE,Customer 074,Daniel Costa,Paper Box,Supplies,83,85.0,10,4,5,6349.5,AED
+ORD-01142,2025-12-07,UAE,Customer 076,Omar Siddiqui,Paper Box,Supplies,67,85.0,5,7,3,5410.25,AED
+ORD-01143,2025-12-07,Qatar,Customer 030,Layla Haddad,Laser Printer,Electronics,5,1200.0,10,7,3,5400.0,AED
+ORD-01144,2025-12-08,UAE,Customer 074,Layla Haddad,Monitor 27in,Electronics,13,900.0,5,6,4,11115.0,AED
+ORD-01145,2025-12-08,UAE,Customer 004,Layla Haddad,Standing Desk,Furniture,8,1600.0,10,3,5,11520.0,AED
+ORD-01146,2025-12-08,UAE,Customer 013,Priya Menon,Monitor 27in,Electronics,9,900.0,0,4,4,8100.0,AED
+ORD-01147,2025-12-08,UAE,Customer 040,Daniel Costa,Office Chair,Furniture,26,450.0,15,2,5,9945.0,AED
+ORD-01148,2025-12-08,UAE,Customer 010,Mei Tan,Office Chair,Furniture,18,450.0,15,7,4,6885.0,AED
+ORD-01149,2025-12-08,United Arab Emirates,Customer 037,Daniel Costa,Filing Cabinet,Furniture,6,700.0,0,2,5,4200.0,AED
+ORD-01150,2025-12-09,KSA,Customer 039,Priya Menon,Standing Desk,Furniture,7,1600.0,15,9,3,9520.0,AED
+ORD-01151,2025-12-11,UAE,Customer 028,Priya Menon,Monitor 27in,Electronics,14,900.0,5,5,4,11970.0,AED
+ORD-01152,2025-12-11,KSA ,Customer 079,Omar Siddiqui,Paper Box,Supplies,66,85.0,0,9,2,5610.0,AED
+ORD-01153,2025-12-11,KSA,Customer 079,Daniel Costa,Monitor 27in,Electronics,11,900.0,5,11,3,9405.0,AED
+ORD-01154,2025-12-12,Qatar,Customer 059,Mei Tan,Office Chair,Furniture,20,450.0,5,7,3,8550.0,AED
+ORD-01155,2025-12-12,KSA,Customer 021,Priya Menon,Monitor 27in,Electronics,7,900.0,5,7,,5985.0,AED
+ORD-01156,2025-12-12,UAE,Customer 002,Omar Siddiqui,Standing Desk,Furniture,6,1600.0,0,2,5,9600.0,AED
+ORD-01157,2025-12-13,KSA,Customer 049,Omar Siddiqui,Monitor 27in,Electronics,8,900.0,0,9,4,7200.0,AED
+ORD-01158,2025-12-13,KSA,Customer 039,Priya Menon,Standing Desk,Furniture,6,1600.0,0,6,4,9600.0,AED
+ORD-01159,2025-12-13,KSA,Customer 049,Omar Siddiqui,Standing Desk,Furniture,8,1600.0,10,6,4,11520.0,AED
+ORD-01160,13 Dec 2025,Qatar,Customer 026,Mei Tan,Standing Desk,Furniture,4,1600.0,5,4,4,6080.0,AED
+ORD-01161,2025-12-14,KSA,Customer 030,Mei Tan,Paper Box,Supplies,109,85.0,15,11,3,7875.25,AED
+ORD-01162,2025-12-15,UAE,Customer 051,Mei Tan,Standing Desk,Furniture,9,1600.0,20,4,4,11520.0,AED
+ORD-01163,2025-12-15,UAE,Customer 058,Layla Haddad,Laser Printer,Electronics,4,1200.0,0,3,4,4800.0,AED
+ORD-01164,2025-12-15,UAE,Customer 066,Priya Menon,Standing Desk,Furniture,4,1600.0,0,6,4,6400.0,AED
+ORD-01165,15/12/2025,UAE,Customer 058,Daniel Costa,Monitor 27in,Electronics,9,900.0,0,3,4,8100.0,AED
+ORD-01166,2025-12-15,UAE,Customer 015,Priya Menon,Toner Cartridge,Supplies,45,260.0,20,7,3,9360.0,AED
+ORD-01167,2025-12-16,UAE,Customer 010,Mei Tan,Laser Printer,Electronics,8,1200.0,15,6,4,8160.0,AED
+ORD-01168,16 Dec 2025,UAE,Customer 045,Mei Tan,Filing Cabinet,Furniture,7,700.0,0,3,5,4900.0,AED
+ORD-01169,2025-12-16,UAE,Customer 059,Daniel Costa,Paper Box,Supplies,74,85.0,5,5,4,5975.5,AED
+ORD-01170,2052-06-15,UAE,Customer 051,Priya Menon,Filing Cabinet,Furniture,7,700.0,5,7,4,4655.0,AED
+ORD-01171,2025-12-17,Oman,Customer 027,Daniel Costa,Standing Desk,Furniture,9,1600.0,20,6,3,11520.0,AED
+ORD-01172,2025-12-17,UAE,,Layla Haddad,Toner Cartridge,Supplies,19,260.0,10,7,4,4446.0,AED
+ORD-01173,2025-12-18,UAE,Customer 043,Mei Tan,Laser Printer,Electronics,4,1200.0,0,5,4,4800.0,AED
+ORD-01174,2025-12-18,UAE,Customer 033,Omar Siddiqui,Monitor 27in,Electronics,17,900.0,15,3,4,13005.0,AED
+ORD-01175,20/12/2025,KSA,Customer 073,Layla Haddad,Laser Printer,Electronics,8,1200.0,20,11,3,7680.0,AED
+ORD-01176,2025-12-20,KSA,Customer 005,Layla Haddad,Office Chair,Furniture,21,450.0,10,9,3,8505.0,AED
+ORD-01177,2025-12-20,KSA,Customer 015,Omar Siddiqui,Monitor 27in,Electronics,10,900.0,10,10,3,8100.0,AED
+ORD-01178,2025-12-20,UAE,Customer 075,Layla Haddad,Paper Box,Supplies,101,85.0,10,4,4,7726.5,AED
+ORD-01179,2025-12-21,KSA,Customer 079,Mei Tan,Standing Desk,Furniture,8,1600.0,20,11,3,10240.0,AED
+ORD-01180,2025-12-21,Qatar,Customer 008,Omar Siddiqui,Filing Cabinet,Furniture,7,700.0,5,6,4,4655.0,AED
+ORD-01181,2025-12-24,UAE,Customer 047,Daniel Costa,Toner Cartridge,Supplies,50,260.0,20,4,4,10400.0,AED
+ORD-01182,2025-12-24,UAE,Customer 003,Priya Menon,Laser Printer,Electronics,6,1200.0,5,5,5,6840.0,AED
+ORD-01183,2025-12-24,KSA,Customer 068,Daniel Costa,Standing Desk,Furniture,7,1600.0,5,10,3,10640.0,AED
+ORD-01184,2025-12-24,Oman,Customer 080,Priya Menon,Office Chair,Furniture,12,450.0,0,5,4,5400.0,AED
+ORD-01185,2025-12-24,KSA,Customer 046,Priya Menon,Filing Cabinet,Furniture,11,700.0,20,10,3,6160.0,AED
+ORD-01186,2025-12-25,uae,Customer 018,Omar Siddiqui,Office Chair,Furniture,11,450.0,0,2,4,4950.0,AED
+ORD-01187,2025-12-25,UAE,Customer 005,Mei Tan,Office Chair,Furniture,19,450.0,5,5,3,8122.5,AED
+ORD-01188,2025-12-25,Qatar,Customer 056,-,Monitor 27in,Electronics,10,900.0,0,6,3,9000.0,AED
+ORD-01189,2025-12-25,KSA,Customer 015,Layla Haddad,Office Chair,Furniture,18,450.0,5,6,5,7695.0,AED
+ORD-01190,2025-12-26,UAE,Customer 019,N/A,Laser Printer,Electronics,6,1200.0,5,3,4,6840.0,AED
+ORD-01191,2025-12-26,UAE,Customer 008,Omar Siddiqui,Filing Cabinet,Furniture,5,AED 700.00,0,3,5,3500.0,AED
+ORD-01192,2025-12-27,KSA,Customer 064,Priya Menon,Filing Cabinet,Furniture,6,700.0,0,8,4,4200.0,AED
+ORD-01193,2025-12-27,UAE,Customer 024,Daniel Costa,Filing Cabinet,Furniture,7,700.0,0,5,4,4900.0,AED
+ORD-01194,2025-12-28,UAE,Customer 014,Mei Tan,Standing Desk,Furniture,5,1600.0,0,4,4,8000.0,AED
+ORD-01195,28/12/2025,Qatar,Customer 045,Mei Tan,Standing Desk,Furniture,5,1600.0,0,3,4,8000.0,AED
+ORD-01196,28/12/2025,UAE,Customer 013,Omar Siddiqui,Office Chair,Furniture,14,450.0,5,3,5,5985.0,AED
+ORD-01197,2025-12-28,UAE,Customer 004,Priya Menon,Standing Desk,Furniture,5,1600.0,0,4,5,8000.0,AED
+ORD-01198,2025-12-28,UAE,Customer 047,Layla Haddad,Laser Printer,Electronics,5,1200.0,0,5,4,6000.0,AED
+ORD-01199,2025-12-28,Saudi Arabia,Customer 066,Layla Haddad,Laser Printer,Electronics,9,1200.0,20,7,4,8640.0,AED
+ORD-01200,2025-12-28,UAE,Customer 007,Omar Siddiqui,Toner Cartridge,Supplies,20,260.0,0,4,5,5200.0,AED

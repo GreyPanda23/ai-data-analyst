@@ -1,0 +1,20 @@
+# Secrets (API keys) - never commit
+.env
+.streamlit/secrets.toml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Your own data and generated reports stay private. samples/ is made up, so it is committed.
+data/*
+!data/.gitkeep
+reports/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+~$*

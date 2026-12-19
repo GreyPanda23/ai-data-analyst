@@ -1,0 +1,3 @@
+[browser]
+# Privacy: don't send usage statistics to Streamlit.
+gatherUsageStats = false
