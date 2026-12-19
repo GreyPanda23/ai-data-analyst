@@ -3,7 +3,7 @@
 Upload a CSV or Excel file and get a data-quality check, exploratory analysis, charts, answers in
 plain English (with the SQL and Python behind them) and a management report.
 
-**Status:** Phase 2 of 6 done (quality check, cleaning, analysis and charts). See the roadmap below.
+**Status:** Phase 3 of 6 done (quality check, analysis, charts, and questions in plain English). See the roadmap below.
 
 ## The main idea: the AI never calculates
 
@@ -97,12 +97,37 @@ It prints the findings and writes an interactive HTML report to `reports/` (git-
 Known limits: growth needs two years of data, the month given for a sudden change is an estimate, and a
 relationship between two columns never proves that one causes the other.
 
+## Ask a question
+
+```bash
+.venv/bin/python -m analyst.ask samples/sales_orders.csv "Which region grew fastest from 2024 to 2025?"
+.venv/bin/python -m analyst.ask samples/sales_orders.csv "Who are the top 3 customers?" --python
+```
+
+1. The AI gets a description of the table (column names, ranges, example values) and writes SQL.
+2. The SQL runs in DuckDB on a locked copy in memory: one `SELECT` only, no access to files or the internet.
+   If it fails, the AI sees the error and corrects it.
+3. The AI puts the result into words. If it uses a number that isn't in the result, its wording is thrown away.
+4. You see the answer, the table, the SQL, and any data problems in the columns that were used.
+
+`--python` adds the same analysis in pandas. That code is shown but **never run**: AI-written Python could do
+anything on your computer.
+
+**Privacy.** With a cloud model, the table description, your question and the query result go to OpenRouter and the
+company that runs the model. For files outside `samples/` the tool shows what it would send and asks first.
+`--model llama` keeps everything on your computer (needs [Ollama](https://ollama.com); less accurate).
+
+**Accuracy.** `scripts/evaluate_ask.py` asks 18 questions and compares the results with answers computed
+separately in pandas. They include 3 that can't or mustn't be answered, like "What was our profit margin?" without
+any cost data. GLM 5.3 got 18 of 18 in one run. These are clear questions about a tidy table, so check the SQL when an
+answer matters. The number check catches made-up numbers, but not a real number attached to the wrong thing.
+
 ## Roadmap
 
 - [x] 0. Setup and sample data
 - [x] 1. Load files and check data quality (no AI)
 - [x] 2. Exploratory analysis and charts (no AI)
-- [ ] 3. AI layer: questions in plain English, SQL and Python
+- [x] 3. AI layer: questions in plain English, SQL and Python
 - [ ] 4. Insights and management report (Word)
 - [ ] 5. Streamlit app
 - [ ] 6. Testing, evaluation and deployment

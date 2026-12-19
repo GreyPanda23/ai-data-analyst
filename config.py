@@ -38,3 +38,24 @@ MIN_SHIFT = 0.3               # a group's share of rows must change by at least 
 OUTLIER_Z = 5                 # distance from what's typical for the same group, in robust standard deviations
 
 REPORTS_DIR = BASE_DIR / "reports"    # generated reports, git-ignored
+
+# --- AI models ---
+# Each choice is (backend, model id). Free OpenRouter models change often: https://openrouter.ai/models?max_price=0
+MODEL_CHOICES = {
+    "GLM 5.3 · OpenRouter (free)": ("openrouter", "z-ai/glm-5.3:free"),
+    "Nemotron 3 Ultra · OpenRouter (free)": ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"),
+    "Gemma 4 31B · OpenRouter (free)": ("openrouter", "google/gemma-4-31b-it:free"),
+    "Llama 3.2 3B · local (private, weaker)": ("ollama", "llama3.2:3b"),
+}
+DEFAULT_MODEL = "GLM 5.3 · OpenRouter (free)"
+LLM_TEMPERATURE = 0.0         # the same question should give the same SQL
+OLLAMA_HOST = "http://localhost:11434"
+LLM_CONTEXT_TOKENS = 8192
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+ENV_FILE = BASE_DIR / ".env"
+
+# --- Questions in plain English ---
+SQL_ATTEMPTS = 3              # if the SQL fails, the AI sees the error and tries again
+SQL_TIMEOUT = 20              # seconds
+MAX_RESULT_ROWS = 1000        # rows kept from a query
+ROWS_FOR_ANSWER = 30          # rows of the result the AI sees when it words the answer

@@ -24,6 +24,8 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 - Two layouts: "records" (raw data) and "statement" (P&L-style, `analyst/layout.py`). New checks must handle or skip both.
 - Every claim needs a size limit and a chance limit (`MIN_Z`). Check changes against shuffled data, not just planted patterns.
 - Findings carry their numbers in `Finding.facts`; the AI layer may only use those.
+- All AI calls go through `analyst/llm.py`. AI-written text must pass `grounding.unsupported_numbers` before it's shown.
+- **Never send the user's own files to a cloud model without their permission each time**, also when testing. Use `samples/`.
 - Charts: colours in fixed order from `charts.SERIES`, never two y-axes, always with a table of the numbers.
 
 ## Commands
@@ -33,8 +35,10 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 - Score the quality check: `.venv/bin/python scripts/evaluate_quality.py`. Re-run after changing any check.
 - Analyse a file: `.venv/bin/python -m analyst.eda <file> [--sheet NAME] [--measure COLUMN]` (writes `reports/*.html`)
 - Score the analysis: `.venv/bin/python scripts/evaluate_analysis.py`. Re-run after changing `eda.py` or its limits in `config.py`.
+- Ask: `.venv/bin/python -m analyst.ask <file> "question" [--python] [--model llama]`
+- Score the answers: `.venv/bin/python scripts/evaluate_ask.py [--words]`. Uses about 18 (36 with --words) of 50 free calls a day.
 - Recreate sample data: `.venv/bin/python scripts/make_sample_data.py`
 
 ## Build phases
-0. Setup and sample data (done) · 1. Load + data quality (done) · 2. EDA + charts (done) · 3. AI layer (SQL/Python) ·
+0. Setup and sample data (done) · 1. Load + data quality (done) · 2. EDA + charts (done) · 3. AI layer (SQL/Python) (done) ·
 4. Insights + Word report · 5. Streamlit app · 6. Testing, eval, deployment
