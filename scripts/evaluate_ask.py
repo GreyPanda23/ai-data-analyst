@@ -118,6 +118,7 @@ def main() -> None:
         llm.check_ready()
     except llm.LLMUnavailable as e:
         sys.exit(str(e))
+    config.SWITCH_WHEN_BUSY = False      # score the chosen model, not a stand-in
     slow_down(CALLS_PER_MINUTE)
     chosen = [c for c in cases() if not args.only or args.only.lower() in c[0].lower()]
 

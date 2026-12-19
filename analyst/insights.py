@@ -162,7 +162,7 @@ def with_ai(findings: list[Finding], context: str) -> Narrative:
     suggestions = [Suggestion(_text(s, "action").rstrip("."), _text(s, "reason")) for s in _items(reply, "suggestions")
                    if _text(s, "action") and passes(f"{_text(s, 'action')}. {_text(s, 'reason')}", _basis(s))]
     return Narrative(summary or basic.summary, insights, suggestions[:config.MAX_SUGGESTIONS], basic.others,
-                     llm.active().name, findings, dropped)
+                     llm.answered_by(), findings, dropped)
 
 
 def _as_json(reply: str) -> dict | None:

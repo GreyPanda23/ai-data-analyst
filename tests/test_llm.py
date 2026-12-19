@@ -14,8 +14,11 @@ OLLAMA = next(label for label, (backend, _) in config.MODEL_CHOICES.items() if b
 
 
 @pytest.fixture(autouse=True)
-def reset_model():
+def reset_model(monkeypatch):
+    monkeypatch.setattr(config, "SWITCH_WHEN_BUSY", False)   # switching has its own tests below
+    llm._busy_until.clear()
     yield
+    llm._busy_until.clear()
     llm.use(config.DEFAULT_MODEL)
 
 
@@ -122,3 +125,58 @@ def test_shared_pool_rate_limit_is_not_blamed_on_the_user(monkeypatch):
     fake_openrouter(monkeypatch, error=error)
     with pytest.raises(llm.LLMUnavailable, match="shared by everyone"):
         llm.chat("s", "u")
+
+
+# --- Switching when a model is busy ---
+
+CLOUD = [name for backend, name in config.MODEL_CHOICES.values() if backend == "openrouter"]
+
+
+def busy_models(monkeypatch, *busy):
+    """Make these models busy; the others answer. Returns the order in which models were tried."""
+    monkeypatch.setattr(config, "SWITCH_WHEN_BUSY", True)
+    completions, tried = fake_openrouter(monkeypatch), []
+    answer = completions.create
+
+    def create(**kwargs):
+        tried.append(kwargs["model"])
+        if kwargs["model"] in busy:
+            response = httpx.Response(429, request=httpx.Request("POST", "https://openrouter.ai"))
+            raise openai.RateLimitError("error", response=response, body={"raw": "rate-limited upstream"})
+        return answer(**kwargs)
+    completions.create = create
+    return tried
+
+
+def test_another_cloud_model_steps_in_and_is_named(monkeypatch):
+    tried = busy_models(monkeypatch, CLOUD[0])
+    assert llm.chat("s", "u") == "Hello" and llm.answered_by() == CLOUD[1]
+    llm.chat("s", "u")
+    llm.use(OLLAMA)
+    assert llm.answered_by() == llm.active().name      # an old stand-in isn't credited after switching
+    assert tried == [CLOUD[0], CLOUD[1], CLOUD[1]]     # the busy one isn't tried first again straight away
+
+
+def test_all_models_busy(monkeypatch):
+    tried = busy_models(monkeypatch, *CLOUD)
+    with pytest.raises(llm.LLMUnavailable, match="All the free AI models"):
+        llm.chat("s", "u")
+    assert tried == CLOUD                              # every cloud model once, and never the local one
+
+
+def test_own_limit_or_wrong_key_does_not_switch(monkeypatch):
+    monkeypatch.setattr(config, "SWITCH_WHEN_BUSY", True)
+    for error in (status_error(openai.RateLimitError, 429), status_error(openai.AuthenticationError, 401)):
+        completions = fake_openrouter(monkeypatch, error=error)
+        with pytest.raises(llm.LLMUnavailable):
+            llm.chat("s", "u")
+        assert len(completions.calls) == 1
+
+
+def test_a_local_model_never_switches_to_the_cloud(monkeypatch):
+    tried = busy_models(monkeypatch)
+    llm.use(OLLAMA)
+    monkeypatch.setattr(llm, "_ollama_call", lambda *a, **k: (_ for _ in ()).throw(llm.LLMUnavailable("not running")))
+    with pytest.raises(llm.LLMUnavailable, match="not running"):
+        llm.chat("s", "private")
+    assert tried == []

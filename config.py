@@ -48,6 +48,8 @@ MODEL_CHOICES = {
     "Llama 3.2 3B · local (private, weaker)": ("ollama", "llama3.2:3b"),
 }
 DEFAULT_MODEL = "GLM 5.3 · OpenRouter (free)"
+SWITCH_WHEN_BUSY = True       # try the other cloud models when the chosen one is busy
+BUSY_PAUSE = 120              # seconds before a busy model is tried first again
 LLM_TEMPERATURE = 0.0         # the same question should give the same SQL
 OLLAMA_HOST = "http://localhost:11434"
 LLM_CONTEXT_TOKENS = 8192

@@ -30,7 +30,7 @@ Rules:
 2. If the table doesn't contain what is needed to answer, reply exactly: CANNOT: <short reason>
    Don't replace missing information with something similar (revenue is not profit).
 3. If asked to change or delete data, reply: CANNOT: the data is read-only
-4. Give every result column a clear name. Include the names and numbers the answer needs.
+4. Give every result column a clear name. Don't use SQL keywords such as pivot as names. Include the names and numbers the answer needs.
 5. For "which is the most/least", return the top rows in order, not only the first.
 6. For growth or comparisons, return both periods and the percentage change (as 12.5 for 12.5%).
 7. Round to 2 decimals. Use NULLIF to avoid dividing by zero.
@@ -178,7 +178,7 @@ def allowed_to_send(path: Path, what: str, yes: bool) -> bool:
     """Ask before anything from the user's own file goes to a cloud model. The samples are made up."""
     if not sends_data_out() or yes or config.SAMPLES_DIR in path.resolve().parents:
         return True
-    print(f"This would be sent to {llm.active().name} through OpenRouter:\n\n{what}", flush=True)
+    print(f"This would be sent to {llm.active().name} through OpenRouter, or to another free model there if it's busy:\n\n{what}", flush=True)
     if not sys.stdin.isatty():
         return False
     return input("\nSend it? [y/N] ").strip().lower() in {"y", "yes"}

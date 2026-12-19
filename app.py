@@ -113,7 +113,8 @@ with st.sidebar:
         if sends_data_out():
             st.toggle("Let the AI see this file", key=f"allow_{state.file['id']}",
                       help="Needed for questions and AI-written text. It resets when you open another file or sheet.")
-            st.caption("When on, parts of your data go to OpenRouter and the company that runs the model: column names, "
+            st.caption("When on, parts of your data go to OpenRouter and the company that runs the model (if it's busy, "
+                       "another free model steps in): column names, "
                        "example values, findings, your questions and their results. For a small file, that can add up to most of it.")
         else:
             st.caption("🔒 This model runs on this computer, so your data stays here.")
@@ -205,7 +206,7 @@ with explore_tab:
 def ask(question: str) -> None:
     with st.spinner("Writing a query and running it… Free models can take up to a minute."):
         try:
-            state.answers.insert(0, {"answer": answer_question(question, file["db"]), "python": None, "model": llm.active().name})
+            state.answers.insert(0, {"answer": answer_question(question, file["db"]), "python": None, "model": llm.answered_by()})
         except llm.LLMUnavailable as e:
             st.error(str(e))
 

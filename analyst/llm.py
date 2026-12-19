@@ -8,6 +8,7 @@ backend is active. Errors become LLMUnavailable with a message that says how to 
 """
 
 import os
+import time
 from collections.abc import Iterator
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -25,6 +26,10 @@ load_dotenv(config.ENV_FILE)   # puts OPENROUTER_API_KEY from .env into os.envir
 
 class LLMUnavailable(RuntimeError):
     pass
+
+
+class ModelBusy(LLMUnavailable):
+    """This one model can't answer now, but another might."""
 
 
 @dataclass(frozen=True)
@@ -51,6 +56,7 @@ def active() -> Model:
 def use(label: str) -> None:
     """Switch the model for later chat() calls in this thread (the app calls this at the start of every run)."""
     _active.set(get_model(label))
+    _answered_by.set("")
 
 
 def check_ready() -> None:
@@ -65,8 +71,42 @@ def chat(system: str, user: str) -> str:
     """Send one system + user message and return the full reply."""
     if active().backend == "ollama":
         return _ollama_call(system, user, stream=False).message.content.strip()
-    response = _openrouter_call(system, user, stream=False)
-    return (response.choices[0].message.content or "").strip()
+    return _first_available(system, user)
+
+
+# Which model wrote the last reply in this thread, and until when a busy model is tried last
+_answered_by: ContextVar[str] = ContextVar("answered by", default="")
+_busy_until: dict[str, float] = {}
+
+
+def answered_by() -> str:
+    """The model that wrote the last reply. It can differ from active() when that one was busy."""
+    return _answered_by.get() or active().name
+
+
+def _first_available(system: str, user: str) -> str:
+    """Ask the chosen cloud model, then the other cloud models if it's busy. Local models are never mixed in:
+    someone who chose one did so to keep their data on this computer."""
+    names = [active().name]
+    if config.SWITCH_WHEN_BUSY:
+        names += [name for backend, name in config.MODEL_CHOICES.values() if backend == "openrouter" and name != names[0]]
+    now = time.monotonic()
+    names.sort(key=lambda name: _busy_until.get(name, 0) > now)      # stable, so otherwise the order is kept
+    for name in names:
+        try:
+            response = _openrouter_call(name, system, user, stream=False)
+            text = (response.choices[0].message.content or "").strip() if response.choices else ""
+            if not text:
+                raise ModelBusy(f"'{name}' sent an empty reply. Try again, or pick another model in the sidebar.")
+        except ModelBusy as e:
+            _busy_until[name] = time.monotonic() + config.BUSY_PAUSE
+            problem = e
+            continue
+        _answered_by.set(name)
+        return text
+    if len(names) == 1:
+        raise problem
+    raise LLMUnavailable("All the free AI models are busy or not answering right now. Try again in a few minutes.")
 
 
 def chat_stream(system: str, user: str) -> Iterator[str]:
@@ -75,7 +115,7 @@ def chat_stream(system: str, user: str) -> Iterator[str]:
         for part in _ollama_call(system, user, stream=True):
             yield part.message.content
         return
-    for chunk in _openrouter_call(system, user, stream=True):
+    for chunk in _openrouter_call(active().name, system, user, stream=True):
         if chunk.choices and chunk.choices[0].delta.content:
             yield chunk.choices[0].delta.content
 
@@ -171,8 +211,7 @@ def get_openrouter_client(key: str) -> openai.OpenAI:
     )
 
 
-def _openrouter_call(system: str, user: str, stream: bool):
-    model = active().name
+def _openrouter_call(model: str, system: str, user: str, stream: bool):
     try:
         return get_openrouter_client(_openrouter_key()).chat.completions.create(
             model=model,
@@ -185,7 +224,7 @@ def _openrouter_call(system: str, user: str, stream: bool):
     except openai.RateLimitError as e:
         # Popular free models share one pool across all OpenRouter users; that's not your own limit.
         if "upstream" in str(e.body):
-            raise LLMUnavailable(
+            raise ModelBusy(
                 f"'{model}' is busy right now (its free pool is shared by everyone on OpenRouter). "
                 "Try again in a minute, or pick another model in the sidebar."
             ) from None
@@ -194,12 +233,12 @@ def _openrouter_call(system: str, user: str, stream: bool):
             "models). Wait a minute, or pick another model in the sidebar."
         ) from None
     except openai.NotFoundError:
-        raise LLMUnavailable(
+        raise ModelBusy(
             f"'{model}' is no longer available on OpenRouter (free models change often). "
             "Pick another model, or update MODEL_CHOICES in config.py."
         ) from None
     except openai.APITimeoutError:
-        raise LLMUnavailable(f"'{model}' didn't answer within a minute. Try again, or pick another model.") from None
+        raise ModelBusy(f"'{model}' didn't answer within a minute. Try again, or pick another model.") from None
     except openai.APIConnectionError:
         raise LLMUnavailable("Can't reach OpenRouter. Check your internet connection.") from None
     except openai.APIStatusError as e:

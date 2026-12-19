@@ -172,7 +172,7 @@ invite shares your OpenRouter limit. The local Llama model isn't available there
 ## Tests
 
 ```bash
-.venv/bin/pytest                                   # 201 tests, no internet or key needed
+.venv/bin/pytest                                   # 205 tests, no internet or key needed
 .venv/bin/python scripts/evaluate_quality.py       # does the check find planted problems?
 .venv/bin/python scripts/evaluate_analysis.py      # does the analysis find real patterns, and only those?
 .venv/bin/python scripts/evaluate_ask.py           # are the AI's answers right? (uses about 18 AI requests)
@@ -197,7 +197,8 @@ invite shares your OpenRouter limit. The local Llama model isn't available there
 
 - Excel files must be `.xlsx`, with one table per sheet. Formulas are read as their last saved values.
 - The checks know common kinds of problem. Expect real files to contain some they miss.
-- Free AI models can be slow or busy. The app says so, and you can switch models.
+- Free AI models can be slow or busy. If the chosen one is, the app tries the other cloud models and shows which one
+  answered. At peak times all of them can be busy.
 - Tested with up to 200,000 rows, which takes about 9 seconds and 500 MB of memory.
 
 ## Roadmap
