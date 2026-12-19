@@ -24,8 +24,10 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 ## Commands
 - Install: `.venv/bin/pip install -r requirements.txt`
 - Test: `.venv/bin/pytest`
+- Check a file: `.venv/bin/python -m analyst.quality <file> [--sheet NAME]`
+- Score the quality check: `.venv/bin/python scripts/evaluate_quality.py`. Re-run after changing any check.
 - Recreate sample data: `.venv/bin/python scripts/make_sample_data.py`
 
 ## Build phases
-0. Setup and sample data (done) · 1. Load + data quality · 2. EDA + charts · 3. AI layer (SQL/Python) ·
+0. Setup and sample data (done) · 1. Load + data quality (done) · 2. EDA + charts · 3. AI layer (SQL/Python) ·
 4. Insights + Word report · 5. Streamlit app · 6. Testing, eval, deployment

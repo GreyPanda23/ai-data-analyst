@@ -3,7 +3,7 @@
 Upload a CSV or Excel file and get a data-quality check, exploratory analysis, charts, answers in
 plain English (with the SQL and Python behind them) and a management report.
 
-**Status:** Phase 0 of 6 (setup and sample data). See the roadmap below.
+**Status:** Phase 1 of 6 done (file loading and data-quality check). See the roadmap below.
 
 ## The main idea: the AI never calculates
 
@@ -41,10 +41,35 @@ Recreate the files with `.venv/bin/python scripts/make_sample_data.py` (same out
 
 Put your own files in `data/`. That folder is git-ignored, so they never reach GitHub.
 
+## Check a file's quality
+
+```bash
+.venv/bin/python -m analyst.quality samples/sales_orders.csv
+.venv/bin/python -m analyst.quality data/my_file.xlsx --sheet "Sheet1"
+```
+
+It lists every problem with its severity, the row numbers in your file and a suggested fix. Your file is never changed.
+
+| Looks for | Examples |
+|---|---|
+| Missing values | empty cells, `N/A`, `-`, `unknown` |
+| Duplicates | copied rows, one ID used for two orders |
+| Mixed spellings | `UAE` / `U.A.E.` / `United Arab Emirates`, possible typos |
+| Dates | mixed formats, 30 February, dates in the future, unclear day/month order |
+| Numbers | stored as text, negative, above 100%, slipped decimal points, unusually large |
+| Broken rules | finds that revenue = units × price × (1 − discount) by itself, then lists rows that don't fit |
+
+**How well does it work?** `scripts/evaluate_quality.py` plants 15 kinds of problem (332 rows) in generated data.
+It finds all of them, with no false alarms, in the sample file and in 5 freshly generated ones.
+The checks were written with these kinds of problem in mind, so expect real files to contain some it misses.
+
+Known limits: names that mean the same but look different (like KSA / Saudi Arabia) are only matched if they're
+listed in `ALIASES` in `config.py`, and "unusual" doesn't always mean "wrong", so some findings need your judgement.
+
 ## Roadmap
 
 - [x] 0. Setup and sample data
-- [ ] 1. Load files and check data quality (no AI)
+- [x] 1. Load files and check data quality (no AI)
 - [ ] 2. Exploratory analysis and charts (no AI)
 - [ ] 3. AI layer: questions in plain English, SQL and Python
 - [ ] 4. Insights and management report (Word)
