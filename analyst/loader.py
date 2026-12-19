@@ -172,13 +172,16 @@ def _is_total(row: list) -> bool:
 
 
 def _column_names(header: list, width: int, notes: list[str]) -> list[str]:
-    """Header text, with blanks named and repeats numbered, so every column name is unique."""
+    """Header text, with blanks named and repeats numbered, so every column name is unique.
+
+    Sales and sales count as a repeat, because SQL doesn't see a difference.
+    """
     names: list[str] = []
     for i in range(width):
         value = header[i] if i < len(header) else None
         base = f"column_{i + 1}" if _is_empty(value) else " ".join(str(value).split())
         name, n = base, 2
-        while name in names:
+        while name.lower() in (other.lower() for other in names):
             name, n = f"{base}_{n}", n + 1
         if n > 2:
             notes.append(f"Column name '{base}' is used more than once; renamed one to '{name}'.")

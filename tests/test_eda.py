@@ -100,6 +100,12 @@ def test_choosing_the_measure(sales):
         analyse(sales[3], "region")
 
 
+def test_random_noise_around_zero_has_no_outliers():
+    noise = np.random.default_rng(3).normal(size=500).round(3)
+    assert explore(a=noise.tolist()).findings == []
+    assert [f.facts["rows"] for f in explore(a=[*noise.tolist(), 40.0]).findings] == [[500]]
+
+
 # --- Charts and report ---
 
 def test_charts_show_the_same_numbers_as_the_data(sales):
@@ -108,6 +114,14 @@ def test_charts_show_the_same_numbers_as_the_data(sales):
     by_region = charts["revenue (AED) by region"].table.set_index("region")["revenue"]
     assert by_region["UAE"] == pytest.approx(cleaned.df.loc[cleaned.df["region"] == "UAE", "revenue"].sum())
     assert "Oman: rows per month" in charts and len(charts) >= 8
+
+
+def test_charts_for_a_very_small_table():
+    df = pd.DataFrame({"a": list(range(40)), "b": list(range(40)), "c": ["x"] * 40}, dtype=object)
+    report = check_quality(Table(df, "t.csv", typed=True))
+    analysis, cleaned = analyse_report(report)
+    charts = build_charts(report, analysis, cleaned)
+    assert charts and all(len(c.table) >= 2 for c in charts)
 
 
 @pytest.mark.parametrize("name", ["sales_orders.csv", "targets_2025.xlsx"])

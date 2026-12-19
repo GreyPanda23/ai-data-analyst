@@ -97,6 +97,12 @@ def test_sheets_can_be_switched():
     assert not at.exception and "No table found" in at.warning[0].value
 
 
+def test_the_cleaned_download_can_be_opened_again():
+    at = click(start(), "Sales orders (messy on purpose)")
+    at = upload(at, at.session_state.file["cleaned"].df.to_csv(index_label="file_row").encode("utf-8-sig"), "cleaned.csv")
+    assert at.metric[0].value == "1,203" and not at.error
+
+
 def test_bad_file_shows_a_message():
     at = upload(start(), b"", "empty.csv")
     assert "empty" in at.error[0].value

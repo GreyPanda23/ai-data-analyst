@@ -31,8 +31,10 @@ class Chart:
 
 def build_charts(report: Report, analysis: Analysis, cleaned: Cleaned | None) -> list[Chart]:
     if report.statement:
-        return _statement_charts(report.statement, analysis)
-    return _record_charts(analysis, cleaned.df)
+        charts = _statement_charts(report.statement, analysis)
+    else:
+        charts = _record_charts(analysis, cleaned.df)
+    return [c for c in charts if len(c.table)]
 
 
 def _figure(height: int = 320) -> go.Figure:
@@ -155,8 +157,9 @@ def _relationship(df: pd.DataFrame, finding) -> Chart:
         # Products sell in very different amounts, so show each row relative to what's normal for its own group
         values = values / values.groupby(pair[group]).transform("median")
         label = f"{y}, where 1 = typical for the same {group}"
+    parts = max(2, min(10, len(pair) // 8))      # enough rows behind every point
     levels = pair[x] if pair[x].nunique() <= 12 else \
-        pd.cut(pair[x], pd.unique(pair[x].quantile([i / 10 for i in range(11)])), include_lowest=True).map(lambda i: i.mid)
+        pd.cut(pair[x], pd.unique(pair[x].quantile([i / parts for i in range(parts + 1)])), include_lowest=True).map(lambda i: i.mid)
     grouped = values.groupby(levels.astype(float)).agg(["mean", "size"])
     grouped = grouped[grouped["size"] >= 5]   # an average of a few rows would jump around
     figure = _figure()

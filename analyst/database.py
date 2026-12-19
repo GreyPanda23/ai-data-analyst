@@ -33,7 +33,9 @@ class Database:
         self.changes = changes or []
         self.statement = statement
         self._connection = duckdb.connect(":memory:", config={"enable_external_access": "false", "memory_limit": "1GB"})
-        copy = self.df.rename_axis("file_row").reset_index()
+        # A file this app cleaned earlier already has file_row; those original numbers are the useful ones
+        self._has_file_row = "file_row" in (str(c).lower() for c in self.df.columns)
+        copy = self.df if self._has_file_row else self.df.rename_axis("file_row").reset_index()
         self._connection.register("incoming", copy)
         self._connection.execute("CREATE TABLE data AS SELECT * FROM incoming")
         self._connection.unregister("incoming")
@@ -76,7 +78,9 @@ class Database:
 
     def describe(self) -> str:
         """The table for the AI: names, types and ranges. This text is all it learns before a query runs."""
-        lines = [f'Table "data" ({len(self.df):,} rows)', '- "file_row" INTEGER: row number in the original file']
+        lines = [f'Table "data" ({len(self.df):,} rows)']
+        if not self._has_file_row:
+            lines.append('- "file_row" INTEGER: row number in the original file')
         for name in self.df.columns:
             values = self.df[name].dropna()
             kind = "TEXT"

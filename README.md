@@ -3,7 +3,13 @@
 Upload a CSV or Excel file and get a data-quality check, exploratory analysis, charts, answers in
 plain English (with the SQL and Python behind them) and a management report.
 
-**Status:** Phase 5 of 6 done (the app works; final testing and deployment are next). See the roadmap below.
+![The Ask tab: a question in plain English, the answer and the table behind it](docs/ask.png)
+
+| Data quality | Explore |
+|---|---|
+| ![List of problems found in the sample file](docs/quality.png) | ![Chart of Oman's orders with the month they dropped](docs/explore.png) |
+
+*Screenshots show the made-up sample data.*
 
 ## The main idea: the AI never calculates
 
@@ -150,6 +156,50 @@ wording is printed under each explanation so you can compare. `--no-ai` leaves o
 **Read it before you send it.** The check can't catch a correct number with a wrong explanation. While testing, the
 AI once wrote "regions with longer delivery times have lower ratings" when the finding was about orders *within* a region.
 
+## Hosting on Streamlit Community Cloud
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub and choose **Create app**.
+2. Repository `GreyPanda23/ai-data-analyst`, branch `main`, main file `app.py`.
+3. Under **Advanced settings**, pick Python **3.12** and add this to **Secrets** (with quotes):
+   ```toml
+   OPENROUTER_API_KEY = "sk-or-..."
+   ```
+4. **Deploy.**
+
+On a hosted app, uploads are read on Streamlit's servers, kept in memory for that visit and not saved. Everyone you
+invite shares your OpenRouter limit. The local Llama model isn't available there. For confidential files, run it locally.
+
+## Tests
+
+```bash
+.venv/bin/pytest                                   # 201 tests, no internet or key needed
+.venv/bin/python scripts/evaluate_quality.py       # does the check find planted problems?
+.venv/bin/python scripts/evaluate_analysis.py      # does the analysis find real patterns, and only those?
+.venv/bin/python scripts/evaluate_ask.py           # are the AI's answers right? (uses about 18 AI requests)
+```
+
+## What I learned
+
+1. **Let the AI write and the code calculate.** The AI writes SQL and sentences; a database and pandas do the arithmetic.
+2. **Plant the answers first.** With an answer key you can say "15 of 15 found" instead of "looks good".
+3. **Test for patterns that aren't there.** My first limits missed real patterns. Looser ones found "patterns" in
+   shuffled data. Only measuring both showed where to set them.
+4. **Real files break assumptions.** A real financial model made the first version report dozens of false problems,
+   because headings and indents looked like missing values and bad spelling.
+5. **Compare like with like.** Discount and order size look unrelated until you compare orders of the same product.
+6. **Unusual isn't wrong.** A 900-unit order was real; a price 100 times too high wasn't. The tool flags both and says which is which.
+7. **Checking numbers isn't checking meaning.** The AI can attach a correct number to a wrong explanation, so a person still has to read it.
+8. **Treat AI-written code as untrusted.** SQL runs in a locked copy. Python is only shown.
+9. **Ask before sending.** Private files stay private unless you switch the AI on, for each file.
+10. **Awkward files find bugs that tidy tests don't.** One crash was the app failing to open its own download.
+
+## Known limits
+
+- Excel files must be `.xlsx`, with one table per sheet. Formulas are read as their last saved values.
+- The checks know common kinds of problem. Expect real files to contain some they miss.
+- Free AI models can be slow or busy. The app says so, and you can switch models.
+- Tested with up to 200,000 rows, which takes about 9 seconds and 500 MB of memory.
+
 ## Roadmap
 
 - [x] 0. Setup and sample data
@@ -158,4 +208,4 @@ AI once wrote "regions with longer delivery times have lower ratings" when the f
 - [x] 3. AI layer: questions in plain English, SQL and Python
 - [x] 4. Insights and management report (Word)
 - [x] 5. Streamlit app
-- [ ] 6. Testing, evaluation and deployment
+- [x] 6. Testing, evaluation and deployment

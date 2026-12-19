@@ -46,4 +46,4 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 
 ## Build phases
 0. Setup and sample data (done) · 1. Load + data quality (done) · 2. EDA + charts (done) · 3. AI layer (SQL/Python) (done) ·
-4. Insights + Word report (done) · 5. Streamlit app (done) · 6. Testing, eval, deployment
+4. Insights + Word report (done) · 5. Streamlit app (done) · 6. Testing, eval, deployment (done)

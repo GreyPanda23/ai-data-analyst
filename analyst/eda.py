@@ -308,26 +308,29 @@ class _Explorer:
         return sorted(findings, key=lambda f: -f.facts["explained_pct"])
 
     def outliers(self) -> list[Finding]:
-        """Values far from what's typical for the same group, on a log scale so that sizes compare fairly."""
+        """Values far from what's typical for the same group.
+
+        They must stand out both in size and in ratio. Ratio alone would flag every value close to zero,
+        and size alone would flag the large end of any skewed column, such as order amounts.
+        """
         rows: dict[int, list[str]] = {}
         for number in self.numbers:
             values = self.df[number].dropna()
-            values = values[values > 0]
             if len(values) < 30 or values.nunique() < 10:
                 continue
-            logs = np.log(values)
             category, explained = self.grouping[number]
-            labels = self.df.loc[logs.index, category] if category and explained >= config.MIN_GROUP_EFFECT else None
-            difference = logs - (logs.groupby(labels).transform("median") if labels is not None else logs.median())
-            spread = 1.4826 * difference.abs().median()   # robust: outliers can't hide by widening the spread
-            if not spread or np.isnan(spread):
-                continue
-            extreme = difference.index[(difference / spread).abs() > config.OUTLIER_Z]
-            if len(extreme) <= max(1, len(values) * config.EXTREME_MAX_SHARE):
-                for row in extreme:
-                    typical = np.exp(logs[row] - difference[row])
-                    of = f" for this {category}" if labels is not None else ""
-                    rows.setdefault(int(row), []).append(f"{number} is {_short(values[row])} (typical{of}: {_short(typical)})")
+            labels = self.df.loc[values.index, category] if category and explained >= config.MIN_GROUP_EFFECT else None
+            extreme = _far_from_typical(values, labels)
+            if (values >= 0).all():
+                positive = values[values > 0]
+                by_ratio = _far_from_typical(np.log(positive), labels.loc[positive.index] if labels is not None else None)
+                extreme &= by_ratio.reindex(values.index, fill_value=False)
+            found = values.index[extreme]
+            if len(found) <= max(1, len(values) * config.EXTREME_MAX_SHARE):
+                typical = values.groupby(labels).transform("median") if labels is not None else pd.Series(values.median(), values.index)
+                of = f" for this {category}" if labels is not None else ""
+                for row in found:
+                    rows.setdefault(int(row), []).append(f"{number} is {_short(values[row])} (typical{of}: {_short(typical[row])})")
         if not rows:
             return []
         shown = [f"row {r}: " + ", ".join(text) for r, text in list(rows.items())[:5]]
@@ -409,6 +412,15 @@ def _statement_mix(s: Statement) -> list[Finding]:
 
 
 # --- Helpers --------------------------------------------------------------------
+
+def _far_from_typical(values: pd.Series, labels: pd.Series | None) -> pd.Series:
+    """True where a value is more than OUTLIER_Z robust standard deviations from its group's median."""
+    difference = values - (values.groupby(labels).transform("median") if labels is not None else values.median())
+    size = difference.abs()
+    # The median of the distances, because outliers would inflate an ordinary standard deviation and hide themselves
+    spread = 1.4826 * (size.groupby(labels).transform("median") if labels is not None else size.median())
+    return (size > config.OUTLIER_Z * spread) & (spread > 0)
+
 
 def _is_additive(name: str) -> bool:
     return re.search(rf"(^|[^a-z])({AVERAGE_WORDS})([^a-z]|$)", name.lower().replace("_", " ")) is None

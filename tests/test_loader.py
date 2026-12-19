@@ -66,6 +66,10 @@ def test_repeated_or_blank_names(tmp_path):
     assert list(table.df.columns) == ["Region", "Sales", "Sales_2", "column_4"]
 
 
+def test_names_that_differ_only_in_capitals(tmp_path):
+    assert list(load_table(write(tmp_path, "Sales,sales\n1,2\n3,4\n")).df.columns) == ["Sales", "sales_2"]
+
+
 def test_rows_wider_than_the_header_are_kept_and_noted(tmp_path):
     table = load_table(write(tmp_path, "name,amount\nA,1\nB,1,600\nC,2\n"))
     assert table.df.loc[3].tolist() == ["B", "1", "600"]
