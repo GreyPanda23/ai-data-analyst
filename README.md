@@ -3,6 +3,8 @@
 Upload a CSV or Excel file and get a data-quality check, exploratory analysis, charts, answers in
 plain English (with the SQL and Python behind them) and a management report.
 
+**Live app:** https://ai-data-analyst-b5xopjcjsmtqpydyrdtdes.streamlit.app/ (hosted on Streamlit Community Cloud; try it with the built-in sample data)
+
 ![The Ask tab: a question in plain English, the answer and the table behind it](docs/ask.png)
 
 | Data quality | Explore |
