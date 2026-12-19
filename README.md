@@ -3,7 +3,7 @@
 Upload a CSV or Excel file and get a data-quality check, exploratory analysis, charts, answers in
 plain English (with the SQL and Python behind them) and a management report.
 
-**Status:** Phase 3 of 6 done (quality check, analysis, charts, and questions in plain English). See the roadmap below.
+**Status:** Phase 4 of 6 done (quality check, analysis, charts, questions and a Word report). See the roadmap below.
 
 ## The main idea: the AI never calculates
 
@@ -122,12 +122,28 @@ separately in pandas. They include 3 that can't or mustn't be answered, like "Wh
 any cost data. GLM 5.3 got 18 of 18 in one run. These are clear questions about a tidy table, so check the SQL when an
 answer matters. The number check catches made-up numbers, but not a real number attached to the wrong thing.
 
+## Write a management report
+
+```bash
+.venv/bin/python -m analyst.report samples/sales_orders.csv
+.venv/bin/python -m analyst.report data/my_model.xlsx --sheet "P&L" --no-ai    # nothing leaves your computer
+```
+
+Writes a Word document to `reports/`: summary, key figures, findings with charts, suggestions, and how good the data is.
+
+The code chooses the findings and supplies every number; the AI explains them and suggests next steps. Each piece of AI
+text must name the findings it's based on, and is removed if it contains a number they don't have. The computed
+wording is printed under each explanation so you can compare. `--no-ai` leaves out the explanations and suggestions.
+
+**Read it before you send it.** The check can't catch a correct number with a wrong explanation. While testing, the
+AI once wrote "regions with longer delivery times have lower ratings" when the finding was about orders *within* a region.
+
 ## Roadmap
 
 - [x] 0. Setup and sample data
 - [x] 1. Load files and check data quality (no AI)
 - [x] 2. Exploratory analysis and charts (no AI)
 - [x] 3. AI layer: questions in plain English, SQL and Python
-- [ ] 4. Insights and management report (Word)
+- [x] 4. Insights and management report (Word)
 - [ ] 5. Streamlit app
 - [ ] 6. Testing, evaluation and deployment

@@ -370,12 +370,11 @@ def analyse_statement(s: Statement) -> Analysis:
         elif start > 0 and end > 0 and abs(end / start - 1) >= 0.02:
             times = end / start
             size = f"{times:,.1f} times" if times >= 3 else f"{times - 1:+.0%}"
-            growth.append((abs(np.log(times)), Finding(
+            growth.append(Finding(
                 "growth", f"{item} {'grows to' if times >= 3 else 'changes by'} {size}"
                 f"{' its starting level' if times >= 3 else ''} between {first} and {last}",
-                f"{_short(start)} → {_short(end)}.", {**facts, "times": round(float(times), 2)})))
-    growth.sort(key=lambda g: -g[0])
-    findings = [f for _, f in growth[:6]] + turning + rates[:3] + _statement_mix(s)
+                f"{_short(start)} → {_short(end)}.", {**facts, "times": round(float(times), 2)}))
+    findings = growth[:6] + turning + rates[:3] + _statement_mix(s)
 
     table = lines[["section", "item", *periods]].copy()
     table["change"] = [None if pd.isna(a) or pd.isna(b) or a <= 0 or b <= 0 else b / a - 1

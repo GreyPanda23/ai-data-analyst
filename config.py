@@ -59,3 +59,7 @@ SQL_ATTEMPTS = 3              # if the SQL fails, the AI sees the error and trie
 SQL_TIMEOUT = 20              # seconds
 MAX_RESULT_ROWS = 1000        # rows kept from a query
 ROWS_FOR_ANSWER = 30          # rows of the result the AI sees when it words the answer
+
+# --- Management report ---
+MAX_KEY_FINDINGS = 6          # the rest are listed briefly
+MAX_SUGGESTIONS = 4

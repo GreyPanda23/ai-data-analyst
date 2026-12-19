@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from analyst.clean import Cleaned
-from analyst.eda import KEY_LINES, Analysis, _is_additive, _short
+from analyst.eda import KEY_LINES, Analysis, Finding, _is_additive, _short
 from analyst.layout import Statement
 from analyst.quality import Report
 
@@ -26,11 +26,12 @@ class Chart:
     title: str
     figure: go.Figure
     table: pd.DataFrame     # the same numbers, for reading exactly
+    finding: Finding | None = None    # the finding it illustrates
 
 
 def build_charts(report: Report, analysis: Analysis, cleaned: Cleaned | None) -> list[Chart]:
     if report.statement:
-        return _statement_charts(report.statement)
+        return _statement_charts(report.statement, analysis)
     return _record_charts(analysis, cleaned.df)
 
 
@@ -90,7 +91,8 @@ def _record_charts(a: Analysis, df: pd.DataFrame) -> list[Chart]:
     if a.monthly is not None:
         name = a.measure or "rows"
         values = a.monthly[name]
-        charts.append(Chart(f"{name}{unit if a.measure else ''} per month", _line(values, name), _table(values, "month")))
+        charts.append(Chart(f"{name}{unit if a.measure else ''} per month", _line(values, name), _table(values, "month"),
+                            next(iter(by_kind.get("growth", [])), None)))
 
     for f in by_kind.get("season", []):
         quarters = a.monthly["rows"].groupby(a.monthly.index.asfreq("Q")).agg(["sum", "size"])
@@ -100,7 +102,7 @@ def _record_charts(a: Analysis, df: pd.DataFrame) -> list[Chart]:
                        marker_color=[BLUE if p.quarter == f.facts["quarter"] else GREY for p in rows.index],
                        text=[f"{v:,}" if p.quarter == f.facts["quarter"] else "" for p, v in rows.items()],
                        textposition="outside", cliponaxis=False, hovertemplate="%{x}<br>%{y:,} rows<extra></extra>")
-        charts.append(Chart(f"Rows per quarter, with Q{f.facts['quarter']} highlighted", figure, _table(rows.rename("rows"), "quarter")))
+        charts.append(Chart(f"Rows per quarter, with Q{f.facts['quarter']} highlighted", figure, _table(rows.rename("rows"), "quarter"), f))
 
     for f in by_kind.get("shift", []):
         group = df[df[f.facts["column"]] == f.facts["group"]][a.date].dropna().dt.to_period("M")
@@ -108,19 +110,20 @@ def _record_charts(a: Analysis, df: pd.DataFrame) -> list[Chart]:
         figure = _line(values, "rows")
         start = pd.Period(f.facts["from_month"])
         _reference_line(figure, start.to_timestamp(), f"change, {start.strftime('%b %Y')}")
-        charts.append(Chart(f"{f.facts['group']}: rows per month", figure, _table(values, "month")))
+        charts.append(Chart(f"{f.facts['group']}: rows per month", figure, _table(values, "month"), f))
 
     if a.measure:
         for category in a.categories:
             values = _top(df.groupby(category)[a.measure].sum()).rename(a.measure)
-            charts.append(Chart(f"{a.measure}{unit} by {category}", _bars(values, a.measure), _table(values, category)))
+            charts.append(Chart(f"{a.measure}{unit} by {category}", _bars(values, a.measure), _table(values, category),
+                                next((f for f in by_kind.get("mix", []) if f.facts["column"] == category), None)))
 
     for f in by_kind.get("relationship", [])[:4]:
         charts.append(_relationship(df, f))
     for f in [f for f in by_kind.get("group", []) if "fixed" not in f.detail][:4]:
         values = pd.Series(f.facts["averages"]).sort_values(ascending=False).head(MAX_BARS).rename("average")
         charts.append(Chart(f"Average {f.facts['number']} by {f.facts['column']}", _bars(values, "average"),
-                            _table(values, f.facts["column"])))
+                            _table(values, f.facts["column"]), f))
     if a.measure:
         charts.append(_distribution(df[a.measure].dropna(), a.measure, unit))
     return charts
@@ -163,7 +166,7 @@ def _relationship(df: pd.DataFrame, finding) -> Chart:
     figure.update_xaxes(title=x)
     figure.update_yaxes(rangemode="tozero")
     table = grouped.rename(columns={"mean": label, "size": "rows"})
-    return Chart(f"{label[0].upper() + label[1:]}, by {x}", figure, _table(table, x))
+    return Chart(f"{label[0].upper() + label[1:]}, by {x}", figure, _table(table, x), finding)
 
 
 def _distribution(values: pd.Series, name: str, unit: str) -> Chart:
@@ -184,7 +187,8 @@ def _distribution(values: pd.Series, name: str, unit: str) -> Chart:
 
 # --- Report-style sheets ----------------------------------------------------------
 
-def _statement_charts(s: Statement) -> list[Chart]:
+def _statement_charts(s: Statement, analysis: Analysis) -> list[Chart]:
+    mixes = {f.facts["total"]: f for f in analysis.findings if f.kind == "mix"}
     charts = []
     parts = {r for rows in s.total_of.values() for r in rows}
     key = s.lines[[not p and (r in s.total_of or (bool(KEY_LINES.search(i)) and r not in parts))
@@ -200,6 +204,7 @@ def _statement_charts(s: Statement) -> list[Chart]:
             continue
         seen.add(name)
         charts.append(_mix(name, values, s.lines.loc[row, s.periods].astype(float)))
+        charts[-1].finding = mixes.get(name)
     if not charts:
         charts = _plain_lines(s)
     return charts

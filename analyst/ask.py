@@ -163,16 +163,22 @@ def review_python(code: str) -> list[str]:
     return list(dict.fromkeys(warnings))
 
 
+def choose_model(text: str) -> None:
+    match = [label for label in config.MODEL_CHOICES if text.lower() in label.lower()]
+    if not match:
+        raise ValueError(f"No model matches '{text}'. Choose from: {', '.join(config.MODEL_CHOICES)}")
+    llm.use(match[0])
+
+
 def sends_data_out() -> bool:
     return llm.active().backend != "ollama"
 
 
-def _allowed_to_send(path: Path, db: Database, yes: bool) -> bool:
+def allowed_to_send(path: Path, what: str, yes: bool) -> bool:
     """Ask before anything from the user's own file goes to a cloud model. The samples are made up."""
     if not sends_data_out() or yes or config.SAMPLES_DIR in path.resolve().parents:
         return True
-    print(f"To answer, this is sent to {llm.active().name} through OpenRouter, with your question and the query result:\n")
-    print(db.describe())
+    print(f"This would be sent to {llm.active().name} through OpenRouter:\n\n{what}", flush=True)
     if not sys.stdin.isatty():
         return False
     return input("\nSend it? [y/N] ").strip().lower() in {"y", "yes"}
@@ -189,13 +195,10 @@ def main() -> None:
     args = parser.parse_args()
     try:
         if args.model:
-            match = [label for label in config.MODEL_CHOICES if args.model.lower() in label.lower()]
-            if not match:
-                sys.exit(f"No model matches '{args.model}'. Choose from: {', '.join(config.MODEL_CHOICES)}")
-            llm.use(match[0])
+            choose_model(args.model)
         report = check_quality(load_table(args.path, args.sheet))
         db = Database.from_report(report, analyse_report(report)[1])
-        if not _allowed_to_send(Path(args.path), db, args.yes):
+        if not allowed_to_send(Path(args.path), db.describe() + "\n\n…and your question and the query result.", args.yes):
             sys.exit("\nNothing was sent. Use --model llama to keep everything on this computer, or --yes to allow it.")
         llm.check_ready()
         answer = answer_question(args.question, db)
