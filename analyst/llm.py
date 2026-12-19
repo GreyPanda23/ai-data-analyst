@@ -9,6 +9,7 @@ backend is active. Errors become LLMUnavailable with a message that says how to 
 
 import os
 from collections.abc import Iterator
+from contextvars import ContextVar
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -38,30 +39,31 @@ def get_model(label: str) -> Model:
     return Model(label, backend, name)
 
 
-_active = get_model(config.DEFAULT_MODEL)
+# Each thread has its own choice, and Streamlit runs every visitor in a thread of their own. With one shared
+# setting, a visitor picking a cloud model could redirect someone else's private session to the cloud.
+_active: ContextVar[Model] = ContextVar("active model", default=get_model(config.DEFAULT_MODEL))
 
 
 def active() -> Model:
-    return _active
+    return _active.get()
 
 
 def use(label: str) -> None:
-    """Switch the model used by every later chat() call (the app's sidebar calls this)."""
-    global _active
-    _active = get_model(label)
+    """Switch the model for later chat() calls in this thread (the app calls this at the start of every run)."""
+    _active.set(get_model(label))
 
 
 def check_ready() -> None:
     """Raise LLMUnavailable if the active model can't be used right now."""
-    if _active.backend == "ollama":
-        _check_ollama(_active.name)
+    if active().backend == "ollama":
+        _check_ollama(active().name)
     else:
         _check_openrouter_key(_openrouter_key())
 
 
 def chat(system: str, user: str) -> str:
     """Send one system + user message and return the full reply."""
-    if _active.backend == "ollama":
+    if active().backend == "ollama":
         return _ollama_call(system, user, stream=False).message.content.strip()
     response = _openrouter_call(system, user, stream=False)
     return (response.choices[0].message.content or "").strip()
@@ -69,7 +71,7 @@ def chat(system: str, user: str) -> str:
 
 def chat_stream(system: str, user: str) -> Iterator[str]:
     """Like chat(), but yields the reply piece by piece as it's generated (for the UI)."""
-    if _active.backend == "ollama":
+    if active().backend == "ollama":
         for part in _ollama_call(system, user, stream=True):
             yield part.message.content
         return
@@ -113,7 +115,7 @@ def _check_ollama(model: str) -> None:
 def _ollama_call(system: str, user: str, stream: bool):
     try:
         return get_ollama_client().chat(
-            model=_active.name,
+            model=active().name,
             messages=_messages(system, user),
             stream=stream,
             options={
@@ -127,7 +129,7 @@ def _ollama_call(system: str, user: str, stream: bool):
     except ollama.ResponseError as e:
         if e.status_code == 404:
             raise LLMUnavailable(
-                f"Model '{_active.name}' is not downloaded. Run:  ollama pull {_active.name}"
+                f"Model '{active().name}' is not downloaded. Run:  ollama pull {active().name}"
             ) from None
         raise
 
@@ -163,14 +165,14 @@ def get_openrouter_client(key: str) -> openai.OpenAI:
     return openai.OpenAI(
         api_key=key,
         base_url=config.OPENROUTER_BASE_URL,
-        timeout=120,
-        max_retries=1,
+        timeout=60,      # free models are sometimes slow; after this, trying another one is quicker
+        max_retries=0,
         default_headers={"X-Title": "AI Data Analyst"},   # shows the app name on OpenRouter
     )
 
 
 def _openrouter_call(system: str, user: str, stream: bool):
-    model = _active.name
+    model = active().name
     try:
         return get_openrouter_client(_openrouter_key()).chat.completions.create(
             model=model,
@@ -196,6 +198,8 @@ def _openrouter_call(system: str, user: str, stream: bool):
             f"'{model}' is no longer available on OpenRouter (free models change often). "
             "Pick another model, or update MODEL_CHOICES in config.py."
         ) from None
+    except openai.APITimeoutError:
+        raise LLMUnavailable(f"'{model}' didn't answer within a minute. Try again, or pick another model.") from None
     except openai.APIConnectionError:
         raise LLMUnavailable("Can't reach OpenRouter. Check your internet connection.") from None
     except openai.APIStatusError as e:

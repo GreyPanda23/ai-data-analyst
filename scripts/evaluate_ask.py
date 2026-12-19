@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))   # allow import
 
 import config
 from analyst import llm
-from analyst.ask import Answer, answer_question
+from analyst.ask import Answer, answer_question, choose_model
 from analyst.database import Database
 from analyst.eda import analyse_report
 from analyst.loader import load_table
@@ -113,7 +113,7 @@ def main() -> None:
     parser.add_argument("-v", "--verbose", action="store_true", help="show the SQL and answers")
     args = parser.parse_args()
     if args.model:
-        llm.use(next(label for label in config.MODEL_CHOICES if args.model.lower() in label.lower()))
+        choose_model(args.model)
     try:
         llm.check_ready()
     except llm.LLMUnavailable as e:
@@ -129,7 +129,7 @@ def main() -> None:
             return question, None, f"not tested: {e}"
         return question, answer, judge(answer, expected)
 
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(6, initializer=llm.use, initargs=(llm.active().label,)) as pool:
         results = list(pool.map(run, chosen))
     for question, answer, problem in results:
         print(f"{'ok   ' if not problem else 'WRONG'} {question}" + (f"\n        {problem}" if problem else ""))

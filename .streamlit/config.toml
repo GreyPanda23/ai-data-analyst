@@ -1,3 +1,11 @@
 [browser]
 # Privacy: don't send usage statistics to Streamlit.
 gatherUsageStats = false
+
+[server]
+maxUploadSize = 50    # MB
+
+[theme]
+# The charts are drawn for a white background.
+base = "light"
+primaryColor = "#257de0"

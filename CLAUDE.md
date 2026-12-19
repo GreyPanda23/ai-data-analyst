@@ -27,6 +27,8 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 - All AI calls go through `analyst/llm.py`. AI-written text must pass `grounding.unsupported_numbers` before it's shown.
 - **Never send the user's own files to a cloud model without their permission each time**, also when testing. Use `samples/`.
 - Word charts are redrawn by `analyst/static_charts.py` (matplotlib). It supports only the bar and line types in `charts.py`; extend both together.
+- App: keep each visitor's file in `st.session_state`, never in `st.cache_data` (shared between visitors). Every AI call must
+  be behind `may_send()`. Pass text from data or AI through `safe()` before `st.markdown`.
 - Charts: colours in fixed order from `charts.SERIES`, never two y-axes, always with a table of the numbers.
 
 ## Commands
@@ -39,8 +41,9 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 - Ask: `.venv/bin/python -m analyst.ask <file> "question" [--python] [--model llama]`
 - Score the answers: `.venv/bin/python scripts/evaluate_ask.py [--words]`. Uses about 18 (36 with --words) of 50 free calls a day.
 - Report: `.venv/bin/python -m analyst.report <file> [--sheet NAME] [--no-ai]` (writes `reports/*.docx`, one AI call)
+- App: `.venv/bin/streamlit run app.py`
 - Recreate sample data: `.venv/bin/python scripts/make_sample_data.py`
 
 ## Build phases
 0. Setup and sample data (done) · 1. Load + data quality (done) · 2. EDA + charts (done) · 3. AI layer (SQL/Python) (done) ·
-4. Insights + Word report (done) · 5. Streamlit app · 6. Testing, eval, deployment
+4. Insights + Word report (done) · 5. Streamlit app (done) · 6. Testing, eval, deployment

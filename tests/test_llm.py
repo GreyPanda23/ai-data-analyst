@@ -84,6 +84,7 @@ def test_missing_key_explains_how_to_add_it(monkeypatch):
     (status_error(openai.AuthenticationError, 401), "rejected the API key"),
     (status_error(openai.NotFoundError, 404), "no longer available"),
     (status_error(openai.PermissionDeniedError, 403), "OpenRouter error 403"),
+    (openai.APITimeoutError(request=httpx.Request("POST", "https://openrouter.ai")), "within a minute"),
     (openai.APIConnectionError(request=httpx.Request("POST", "https://openrouter.ai")), "internet connection"),
 ])
 def test_openrouter_errors_become_friendly_messages(monkeypatch, error, message):

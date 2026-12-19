@@ -3,7 +3,7 @@
 Upload a CSV or Excel file and get a data-quality check, exploratory analysis, charts, answers in
 plain English (with the SQL and Python behind them) and a management report.
 
-**Status:** Phase 4 of 6 done (quality check, analysis, charts, questions and a Word report). See the roadmap below.
+**Status:** Phase 5 of 6 done (the app works; final testing and deployment are next). See the roadmap below.
 
 ## The main idea: the AI never calculates
 
@@ -23,6 +23,18 @@ python3.12 -m venv .venv
 cp .env.example .env        # then add your free key from https://openrouter.ai/keys (needed from Phase 3)
 .venv/bin/pytest
 ```
+
+## Run the app
+
+```bash
+.venv/bin/streamlit run app.py
+```
+
+Open a file (or the made-up sample) and use the tabs: **Data quality**, **Explore**, **Ask** and **Report**.
+Everything below also works from the command line.
+
+The AI can't see a file you upload until you switch on **Let the AI see this file**. The switch resets for every new
+file and sheet. Checking, charts and the report without AI text work with it off.
 
 ## Sample data
 
@@ -145,5 +157,5 @@ AI once wrote "regions with longer delivery times have lower ratings" when the f
 - [x] 2. Exploratory analysis and charts (no AI)
 - [x] 3. AI layer: questions in plain English, SQL and Python
 - [x] 4. Insights and management report (Word)
-- [ ] 5. Streamlit app
+- [x] 5. Streamlit app
 - [ ] 6. Testing, evaluation and deployment
