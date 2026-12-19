@@ -3,7 +3,7 @@
 Upload a CSV or Excel file and get a data-quality check, exploratory analysis, charts, answers in
 plain English (with the SQL and Python behind them) and a management report.
 
-**Status:** Phase 1 of 6 done (file loading and data-quality check). See the roadmap below.
+**Status:** Phase 2 of 6 done (quality check, cleaning, analysis and charts). See the roadmap below.
 
 ## The main idea: the AI never calculates
 
@@ -66,11 +66,42 @@ The checks were written with these kinds of problem in mind, so expect real file
 Known limits: names that mean the same but look different (like KSA / Saudi Arabia) are only matched if they're
 listed in `ALIASES` in `config.py`, and "unusual" doesn't always mean "wrong", so some findings need your judgement.
 
+## Analyse a file
+
+```bash
+.venv/bin/python -m analyst.eda samples/sales_orders.csv
+.venv/bin/python -m analyst.eda data/my_model.xlsx --sheet "P&L"
+open reports/sales_orders.html
+```
+
+It prints the findings and writes an interactive HTML report to `reports/` (git-ignored, works offline).
+
+**Two kinds of sheet are recognised:**
+- **Raw data** (one row per order, customer or event) is cleaned on a copy first, and every change is logged as
+  *fixed* (safe), *left out* (wrong, right value unknown) or *kept* (a person should decide). Then: growth, seasons,
+  groups that suddenly changed, relationships, differences between groups, and outliers.
+- **Report-style sheets** (like a P&L, with a column per year) are read with their headings and totals. Totals are
+  checked against their parts. Then: growth, turning points and what each total is made of.
+
+**Finding real patterns, not lucky ones.** Compare enough columns and something will look striking by chance.
+`scripts/evaluate_analysis.py` tests both sides. On datasets not used for tuning:
+
+| Test | Result |
+|---|---|
+| Planted patterns found, 40 datasets with 6 patterns each | 234 of 240 |
+| of which: the Q4 peak | 40 of 40 |
+| of which: Oman's drop, dated within two months | 34 of 40 |
+| Shifts reported in those datasets that weren't planted | 2 |
+| False discoveries in 100 shuffled datasets (no real patterns) | 1 (a season) |
+
+Known limits: growth needs two years of data, the month given for a sudden change is an estimate, and a
+relationship between two columns never proves that one causes the other.
+
 ## Roadmap
 
 - [x] 0. Setup and sample data
 - [x] 1. Load files and check data quality (no AI)
-- [ ] 2. Exploratory analysis and charts (no AI)
+- [x] 2. Exploratory analysis and charts (no AI)
 - [ ] 3. AI layer: questions in plain English, SQL and Python
 - [ ] 4. Insights and management report (Word)
 - [ ] 5. Streamlit app

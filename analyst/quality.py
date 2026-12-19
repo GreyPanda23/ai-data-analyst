@@ -10,13 +10,14 @@ import itertools
 import re
 import sys
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
 import numpy as np
 import pandas as pd
 
 import config
+from analyst.layout import EXCEL_ERROR, TOTAL, Statement, adds_up, lines_above, read_statement
 from analyst.loader import LoadError, Table, load_table
 from analyst.parsing import day_first, to_dates, to_numbers
 
@@ -31,6 +32,7 @@ class Issue:
     rows: list[int]       # row numbers in the original file
     message: str
     suggestion: str
+    replacements: dict[str, str] = field(default_factory=dict)   # spelling -> correct spelling
 
     @property
     def count(self) -> int:
@@ -51,6 +53,10 @@ class Report:
     columns: list[Column]
     issues: list[Issue]     # most severe first
     score: float            # % of rows with no problem
+    layout: str = "records"                 # "records", "statement" (like a P&L) or "text"
+    notes: list[str] = field(default_factory=list)
+    statement: Statement | None = None      # set when layout is "statement"
+    formulas: dict[str, list[str]] = field(default_factory=dict)   # e.g. revenue -> [units, unit_price]
 
 
 class _Checker:
@@ -59,12 +65,14 @@ class _Checker:
         self.issues: list[Issue] = []
         self.columns: dict[str, Column] = {}
         self.bad: dict[str | None, set[int]] = defaultdict(set)   # column -> rows with a problem in it
+        self.rules: dict[str, list[str]] = {}
 
-    def add(self, check: str, column: str | None, severity: str, rows, message: str, suggestion: str) -> None:
+    def add(self, check: str, column: str | None, severity: str, rows, message: str, suggestion: str,
+            replacements: dict[str, str] | None = None) -> None:
         rows = [int(r) for r in rows]
         if not rows:
             return
-        self.issues.append(Issue(check, column, severity, rows, message, suggestion))
+        self.issues.append(Issue(check, column, severity, rows, message, suggestion, replacements or {}))
         if severity != "info":
             self.bad[column].update(rows)
 
@@ -79,7 +87,8 @@ class _Checker:
         for name, column in self.columns.items():
             column.score = round(100 * (1 - len(self.bad[name]) / rows), 1)
         all_bad = set().union(*self.bad.values())
-        return Report(rows, list(self.columns.values()), self.issues, round(100 * (1 - len(all_bad) / rows), 1))
+        return Report(rows, list(self.columns.values()), self.issues, round(100 * (1 - len(all_bad) / rows), 1),
+                      formulas=self.rules)
 
     # --- Whole rows ---
 
@@ -197,14 +206,15 @@ class _Checker:
             if len(words) >= 3 and initials != key and initials in groups:
                 groups[initials] = sorted(groups[initials] + groups.pop(key), key=counts.get, reverse=True)
 
-        rows, pairs = [], []
+        rows, fixes = [], {}
         for spellings in groups.values():
             variants = spellings[1:] or ([spellings[0]] if spellings[0] != spellings[0].strip() else [])
             for variant in variants:
                 rows += values.index[values == variant].tolist()
-                pairs.append(f"{variant!r} → {spellings[0].strip()!r}")
+                fixes[variant] = spellings[0].strip()
+        pairs = [f"{wrong!r} → {right!r}" for wrong, right in fixes.items()]
         self.add("spelling", name, "medium", sorted(rows),
-                 f"The same value written in different ways: {_join(pairs)}.", "Use one spelling for each value.")
+                 f"The same value written in different ways: {_join(pairs)}.", "Use one spelling for each value.", fixes)
         self.typos(name, values, [(s[0], sum(int(counts[v]) for v in s)) for s in groups.values()])
 
     def typos(self, name: str, values: pd.Series, spellings: list[tuple[str, int]]) -> None:
@@ -274,7 +284,8 @@ class _Checker:
             rule = self._find_rule(sample, target)
             if not rule:
                 continue
-            text, compute = rule
+            text, inputs, compute = rule
+            self.rules[target] = inputs
             expected, actual = compute(data), data[target]
             broken = actual.index[(expected - actual).abs() > _tolerance(actual)]
             self.add("formula", target, "high", broken,
@@ -287,24 +298,91 @@ class _Checker:
         percents = [c for c in others if re.search(r"%|pct|percent|discount", c, re.IGNORECASE)]
         rules = []
         for a, b in itertools.combinations(others, 2):
-            rules.append((f"{a} × {b}", lambda d, a=a, b=b: d[a] * d[b]))
-            rules.append((f"{a} + {b}", lambda d, a=a, b=b: d[a] + d[b]))
-            rules.append((f"{a} − {b}", lambda d, a=a, b=b: d[a] - d[b]))
-            rules.append((f"{b} − {a}", lambda d, a=a, b=b: d[b] - d[a]))
+            rules.append((f"{a} × {b}", [a, b], lambda d, a=a, b=b: d[a] * d[b]))
+            rules.append((f"{a} + {b}", [a, b], lambda d, a=a, b=b: d[a] + d[b]))
+            rules.append((f"{a} − {b}", [a, b], lambda d, a=a, b=b: d[a] - d[b]))
+            rules.append((f"{b} − {a}", [a, b], lambda d, a=a, b=b: d[b] - d[a]))
             for c in percents:
                 if c not in (a, b):
-                    rules.append((f"{a} × {b} × (1 − {c}/100)",
+                    rules.append((f"{a} × {b} × (1 − {c}/100)", [a, b, c],
                                   lambda d, a=a, b=b, c=c: d[a] * d[b] * (1 - d[c] / 100)))
         actual = sample[target]
-        for text, compute in rules:
+        for text, inputs, compute in rules:
             if ((compute(sample) - actual).abs() <= _tolerance(actual)).mean() >= config.FORMULA_SHARE:
-                return text, compute
+                return text, inputs, compute
         return None
 
 
 def check_quality(table: Table, today: pd.Timestamp | None = None) -> Report:
-    """Run every check on a table."""
-    return _Checker(table, today or pd.Timestamp.now()).run()
+    """Run the checks that suit the table's layout."""
+    statement = read_statement(table)
+    if statement:
+        return _check_statement(table, statement)
+    report = _Checker(table, today or pd.Timestamp.now()).run()
+    if _is_text_page(report):
+        return Report(report.rows, report.columns, [], 100.0, "text",
+                      ["This sheet is mostly text, not a table of data, so there's nothing to check or analyse."])
+    return report
+
+
+def _is_text_page(report: Report) -> bool:
+    """A page of notes: few rows, only text, hardly anything repeated, and long sentences."""
+    cells = [c.values.dropna().astype(str) for c in report.columns]
+    cells = [c for c in cells if len(c)]
+    return (report.rows < 100 and all(c.kind == "text" for c in report.columns) and bool(cells)
+            and all(c.nunique() / len(c) > 0.6 for c in cells) and max(c.str.len().mean() for c in cells) > 25)
+
+
+def _check_statement(table: Table, s: Statement) -> Report:
+    """Checks for a P&L-style sheet. Headings, indents and empty notes are normal there."""
+    issues: list[Issue] = []
+
+    def add(check, column, severity, rows, message, suggestion):
+        if len(rows):
+            issues.append(Issue(check, column, severity, [int(r) for r in rows], message, suggestion))
+
+    for period in s.periods:
+        raw, numbers = s.raw[period], s.lines[period]
+        error = raw.map(lambda v: isinstance(v, str) and EXCEL_ERROR.fullmatch(v.strip()) is not None)
+        add("excel_error", period, "high", raw.index[error],
+            f"Excel errors: {_examples(raw[error])}.", "Fix the formula in Excel.")
+        words = raw.notna() & numbers.isna() & ~error
+        add("not_a_number", period, "medium", raw.index[words],
+            f"Not a number: {_examples(raw[words])}.", "Correct them, or treat them as missing.")
+        text = s.was_text[period]
+        add("number_as_text", period, "medium", raw.index[text],
+            f"Numbers stored as text: {_examples(raw[text])}.", "Convert them to plain numbers, or Excel won't add them up.")
+    gaps = s.raw.index[s.raw.isna().any(axis=1)]
+    add("gap", None, "low", gaps, f"Filled in for some periods only: {_join([s.lines.at[r, 'item'] for r in gaps], 3)}.",
+        "Fill in the empty periods, or confirm they don't apply.")
+
+    for row in s.lines.index:
+        parts = lines_above(s.lines, row, s.total_of)
+        if not TOTAL.match(s.lines.at[row, "item"]) or row in s.total_of or len(parts) < 2:
+            continue
+        correct = adds_up(s.lines, s.periods, row, parts)
+        nonzero = s.lines.loc[row, s.periods].astype(float) != 0
+        if (correct & nonzero).sum() >= 2:   # right elsewhere, so this is the same total with a mistake in it
+            wrong = ", ".join(correct.index[~correct])
+            add("wrong_total", wrong, "high", [row],
+                f"{s.lines.at[row, 'item']} isn't the sum of the lines above it in {wrong}, but it is in the other periods.",
+                "Check the formula, or whether a number was typed over.")
+        else:
+            add("unconfirmed_total", None, "low", [row],
+                f"{s.lines.at[row, 'item']} isn't the sum of the lines above it.",
+                "It may add up other lines. Check the formula.")
+
+    issues.sort(key=lambda i: (SEVERITIES.index(i.severity), -i.count))
+    notes = ["Report-style sheet: headings, indents and notes were treated as layout, not as data problems."]
+    if s.total_of:
+        notes.append(f"{len(s.total_of)} total(s) checked: they equal the sum of their parts in every period.")
+    if s.skipped_text_rows:
+        notes.append(f"{s.skipped_text_rows} row(s) with words instead of numbers were left out.")
+    bad = {r for i in issues for r in i.rows}
+    columns = [Column(p, "number", s.lines[p],
+                      round(100 * (1 - len({r for i in issues if i.column == p for r in i.rows}) / len(s.lines)), 1))
+               for p in s.periods]
+    return Report(len(s.lines), columns, issues, round(100 * (1 - len(bad) / len(s.lines)), 1), "statement", notes, s)
 
 
 # --- Helpers ------------------------------------------------------------------
@@ -343,10 +421,13 @@ def _examples(values: pd.Series, limit: int = 3) -> str:
 
 
 def print_report(table: Table, report: Report) -> None:
-    print(f"{table.source}{f' [{table.sheet}]' if table.sheet else ''}: "
+    kinds = {"records": "raw data", "statement": "report-style sheet", "text": "text page"}
+    print(f"{table.source}{f' [{table.sheet}]' if table.sheet else ''} ({kinds[report.layout]}): "
           f"{report.rows:,} rows, {len(report.columns)} columns. {report.score}% of rows have no problem.")
-    for note in table.notes:
+    for note in table.notes + report.notes:
         print(f"  note: {note}")
+    if report.layout == "text":
+        return
     print("\nColumns")
     for c in report.columns:
         print(f"  {c.name:24.24} {c.kind:7} {c.score:5.1f}% clean")

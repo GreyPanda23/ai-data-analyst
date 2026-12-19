@@ -21,13 +21,20 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 - `samples/answer_key.json` is the truth for tests and evals. Code in `analyst/` must never read it.
 - Don't edit files in `samples/` by hand: change `scripts/make_sample_data.py` and re-run it.
 
+- Two layouts: "records" (raw data) and "statement" (P&L-style, `analyst/layout.py`). New checks must handle or skip both.
+- Every claim needs a size limit and a chance limit (`MIN_Z`). Check changes against shuffled data, not just planted patterns.
+- Findings carry their numbers in `Finding.facts`; the AI layer may only use those.
+- Charts: colours in fixed order from `charts.SERIES`, never two y-axes, always with a table of the numbers.
+
 ## Commands
 - Install: `.venv/bin/pip install -r requirements.txt`
 - Test: `.venv/bin/pytest`
 - Check a file: `.venv/bin/python -m analyst.quality <file> [--sheet NAME]`
 - Score the quality check: `.venv/bin/python scripts/evaluate_quality.py`. Re-run after changing any check.
+- Analyse a file: `.venv/bin/python -m analyst.eda <file> [--sheet NAME] [--measure COLUMN]` (writes `reports/*.html`)
+- Score the analysis: `.venv/bin/python scripts/evaluate_analysis.py`. Re-run after changing `eda.py` or its limits in `config.py`.
 - Recreate sample data: `.venv/bin/python scripts/make_sample_data.py`
 
 ## Build phases
-0. Setup and sample data (done) · 1. Load + data quality (done) · 2. EDA + charts · 3. AI layer (SQL/Python) ·
+0. Setup and sample data (done) · 1. Load + data quality (done) · 2. EDA + charts (done) · 3. AI layer (SQL/Python) ·
 4. Insights + Word report · 5. Streamlit app · 6. Testing, eval, deployment
