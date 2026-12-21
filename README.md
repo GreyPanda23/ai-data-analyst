@@ -139,7 +139,10 @@ the model (OpenRouter or Groq) and the company that made it. For files outside `
 
 **Accuracy.** `scripts/evaluate_ask.py` asks 18 questions and compares the results with answers computed
 separately in pandas. They include 3 that can't or mustn't be answered, like "What was our profit margin?" without
-any cost data. GLM 5.3 got 18 of 18 in one run. These are clear questions about a tidy table, so check the SQL when an
+any cost data. GLM 5.3 got 18 of 18 in one run. GPT-OSS 120B on
+Groq got 14 of 18: it added up January of both years for "which month", assumed a total row that isn't there, and
+counted distinct order IDs where the check counts rows. In the report it also wrote "delivery times reduce ratings",
+a cause the data can't show, so Groq is the last model tried when the chosen one is busy. These are clear questions about a tidy table, so check the SQL when an
 answer matters. The number check catches made-up numbers, but not a real number attached to the wrong thing.
 
 ## Write a management report

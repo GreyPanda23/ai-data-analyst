@@ -43,11 +43,13 @@ REPORTS_DIR = BASE_DIR / "reports"    # generated reports, git-ignored
 # Each choice is (backend, model id). The backend is "ollama" (this computer) or a cloud service from PROVIDERS.
 # Free models change often: https://openrouter.ai/models?max_price=0 and https://console.groq.com/docs/models
 # The order matters: when the chosen model is busy, the other cloud models are tried in this order.
+# Groq comes last: it's fast, but scored 14 of 18 on scripts/evaluate_ask.py (GLM: 18 of 18), and its free plan
+# allows only 100 requests a day and about 3 questions a minute. It's the backup when OpenRouter can't answer.
 MODEL_CHOICES = {
     "GLM 5.3 · OpenRouter (free)": ("openrouter", "z-ai/glm-5.3:free"),
-    "GPT-OSS 120B · Groq (free)": ("groq", "openai/gpt-oss-120b"),
     "Nemotron 3 Ultra · OpenRouter (free)": ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"),
     "Gemma 4 31B · OpenRouter (free)": ("openrouter", "google/gemma-4-31b-it:free"),
+    "GPT-OSS 120B · Groq (free)": ("groq", "openai/gpt-oss-120b"),
     "Llama 3.2 3B · local (private, weaker)": ("ollama", "llama3.2:3b"),
 }
 DEFAULT_MODEL = "GLM 5.3 · OpenRouter (free)"
