@@ -10,12 +10,15 @@ import config
 from analyst import llm
 
 OPENROUTER = next(label for label, (backend, _) in config.MODEL_CHOICES.items() if backend == "openrouter")
+GROQ = next(label for label, (backend, _) in config.MODEL_CHOICES.items() if backend == "groq")
 OLLAMA = next(label for label, (backend, _) in config.MODEL_CHOICES.items() if backend == "ollama")
 
 
 @pytest.fixture(autouse=True)
 def reset_model(monkeypatch):
     monkeypatch.setattr(config, "SWITCH_WHEN_BUSY", False)   # switching has its own tests below
+    for provider in config.PROVIDERS.values():               # real keys from .env must not be used in tests
+        monkeypatch.delenv(provider["key"], raising=False)
     llm._busy_until.clear()
     yield
     llm._busy_until.clear()
@@ -26,8 +29,8 @@ class FakeCompletions:
     def __init__(self, reply="Hello", error=None):
         self.reply, self.error, self.calls = reply, error, []
 
-    def create(self, **kwargs):
-        self.calls.append(kwargs)
+    def create(self, backend="openrouter", **kwargs):
+        self.calls.append(kwargs | {"backend": backend})
         if self.error:
             raise self.error
         if kwargs["stream"]:
@@ -37,11 +40,23 @@ class FakeCompletions:
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=f"  {self.reply} "))])
 
 
-def fake_openrouter(monkeypatch, **kwargs) -> FakeCompletions:
+def fake_cloud(monkeypatch, *backends, **kwargs) -> FakeCompletions:
+    """Give these services a test key and one shared fake client; each call records which service it went to."""
     completions = FakeCompletions(**kwargs)
-    client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
-    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
-    monkeypatch.setattr(llm, "get_openrouter_client", lambda key: client)
+    for backend in backends:
+        monkeypatch.setenv(config.PROVIDERS[backend]["key"], f"test-key-{backend}")
+
+    def get_client(backend, key):
+        assert key == f"test-key-{backend}"
+        create = completions.create
+        return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(
+            create=lambda **kw: create(**kw, backend=backend))))
+    monkeypatch.setattr(llm, "get_client", get_client)
+    return completions
+
+
+def fake_openrouter(monkeypatch, **kwargs) -> FakeCompletions:
+    completions = fake_cloud(monkeypatch, "openrouter", **kwargs)
     llm.use(OPENROUTER)
     return completions
 
@@ -63,7 +78,7 @@ def test_openrouter_chat_sends_model_and_messages(monkeypatch):
     completions = fake_openrouter(monkeypatch)
     assert llm.chat("be careful", "question?") == "Hello"
     call = completions.calls[0]
-    assert call["model"] == llm.active().name
+    assert call["model"] == llm.active().name and call["backend"] == "openrouter"
     assert call["messages"] == [{"role": "system", "content": "be careful"}, {"role": "user", "content": "question?"}]
     assert call["temperature"] == config.LLM_TEMPERATURE
 
@@ -104,7 +119,7 @@ def test_check_ready_validates_key_once(monkeypatch):
         return httpx.Response(401 if "bad" in headers["Authorization"] else 200)
 
     monkeypatch.setattr(llm.httpx, "get", fake_get)
-    llm._check_openrouter_key.cache_clear()
+    llm._check_key.cache_clear()
     llm.use(OPENROUTER)
 
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-good")
@@ -115,7 +130,7 @@ def test_check_ready_validates_key_once(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-bad")
     with pytest.raises(llm.LLMUnavailable, match="rejected"):
         llm.check_ready()
-    llm._check_openrouter_key.cache_clear()
+    llm._check_key.cache_clear()
 
 
 def test_shared_pool_rate_limit_is_not_blamed_on_the_user(monkeypatch):
@@ -180,3 +195,95 @@ def test_a_local_model_never_switches_to_the_cloud(monkeypatch):
     with pytest.raises(llm.LLMUnavailable, match="not running"):
         llm.chat("s", "private")
     assert tried == []
+
+
+# --- A second free service (Groq) ---
+
+def rate_limit(body):
+    return openai.RateLimitError("error", response=httpx.Response(429, request=httpx.Request("POST", "https://x")), body=body)
+
+
+def test_groq_model_goes_to_groq_with_its_own_key(monkeypatch):
+    completions = fake_cloud(monkeypatch, "groq")
+    llm.use(GROQ)
+    assert llm.chat("s", "u") == "Hello"
+    assert completions.calls[0]["backend"] == "groq" and completions.calls[0]["model"] == config.MODEL_CHOICES[GROQ][1]
+
+
+def test_missing_groq_key_explains_how_to_add_it(monkeypatch):
+    llm.use(GROQ)
+    with pytest.raises(llm.LLMUnavailable, match="console.groq.com.*GROQ_API_KEY"):
+        llm.chat("s", "u")
+    assert not llm.has_key("groq") and llm.has_key("ollama")
+
+
+def test_models_without_a_key_are_not_tried(monkeypatch):
+    tried = busy_models(monkeypatch, CLOUD[0])           # only OpenRouter has a key here
+    llm.chat("s", "u")
+    assert all(name in CLOUD for name in tried)
+
+
+def test_groq_steps_in_when_openrouter_is_busy(monkeypatch):
+    monkeypatch.setattr(config, "SWITCH_WHEN_BUSY", True)
+    completions = fake_cloud(monkeypatch, "openrouter", "groq")
+    llm.use(OPENROUTER)
+    answer = completions.create
+
+    def create(backend="openrouter", **kwargs):
+        if backend == "openrouter":
+            completions.calls.append(kwargs | {"backend": backend})
+            raise rate_limit({"raw": "rate-limited upstream"})
+        return answer(backend=backend, **kwargs)
+    completions.create = create
+    assert llm.chat("s", "u") == "Hello"
+    assert llm.answered_by() == config.MODEL_CHOICES[GROQ][1]
+
+
+def test_openrouter_daily_limit_skips_its_other_models_but_not_groq(monkeypatch):
+    monkeypatch.setattr(config, "SWITCH_WHEN_BUSY", True)
+    completions = fake_cloud(monkeypatch, "openrouter", "groq")
+    llm.use(OPENROUTER)
+    answer, tried = completions.create, []
+
+    def create(backend="openrouter", **kwargs):
+        tried.append(backend)
+        if backend == "openrouter":
+            raise rate_limit(None)                       # the account's own limit, shared by all its models
+        if backend == "groq":
+            raise rate_limit(None)                       # Groq's limit for this model
+        return answer(backend=backend, **kwargs)
+    completions.create = create
+    with pytest.raises(llm.LLMUnavailable, match="All the free AI models"):
+        llm.chat("s", "u")
+    assert tried == ["openrouter", "groq"]               # one OpenRouter try, then Groq, then nothing left
+
+
+def test_groq_limit_or_too_long_request_lets_another_model_answer(monkeypatch):
+    monkeypatch.setattr(config, "SWITCH_WHEN_BUSY", True)
+    too_long = openai.APIStatusError("too large", response=httpx.Response(413, request=httpx.Request("POST", "https://x")),
+                                     body=None)
+    for error in (rate_limit(None), too_long):
+        llm._busy_until.clear()
+        completions = fake_cloud(monkeypatch, "openrouter", "groq")
+        llm.use(GROQ)
+        answer = completions.create
+
+        def create(backend="openrouter", error=error, **kwargs):
+            if backend == "groq":
+                raise error
+            return answer(backend=backend, **kwargs)
+        completions.create = create
+        assert llm.chat("s", "u") == "Hello"
+        assert llm.answered_by() == config.MODEL_CHOICES[OPENROUTER][1]
+
+
+def test_check_ready_uses_each_service_s_own_check_page(monkeypatch):
+    urls = []
+    monkeypatch.setattr(llm.httpx, "get", lambda url, headers, timeout: urls.append(url) or httpx.Response(200))
+    llm._check_key.cache_clear()
+    fake_cloud(monkeypatch, "openrouter", "groq")
+    for label in (OPENROUTER, GROQ):
+        llm.use(label)
+        llm.check_ready()
+    assert urls == ["https://openrouter.ai/api/v1/key", "https://api.groq.com/openai/v1/models"]
+    llm._check_key.cache_clear()

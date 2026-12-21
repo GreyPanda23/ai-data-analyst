@@ -127,3 +127,20 @@ def test_model_choice_is_separate_for_each_visitor():
     other.start()
     other.join()
     assert llm.active().label == config.DEFAULT_MODEL
+
+
+@pytest.mark.parametrize("keys, shown", [
+    ({"OPENROUTER_API_KEY"}, {"openrouter"}),
+    ({"OPENROUTER_API_KEY", "GROQ_API_KEY"}, {"openrouter", "groq"}),
+    ({"GROQ_API_KEY"}, {"groq"}),
+    (set(), {"openrouter", "groq"}),           # no key at all: all stay, so choosing one explains how to add one
+])
+def test_cloud_models_appear_only_with_their_key(monkeypatch, keys, shown):
+    for provider in config.PROVIDERS.values():
+        if provider["key"] in keys:
+            monkeypatch.setenv(provider["key"], "test-key")
+        else:
+            monkeypatch.delenv(provider["key"], raising=False)
+    at = start()
+    backends = {config.MODEL_CHOICES[label][0] for label in at.selectbox(key="model").options}
+    assert backends == shown

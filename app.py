@@ -16,10 +16,11 @@ import config
 
 st.set_page_config(page_title="AI Data Analyst", page_icon="📊", layout="wide")
 
-# On Streamlit Cloud the key is in the app's Secrets; locally it's in .env (loaded by analyst.llm)
+# On Streamlit Cloud the keys are in the app's Secrets; locally they're in .env (loaded by analyst.llm)
 try:
-    if "OPENROUTER_API_KEY" in st.secrets:
-        os.environ["OPENROUTER_API_KEY"] = st.secrets["OPENROUTER_API_KEY"]
+    for provider in config.PROVIDERS.values():
+        if provider["key"] in st.secrets:
+            os.environ[provider["key"]] = st.secrets[provider["key"]]
 except FileNotFoundError:
     pass
 
@@ -73,8 +74,14 @@ def try_to_open(*args, **kwargs) -> None:
 
 @st.cache_data(ttl=60, show_spinner=False)
 def model_options() -> list[str]:
-    """Local models only appear when Ollama is running, which is never the case on a hosted server."""
+    """Local models only appear when Ollama is running, which is never the case on a hosted server, and cloud
+    models only when their service's key is set. With no key at all, they all stay, so choosing one explains
+    how to add a key."""
     local = llm.ollama_available()
+    usable = [label for label, (backend, _) in config.MODEL_CHOICES.items()
+              if (backend == "ollama" and local) or (backend != "ollama" and llm.has_key(backend))]
+    if any(config.MODEL_CHOICES[label][0] != "ollama" for label in usable):
+        return usable
     return [label for label, (backend, _) in config.MODEL_CHOICES.items() if backend != "ollama" or local]
 
 
@@ -113,8 +120,8 @@ with st.sidebar:
         if sends_data_out():
             st.toggle("Let the AI see this file", key=f"allow_{state.file['id']}",
                       help="Needed for questions and AI-written text. It resets when you open another file or sheet.")
-            st.caption("When on, parts of your data go to OpenRouter and the company that runs the model (if it's busy, "
-                       "another free model steps in): column names, "
+            st.caption("When on, parts of your data go to the service that hosts the model (OpenRouter or Groq) and the "
+                       "company that made it. If it's busy, another free cloud model steps in. What's sent: column names, "
                        "example values, findings, your questions and their results. For a small file, that can add up to most of it.")
         else:
             st.caption("🔒 This model runs on this computer, so your data stays here.")

@@ -178,7 +178,9 @@ def allowed_to_send(path: Path, what: str, yes: bool) -> bool:
     """Ask before anything from the user's own file goes to a cloud model. The samples are made up."""
     if not sends_data_out() or yes or config.SAMPLES_DIR in path.resolve().parents:
         return True
-    print(f"This would be sent to {llm.active().name} through OpenRouter, or to another free model there if it's busy:\n\n{what}", flush=True)
+    service = config.PROVIDERS[llm.active().backend]["name"]
+    print(f"This would be sent to {llm.active().name} through {service}, or to another free cloud model if it's busy:"
+          f"\n\n{what}", flush=True)
     if not sys.stdin.isatty():
         return False
     return input("\nSend it? [y/N] ").strip().lower() in {"y", "yes"}

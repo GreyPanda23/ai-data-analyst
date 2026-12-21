@@ -40,9 +40,12 @@ OUTLIER_Z = 5                 # distance from what's typical for the same group,
 REPORTS_DIR = BASE_DIR / "reports"    # generated reports, git-ignored
 
 # --- AI models ---
-# Each choice is (backend, model id). Free OpenRouter models change often: https://openrouter.ai/models?max_price=0
+# Each choice is (backend, model id). The backend is "ollama" (this computer) or a cloud service from PROVIDERS.
+# Free models change often: https://openrouter.ai/models?max_price=0 and https://console.groq.com/docs/models
+# The order matters: when the chosen model is busy, the other cloud models are tried in this order.
 MODEL_CHOICES = {
     "GLM 5.3 · OpenRouter (free)": ("openrouter", "z-ai/glm-5.3:free"),
+    "GPT-OSS 120B · Groq (free)": ("groq", "openai/gpt-oss-120b"),
     "Nemotron 3 Ultra · OpenRouter (free)": ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"),
     "Gemma 4 31B · OpenRouter (free)": ("openrouter", "google/gemma-4-31b-it:free"),
     "Llama 3.2 3B · local (private, weaker)": ("ollama", "llama3.2:3b"),
@@ -53,7 +56,15 @@ BUSY_PAUSE = 120              # seconds before a busy model is tried first again
 LLM_TEMPERATURE = 0.0         # the same question should give the same SQL
 OLLAMA_HOST = "http://localhost:11434"
 LLM_CONTEXT_TOKENS = 8192
-OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+# Free cloud services with an OpenAI-style API. Each has its own free key, in .env (or the app's Secrets on
+# Streamlit Cloud), and its own limits, so a second service helps when the first one is busy or used up.
+# "check" is a page that answers 401 for a wrong key. No credit card on either account means nothing can be charged.
+PROVIDERS = {
+    "openrouter": {"name": "OpenRouter", "url": "https://openrouter.ai/api/v1", "check": "/key",
+                   "key": "OPENROUTER_API_KEY", "example": "sk-or-...", "signup": "https://openrouter.ai/keys"},
+    "groq": {"name": "Groq", "url": "https://api.groq.com/openai/v1", "check": "/models",
+             "key": "GROQ_API_KEY", "example": "gsk_...", "signup": "https://console.groq.com/keys"},
+}
 ENV_FILE = BASE_DIR / ".env"
 
 # --- Questions in plain English ---

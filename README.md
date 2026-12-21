@@ -28,7 +28,7 @@ git clone https://github.com/GreyPanda23/ai-data-analyst.git
 cd ai-data-analyst
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env        # then add your free key from https://openrouter.ai/keys (needed from Phase 3)
+cp .env.example .env        # then add your free keys: https://openrouter.ai/keys and, optionally, https://console.groq.com/keys
 .venv/bin/pytest
 ```
 
@@ -133,8 +133,8 @@ relationship between two columns never proves that one causes the other.
 `--python` adds the same analysis in pandas. That code is shown but **never run**: AI-written Python could do
 anything on your computer.
 
-**Privacy.** With a cloud model, the table description, your question and the query result go to OpenRouter and the
-company that runs the model. For files outside `samples/` the tool shows what it would send and asks first.
+**Privacy.** With a cloud model, the table description, your question and the query result go to the service that hosts
+the model (OpenRouter or Groq) and the company that made it. For files outside `samples/` the tool shows what it would send and asks first.
 `--model llama` keeps everything on your computer (needs [Ollama](https://ollama.com); less accurate).
 
 **Accuracy.** `scripts/evaluate_ask.py` asks 18 questions and compares the results with answers computed
@@ -165,11 +165,12 @@ AI once wrote "regions with longer delivery times have lower ratings" when the f
 3. Under **Advanced settings**, pick Python **3.12** and add this to **Secrets** (with quotes):
    ```toml
    OPENROUTER_API_KEY = "sk-or-..."
+   GROQ_API_KEY = "gsk_..."      # optional: a second free service, used when OpenRouter is busy
    ```
 4. **Deploy.**
 
 On a hosted app, uploads are read on Streamlit's servers, kept in memory for that visit and not saved. Everyone you
-invite shares your OpenRouter limit. The local Llama model isn't available there. For confidential files, run it locally.
+invite shares your free OpenRouter and Groq limits. The local Llama model isn't available there. For confidential files, run it locally.
 
 ## Tests
 
@@ -199,8 +200,8 @@ invite shares your OpenRouter limit. The local Llama model isn't available there
 
 - Excel files must be `.xlsx`, with one table per sheet. Formulas are read as their last saved values.
 - The checks know common kinds of problem. Expect real files to contain some they miss.
-- Free AI models can be slow or busy. If the chosen one is, the app tries the other cloud models and shows which one
-  answered. At peak times all of them can be busy.
+- Free AI models can be slow or busy. If the chosen one is, the app tries the other cloud models (OpenRouter's and,
+  with a key, Groq's) and shows which one answered. At peak times all of them can be busy.
 - Tested with up to 200,000 rows, which takes about 9 seconds and 500 MB of memory.
 
 ## Roadmap

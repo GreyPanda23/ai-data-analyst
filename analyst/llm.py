@@ -1,7 +1,8 @@
-"""All LLM calls go through here, for both backends:
+"""All LLM calls go through here, for every backend:
 
-- "ollama":     a local model on this Mac (free, offline, private, but small and slow on 8 GB)
-- "openrouter": cloud models through OpenRouter's OpenAI-compatible API (needs a free key)
+- "ollama":            a local model on this Mac (free, offline, private, but small and slow on 8 GB)
+- "openrouter", "groq": free cloud models. Both speak the same OpenAI-style API, so one piece of code
+                        serves them; their addresses and key names are in config.PROVIDERS.
 
 The rest of the app only calls chat() / chat_stream(), so it doesn't care which
 backend is active. Errors become LLMUnavailable with a message that says how to fix them.
@@ -21,7 +22,7 @@ from dotenv import load_dotenv
 
 import config
 
-load_dotenv(config.ENV_FILE)   # puts OPENROUTER_API_KEY from .env into os.environ
+load_dotenv(config.ENV_FILE)   # puts the API keys from .env into os.environ
 
 
 class LLMUnavailable(RuntimeError):
@@ -32,10 +33,14 @@ class ModelBusy(LLMUnavailable):
     """This one model can't answer now, but another might."""
 
 
+class LimitReached(LLMUnavailable):
+    """The account's own limit at this service is used up, so its other models can't answer either."""
+
+
 @dataclass(frozen=True)
 class Model:
     label: str      # name shown in the app, e.g. "Gemma 4 31B · OpenRouter (free)"
-    backend: str    # "ollama" or "openrouter"
+    backend: str    # "ollama" or a key of config.PROVIDERS, e.g. "openrouter"
     name: str       # model id, e.g. "google/gemma-4-31b-it:free"
 
 
@@ -64,7 +69,12 @@ def check_ready() -> None:
     if active().backend == "ollama":
         _check_ollama(active().name)
     else:
-        _check_openrouter_key(_openrouter_key())
+        _check_key(active().backend, _key(active().backend))
+
+
+def has_key(backend: str) -> bool:
+    """True for a local model, or a cloud service whose key is set. The app hides cloud models without one."""
+    return backend == "ollama" or bool(os.environ.get(config.PROVIDERS[backend]["key"], "").strip())
 
 
 def chat(system: str, user: str) -> str:
@@ -87,25 +97,34 @@ def answered_by() -> str:
 def _first_available(system: str, user: str) -> str:
     """Ask the chosen cloud model, then the other cloud models if it's busy. Local models are never mixed in:
     someone who chose one did so to keep their data on this computer."""
-    names = [active().name]
+    chosen = active()
+    models = [(chosen.backend, chosen.name)]
     if config.SWITCH_WHEN_BUSY:
-        names += [name for backend, name in config.MODEL_CHOICES.values() if backend == "openrouter" and name != names[0]]
+        models += [(backend, name) for backend, name in config.MODEL_CHOICES.values()
+                   if backend != "ollama" and name != chosen.name and has_key(backend)]
     now = time.monotonic()
-    names.sort(key=lambda name: _busy_until.get(name, 0) > now)      # stable, so otherwise the order is kept
-    for name in names:
+    models.sort(key=lambda m: _busy_until.get(m[1], 0) > now)      # stable, so otherwise the order is kept
+    used_up, problems = set(), []
+    for backend, name in models:
+        if backend in used_up:
+            continue
         try:
-            response = _openrouter_call(name, system, user, stream=False)
+            response = _cloud_call(backend, name, system, user, stream=False)
             text = (response.choices[0].message.content or "").strip() if response.choices else ""
             if not text:
                 raise ModelBusy(f"'{name}' sent an empty reply. Try again, or pick another model in the sidebar.")
+        except LimitReached as e:
+            used_up.add(backend)             # its other models share the same limit, so skip them
+            problems.append(e)
+            continue
         except ModelBusy as e:
             _busy_until[name] = time.monotonic() + config.BUSY_PAUSE
-            problem = e
+            problems.append(e)
             continue
         _answered_by.set(name)
         return text
-    if len(names) == 1:
-        raise problem
+    if len(problems) == 1:
+        raise problems[0]
     raise LLMUnavailable("All the free AI models are busy or not answering right now. Try again in a few minutes.")
 
 
@@ -115,7 +134,7 @@ def chat_stream(system: str, user: str) -> Iterator[str]:
         for part in _ollama_call(system, user, stream=True):
             yield part.message.content
         return
-    for chunk in _openrouter_call(active().name, system, user, stream=True):
+    for chunk in _cloud_call(active().backend, active().name, system, user, stream=True):
         if chunk.choices and chunk.choices[0].delta.content:
             yield chunk.choices[0].delta.content
 
@@ -174,73 +193,83 @@ def _ollama_call(system: str, user: str, stream: bool):
         raise
 
 
-# --- OpenRouter (cloud) -------------------------------------------------------
-
-NO_KEY = ("No OpenRouter API key found. Create a free key at https://openrouter.ai/keys, then add "
-          "this line to the .env file in the project folder (or, when hosted on Streamlit Cloud, to the "
-          "app's Settings → Secrets):  OPENROUTER_API_KEY=sk-or-...")
+# --- Cloud services (OpenRouter, Groq) ----------------------------------------------
 
 
-def _openrouter_key() -> str:
-    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+def _key(backend: str) -> str:
+    provider = config.PROVIDERS[backend]
+    key = os.environ.get(provider["key"], "").strip()
     if not key:
-        raise LLMUnavailable(NO_KEY)
+        raise LLMUnavailable(
+            f"No {provider['name']} API key found. Create a free key at {provider['signup']}, then add this line to "
+            "the .env file in the project folder (or, when hosted on Streamlit Cloud, to the app's Settings → "
+            f"Secrets):  {provider['key']}={provider['example']}")
     return key
 
 
-@lru_cache(maxsize=4)
-def _check_openrouter_key(key: str) -> None:
-    """Ask OpenRouter whether the key is valid. Cached, so the app doesn't re-check on every click."""
+@lru_cache(maxsize=8)
+def _check_key(backend: str, key: str) -> None:
+    """Ask the service whether the key is valid. Cached, so the app doesn't re-check on every click."""
+    provider = config.PROVIDERS[backend]
     try:
-        response = httpx.get(f"{config.OPENROUTER_BASE_URL}/key",
-                             headers={"Authorization": f"Bearer {key}"}, timeout=10)
+        response = httpx.get(provider["url"] + provider["check"], headers={"Authorization": f"Bearer {key}"}, timeout=10)
     except httpx.HTTPError:
-        raise LLMUnavailable("Can't reach OpenRouter. Check your internet connection.") from None
+        raise LLMUnavailable(f"Can't reach {provider['name']}. Check your internet connection.") from None
     if response.status_code == 401:
-        raise LLMUnavailable("OpenRouter rejected the API key. Check OPENROUTER_API_KEY in .env.")
+        raise LLMUnavailable(f"{provider['name']} rejected the API key. Check {provider['key']} in .env.")
 
 
-@lru_cache(maxsize=4)
-def get_openrouter_client(key: str) -> openai.OpenAI:
+@lru_cache(maxsize=8)
+def get_client(backend: str, key: str) -> openai.OpenAI:
     return openai.OpenAI(
         api_key=key,
-        base_url=config.OPENROUTER_BASE_URL,
+        base_url=config.PROVIDERS[backend]["url"],
         timeout=60,      # free models are sometimes slow; after this, trying another one is quicker
         max_retries=0,
-        default_headers={"X-Title": "AI Data Analyst"},   # shows the app name on OpenRouter
+        default_headers={"X-Title": "AI Data Analyst"},   # OpenRouter shows the app name; others ignore it
     )
 
 
-def _openrouter_call(model: str, system: str, user: str, stream: bool):
+def _cloud_call(backend: str, model: str, system: str, user: str, stream: bool):
+    provider = config.PROVIDERS[backend]
+    service = provider["name"]
     try:
-        return get_openrouter_client(_openrouter_key()).chat.completions.create(
+        return get_client(backend, _key(backend)).chat.completions.create(
             model=model,
             messages=_messages(system, user),
             temperature=config.LLM_TEMPERATURE,
             stream=stream,
         )
     except openai.AuthenticationError:
-        raise LLMUnavailable("OpenRouter rejected the API key. Check OPENROUTER_API_KEY in .env.") from None
+        raise LLMUnavailable(f"{service} rejected the API key. Check {provider['key']} in .env.") from None
     except openai.RateLimitError as e:
-        # Popular free models share one pool across all OpenRouter users; that's not your own limit.
-        if "upstream" in str(e.body):
+        if backend == "openrouter" and "upstream" in str(e.body):
+            # Popular free models share one pool across all OpenRouter users; that's not your own limit.
             raise ModelBusy(
                 f"'{model}' is busy right now (its free pool is shared by everyone on OpenRouter). "
                 "Try again in a minute, or pick another model in the sidebar."
             ) from None
-        raise LLMUnavailable(
-            "Free-model limit reached (OpenRouter allows about 20 requests a minute and 50 a day on free "
-            "models). Wait a minute, or pick another model in the sidebar."
-        ) from None
+        if backend == "openrouter":
+            # OpenRouter's limit covers all of its free models together.
+            raise LimitReached(
+                "Free-model limit reached (OpenRouter allows about 20 requests a minute and 50 a day on free "
+                "models). Wait a minute, or pick another model in the sidebar."
+            ) from None
+        # Groq counts each model separately, so another model may still have room.
+        raise ModelBusy(f"'{model}' has reached its free limit at {service} for now. Wait a minute, "
+                        "or pick another model in the sidebar.") from None
     except openai.NotFoundError:
         raise ModelBusy(
-            f"'{model}' is no longer available on OpenRouter (free models change often). "
+            f"'{model}' is no longer available on {service} (free models change often). "
             "Pick another model, or update MODEL_CHOICES in config.py."
         ) from None
     except openai.APITimeoutError:
         raise ModelBusy(f"'{model}' didn't answer within a minute. Try again, or pick another model.") from None
     except openai.APIConnectionError:
-        raise LLMUnavailable("Can't reach OpenRouter. Check your internet connection.") from None
+        raise LLMUnavailable(f"Can't reach {service}. Check your internet connection.") from None
     except openai.APIStatusError as e:
-        # e.g. 402/403: some free models need "Allow free model training" in OpenRouter's privacy settings.
-        raise LLMUnavailable(f"OpenRouter error {e.status_code} for {model}: {e.message}") from None
+        if e.status_code == 413:
+            # A free plan can cap the size of one request; another model may take it.
+            raise ModelBusy(f"The request is too long for '{model}' on {service}'s free plan.") from None
+        # e.g. 402/403: some free OpenRouter models need "Allow free model training" in its privacy settings.
+        raise LLMUnavailable(f"{service} error {e.status_code} for {model}: {e.message}") from None

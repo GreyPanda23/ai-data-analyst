@@ -1,7 +1,7 @@
 """Score the question answering: is the SQL result right? The truth is computed separately in pandas.
 
 Uses the made-up sample data and one AI call per question (two with --words, which also checks the wording).
-Free OpenRouter models allow about 20 calls a minute and 50 a day, so calls are spaced out.
+Free OpenRouter models allow about 20 calls a minute and 50 a day (Groq has its own limits), so calls are spaced out.
 
 Run:  .venv/bin/python scripts/evaluate_ask.py [--words] [--model NAME] [--only TEXT] [-v]
 """
