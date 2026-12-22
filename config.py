@@ -38,6 +38,8 @@ MIN_SHIFT = 0.3               # a group's share of rows must change by at least 
 OUTLIER_Z = 5                 # distance from what's typical for the same group, in robust standard deviations
 
 REPORTS_DIR = BASE_DIR / "reports"    # generated reports, git-ignored
+# The companion app, for documents (PDF, Word, notes): it finds passages and answers with citations.
+KNOWLEDGE_ASSISTANT_URL = "https://ai-knowledge-assistant-vfmmvxyuz9rt6zimr7vznu.streamlit.app/"
 
 # --- AI models ---
 # Each choice is (backend, model id). The backend is "ollama" (this computer) or a cloud service from PROVIDERS.

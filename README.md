@@ -5,6 +5,10 @@ plain English (with the SQL and Python behind them) and a management report.
 
 **Live app:** https://ai-data-analyst-b5xopjcjsmtqpydyrdtdes.streamlit.app/ (hosted on Streamlit Community Cloud; try it with the built-in sample data)
 
+**Companion app:** [Personal AI Knowledge Assistant](https://github.com/GreyPanda23/ai-knowledge-assistant) answers questions
+about documents (PDF, Word, notes) with citations. It sends spreadsheet calculations here, because this app computes them from
+every row.
+
 ![The Ask tab: a question in plain English, the answer and the table behind it](docs/ask.png)
 
 | Data quality | Explore |

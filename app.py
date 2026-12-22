@@ -107,6 +107,8 @@ with st.sidebar:
         state.pop("file", None)
         with st.spinner("Reading and checking…"):
             try_to_open(upload.name, upload.getvalue(), is_sample=False)
+    st.caption(f"PDFs, Word files or notes? Use the [Knowledge Assistant]({config.KNOWLEDGE_ASSISTANT_URL}), "
+               "which answers questions about documents with citations.")
     st.caption("or try made-up data:")
     for label, name in SAMPLES.items():
         if st.button(label, width="stretch"):

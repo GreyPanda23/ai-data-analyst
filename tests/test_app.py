@@ -144,3 +144,8 @@ def test_cloud_models_appear_only_with_their_key(monkeypatch, keys, shown):
     at = start()
     backends = {config.MODEL_CHOICES[label][0] for label in at.selectbox(key="model").options}
     assert backends == shown
+
+
+def test_the_companion_app_is_linked():
+    at = start()
+    assert any(config.KNOWLEDGE_ASSISTANT_URL in c.value for c in at.sidebar.caption)
