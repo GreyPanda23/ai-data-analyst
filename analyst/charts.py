@@ -6,6 +6,7 @@ Colours are a colour-blind-safe set in a fixed order. One series is always blue;
 import re
 from dataclasses import dataclass
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
@@ -147,29 +148,54 @@ def _line(values: pd.Series, name: str) -> go.Figure:
 def _relationship(df: pd.DataFrame, finding) -> Chart:
     """Average of one number at each level of the other."""
     a, b = finding.facts["columns"]
+    group = finding.facts["within"]
+    for size, other in ((a, b), (b, a)):
+        pair = df[[size, other] + ([group] if group else [])].dropna()
+        if group and len(pair) and (pair[size] > 0).all() and _is_additive(size):
+            return _relationship_within(pair, size, other, group, finding)
     x, y = (a, b) if df[a].nunique() <= df[b].nunique() else (b, a)
     if re.search(r"rating|score", x, re.IGNORECASE):
         x, y = y, x   # a rating is a result, so it belongs on the vertical axis
-    group = finding.facts["within"]
-    pair = df[[x, y] + ([group] if group else [])].dropna()
-    values, label = pair[y], f"average {y}"
-    if group and (values > 0).all() and _is_additive(y):
-        # Products sell in very different amounts, so show each row relative to what's normal for its own group
-        values = values / values.groupby(pair[group]).transform("median")
-        label = f"{y}, where 1 = typical for the same {group}"
+    pair = df[[x, y]].dropna()
     parts = max(2, min(10, len(pair) // 8))      # enough rows behind every point
     levels = pair[x] if pair[x].nunique() <= 12 else \
         pd.cut(pair[x], pd.unique(pair[x].quantile([i / parts for i in range(parts + 1)])), include_lowest=True).map(lambda i: i.mid)
-    grouped = values.groupby(levels.astype(float)).agg(["mean", "size"])
+    grouped = pair[y].groupby(levels.astype(float)).agg(["mean", "size"])
     grouped = grouped[grouped["size"] >= 5]   # an average of a few rows would jump around
+    label = f"average {y}"
     figure = _figure()
     figure.add_scatter(x=grouped.index, y=grouped["mean"], mode="lines+markers", line=dict(color=BLUE, width=2),
                        marker=dict(size=9, line=dict(color=SURFACE, width=2)), customdata=grouped["size"],
                        hovertemplate=f"{x}: %{{x:,.4~g}}<br>{label}: %{{y:,.2f}}<br>%{{customdata}} rows<extra></extra>")
     figure.update_xaxes(title=x)
-    figure.update_yaxes(rangemode="tozero")
+    figure.update_yaxes(rangemode="tozero", title=label)
     table = grouped.rename(columns={"mean": label, "size": "rows"})
-    return Chart(f"{label[0].upper() + label[1:]}, by {x}", figure, _table(table, x), finding)
+    return Chart(f"Average {y} by {x}", figure, _table(table, x), finding)
+
+
+FIFTHS = ["Lowest fifth", "2nd", "Middle", "4th", "Highest fifth"]
+
+
+def _relationship_within(pair: pd.DataFrame, size: str, other: str, group: str, finding) -> Chart:
+    """When amounts differ a lot between groups (a printer order is 5 units, a paper order 80), compare each row with
+    its own group: split every group into fifths by size, then average the other number in each fifth."""
+    # The same fifths and averaging as the finding's text (eda.ends): each group counts the same, so the
+    # bars and the sentence show the same numbers.
+    rank = pair.groupby(group)[size].rank(pct=True)
+    fifth = np.clip(np.ceil(rank * 5) - 1, 0, 4).astype(int)
+    fifth[rank >= 0.8] = 4
+    means = pair[other].groupby([pair[group], fifth]).mean().groupby(level=1).mean()
+    grouped = pd.DataFrame({"mean": means, "size": fifth.value_counts()}).reindex(range(5)).dropna()
+    labels = [FIFTHS[int(i)] for i in grouped.index]
+    figure = _figure()
+    figure.add_bar(x=labels, y=grouped["mean"], marker_color=BLUE, width=0.55, text=[_short(v) for v in grouped["mean"]],
+                   textposition="outside", cliponaxis=False, customdata=grouped["size"],
+                   hovertemplate=f"%{{x}}<br>average {other}: %{{y:,.2f}}<br>%{{customdata}} rows<extra></extra>")
+    figure.update_xaxes(type="category", title=f"{size}, compared with other rows of the same {group}")
+    figure.update_yaxes(rangemode="tozero", title=f"average {other}")
+    table = grouped.rename(columns={"mean": f"average {other}", "size": "rows"})
+    table.index = labels
+    return Chart(f"Average {other} by {size}, compared within each {group}", figure, _table(table, f"{size} (fifth)"), finding)
 
 
 def _distribution(values: pd.Series, name: str, unit: str) -> Chart:

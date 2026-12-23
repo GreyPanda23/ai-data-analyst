@@ -68,7 +68,7 @@ def readable(analysis: Analysis, report: Report) -> list[Finding]:
 
     def fix(text: str, rows: bool = True) -> str:
         return humanise(text, names, noun if rows else "rows")
-    return [Finding(f.kind, capital(fix(f.title, f.kind != "outlier")), fix(f.detail, f.kind != "outlier"), f.facts)
+    return [Finding(f.kind, capital(fix(f.title, f.kind != "outlier")), capital(fix(f.detail, f.kind != "outlier")), f.facts)
             for f in analysis.findings]
 
 

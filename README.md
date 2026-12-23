@@ -163,11 +163,18 @@ answer matters. The number check catches made-up numbers, but not a real number 
 .venv/bin/python -m analyst.report data/my_model.xlsx --sheet "P&L" --no-ai    # nothing leaves your computer
 ```
 
-Writes a Word document to `reports/`: summary, key figures, findings with charts, suggestions, and how good the data is.
+Writes a Word document to `reports/`:
+- **Page 1:** key-figure tiles, a short summary, what needs attention (falls, unusual rows, points to check) and the
+  AI's suggestions.
+- **Key findings:** each one as a headline, a sentence or two and a numbered chart. Smaller findings go into an
+  "Other observations" table.
+- **How good is the data?** A scorecard, the points a person should check (with file rows), and what was fixed
+  automatically.
+- **Appendix:** how the report was made and, with AI, the computed evidence behind each explanation.
 
 The code chooses the findings and supplies every number; the AI explains them and suggests next steps. Each piece of AI
-text must name the findings it's based on, and is removed if it contains a number they don't have. The computed
-wording is printed under each explanation so you can compare. `--no-ai` leaves out the explanations and suggestions.
+text must name the findings it's based on, and is removed if it contains a number they don't have. Compare each
+explanation with its evidence in the appendix. `--no-ai` leaves out the explanations and suggestions.
 
 **Read it before you send it.** The check can't catch a correct number with a wrong explanation. While testing, the
 AI once wrote "regions with longer delivery times have lower ratings" when the finding was about orders *within* a region.

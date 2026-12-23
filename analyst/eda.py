@@ -151,8 +151,10 @@ class _Explorer:
         if self.measure:
             each = (1 + change) / (1 + rows_change) - 1
             facts["average_per_row_change_pct"] = _pct(each)
-            average = f"changed by {each:+.0%}" if abs(each) >= 0.01 else "barely changed"
-            detail += f" The number of rows changed by {rows_change:+.0%}; the average per row {average}."
+            more = f"{abs(rows_change):.0%} {'more' if rows_change > 0 else 'fewer'} rows" if abs(rows_change) >= 0.01 \
+                else "about the same number of rows"
+            average = f"{'rose' if each > 0 else 'fell'} {abs(each):.0%}" if abs(each) >= 0.01 else "barely changed"
+            detail += f" There were {more}, and the average per row {average}."
         name = self.measure or "The number of rows"
         verb = "rose" if change > 0 else "fell"
         title = f"{name} {verb} {abs(change):.0%} in {now} compared with {before}" if abs(change) >= 0.02 \
@@ -219,8 +221,9 @@ class _Explorer:
             used.add(category)
             start = monthly.index[split]
             findings.append(Finding(
-                "shift", f"{level} went from {before:.0%} to {after:.0%} of all rows from about {start.strftime('%B %Y')}",
-                f"From {per_month_before:.1f} to {per_month_after:.1f} rows a month ({category}). "
+                "shift", f"{level} {'fell' if after < before else 'rose'} from {before:.0%} to {after:.0%} of all rows "
+                         f"from about {start.strftime('%B %Y')}",
+                f"{level} went from about {per_month_before:.1f} to {per_month_after:.1f} rows a month. "
                 "The month is an estimate: it's where the change is clearest.",
                 {"column": category, "group": level, "from_month": str(start), "share_before_pct": _pct(before),
                  "share_after_pct": _pct(after), "rows_per_month_before": round(float(per_month_before), 1),
@@ -271,10 +274,10 @@ class _Explorer:
                 low, high = self.ends(pair, a, b, group)
                 within = f", comparing rows with the same {group}" if group else ""
                 findings.append(Finding(
-                    "relationship", f"Higher {a} goes with {'higher' if r > 0 else 'lower'} {b}",
-                    f"Correlation {r:+.2f} ({'strong' if abs(r) >= 0.5 else 'moderate'}){within}. "
-                    f"Where {a} is lowest, {b} averages {_short(low)}; where it's highest, {_short(high)}. "
-                    "They move together, but that doesn't prove one causes the other.",
+                    "relationship", f"{b} tends to {'rise' if r > 0 else 'fall'} with {a}",
+                    f"A {'strong' if abs(r) >= 0.5 else 'moderate'} link (correlation {r:+.2f}){within}. "
+                    f"In the fifth of rows with the lowest {a}, {b} averages {_short(low)}; in the fifth with the highest, "
+                    f"{_short(high)}. They move together, but that doesn't prove one causes the other.",
                     {"columns": [a, b], "correlation": round(r, 2), "within": group,
                      "average_at_low_end": _num(low), "average_at_high_end": _num(high)}))
         return sorted(findings, key=lambda f: -abs(f.facts["correlation"]))
@@ -299,8 +302,8 @@ class _Explorer:
             low, high = averages.index[0], averages.index[-1]
             fixed = (self.df.groupby(category)[number].nunique() <= 1).all()
             findings.append(Finding(
-                "group", f"{number} depends on {category}: {high} averages {_short(averages.iloc[-1])}, "
-                         f"{low} {_short(averages.iloc[0])}",
+                "group", f"{number} by {category}: highest for {high} ({_short(averages.iloc[-1])} on average), "
+                         f"lowest for {low} ({_short(averages.iloc[0])})",
                 f"Every {category} has one fixed value." if fixed else
                 f"{category} explains about {explained:.0%} of the differences in {number}.",
                 {"number": number, "column": category, "explained_pct": _pct(explained),
@@ -334,7 +337,7 @@ class _Explorer:
         if not rows:
             return []
         shown = [f"row {r}: " + ", ".join(text) for r, text in list(rows.items())[:5]]
-        return [Finding("outlier", f"{len(rows)} unusual row(s) to check", "; ".join(shown)
+        return [Finding("outlier", f"{len(rows)} unusual {'row' if len(rows) == 1 else 'rows'} to check", "; ".join(shown)
                         + ". Unusual isn't the same as wrong, so nothing was removed.",
                         {"rows": list(rows), "reasons": {str(r): t for r, t in rows.items()}})]
 
@@ -372,10 +375,13 @@ def analyse_statement(s: Statement) -> Analysis:
                                    " → ".join(f"{p}: {_short(line[p])}" for p in periods) + ".", facts))
         elif start > 0 and end > 0 and abs(end / start - 1) >= 0.02:
             times = end / start
-            size = f"{times:,.1f} times" if times >= 3 else f"{times - 1:+.0%}"
+            # e.g. "UAE rises 79% from Q1 to Q4" or "Cost grows to 3.5 times its Q1 level by Q4"
+            if times >= 3:
+                title = f"{item} grows to {times:,.1f} times its {first} level by {last}"
+            else:
+                title = f"{item} {'rises' if times >= 1 else 'falls'} {abs(times - 1):.0%} from {first} to {last}"
             growth.append(Finding(
-                "growth", f"{item} {'grows to' if times >= 3 else 'changes by'} {size}"
-                f"{' its starting level' if times >= 3 else ''} between {first} and {last}",
+                "growth", title,
                 f"{_short(start)} → {_short(end)}.", {**facts, "times": round(float(times), 2)}))
     findings = growth[:6] + turning + rates[:3] + _statement_mix(s)
 
@@ -444,7 +450,8 @@ def _short(value: float) -> str:
     """4631454 -> '4.63M', 3.456 -> '3.5'"""
     for size, letter in ((1e9, "B"), (1e6, "M"), (1e4, "K")):
         if abs(value) >= size:
-            return f"{value / (1e3 if letter == 'K' else size):.{1 if letter == 'K' else 2}f}{letter}"
+            text = f"{value / (1e3 if letter == 'K' else size):.{1 if letter == 'K' else 2}f}"
+            return text.removesuffix(".0") + letter  # "420K", not "420.0K"
     return f"{value:,.0f}" if abs(value) >= 100 or float(value).is_integer() else f"{value:.1f}"
 
 

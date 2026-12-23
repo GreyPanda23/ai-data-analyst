@@ -74,7 +74,7 @@ def test_findings(tmp_path):
     analysis, cleaned = analyse_report(check(tmp_path, PL))
     titles = [f.title for f in analysis.findings]
     assert cleaned is None and analysis.unit == "USD"
-    assert "TOTAL REVENUE (USD) grows to 10.0 times its starting level between FY2026 (Y1) and FY2028 (Y3)" in titles
+    assert "TOTAL REVENUE (USD) grows to 10.0 times its FY2026 (Y1) level by FY2028 (Y3)" in titles
     assert "EBITDA (USD) turns positive in FY2027 (Y2)" in titles
     assert "Subscriptions (USD) makes up 90% of TOTAL REVENUE (USD) in FY2028 (Y3)" in titles
 

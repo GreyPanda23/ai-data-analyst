@@ -289,7 +289,7 @@ class _Checker:
             expected, actual = compute(data), data[target]
             broken = actual.index[(expected - actual).abs() > _tolerance(actual)]
             self.add("formula", target, "high", broken,
-                     f"{target} = {text} everywhere else, but not here.",
+                     f"Doesn't match {text}, although {target} does everywhere else.",
                      "Recalculate it, or check which of the numbers is wrong.")
 
     @staticmethod

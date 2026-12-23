@@ -7,7 +7,7 @@ from docx import Document
 import config
 from analyst import llm, report
 from analyst.charts import build_charts
-from analyst.eda import Finding, analyse_report
+from analyst.eda import Finding, _short, analyse_report
 from analyst.insights import column_label, humanise, readable, row_noun, with_ai, without_ai
 from analyst.loader import load_table
 from analyst.quality import check_quality
@@ -106,9 +106,35 @@ def test_report_numbers_match_the_data(tmp_path, ai_says):
     table, quality, analysis, cleaned = load("sales_orders.csv")
     story = with_ai(readable(analysis, quality), "")
     text = words(report.write_report(table, quality, analysis, cleaned, [], story, tmp_path / "r.docx"))
-    assert f"AED {cleaned.df['revenue'].sum():,.0f}" in text and "1,203" in text
+    assert f"AED {_short(cleaned.df['revenue'].sum())}" in text and "1,203" in text   # key-figure tiles
     assert "Check Oman" in text and "ideas, not advice" in text and llm.active().name in text
-    assert "file rows 165, 737, 759" in text       # problems a person must decide about
+    assert "165, 737, 759" in text                 # problems a person must decide about
+
+
+def test_report_layout(tmp_path, ai_says):
+    """Page 1 says what needs attention; findings are numbered figures; AI text has its evidence in the appendix."""
+    ai_says({"insights": [{"finding": "F1", "heading": "Growth came from more orders",
+                           "text": "Revenue rose 26% because there were 27% more orders."}]})
+    table, quality, analysis, cleaned = load("sales_orders.csv")
+    story = with_ai(readable(analysis, quality), "")
+    path = report.write_report(table, quality, analysis, cleaned, build_charts(quality, analysis, cleaned), story,
+                               tmp_path / "r.docx")
+    text = words(path)
+    assert "Needs attention" in text and "Oman" in text.split("Needs attention")[1].split("Key findings")[0]
+    assert "Figure 1." in text and "Figure 2." in text
+    assert "The evidence behind each explanation" in text and "Growth came from more orders" in text
+    assert "Orders with no problem" in text and "Please check these" in text and "Handled automatically" in text
+    footer = "".join(p.text for p in Document(str(path)).sections[0].footer.paragraphs)
+    assert "Sales orders: management report" in footer
+
+
+def test_plain_english_wording():
+    _, quality, analysis, _ = load("sales_orders.csv")
+    titles = " | ".join(f.title for f in readable(analysis, quality))
+    assert "goes with" not in titles and "depends on" not in titles and "row(s)" not in titles
+    _, quality, analysis, _ = load("targets_2025.xlsx")
+    titles = [f.title for f in analysis.findings]
+    assert "UAE rises 79% from Q1 to Q4" in titles and not any(".0K" in f.detail for f in analysis.findings)
 
 
 @pytest.mark.parametrize("name", ["sales_orders.csv", "targets_2025.xlsx"])
