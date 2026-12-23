@@ -26,7 +26,7 @@ except FileNotFoundError:
 
 from analyst import llm
 from analyst.ask import answer_question, python_version, sends_data_out
-from analyst.charts import build_charts
+from analyst.charts import build_charts, for_dark
 from analyst.database import Database
 from analyst.eda import analyse_report
 from analyst.export import FILL_LABELS, Fill, cleaned_excel, fill_methods, fill_missing, fillable
@@ -246,7 +246,7 @@ with explore_tab:
     for n, chart in enumerate(charts):
         with st.container(border=True):
             st.markdown(f"**{safe(capital(humanise(chart.title, names, row_noun(report))))}**")
-            st.plotly_chart(chart.figure, theme=None, width="stretch", key=f"chart_{n}", config={"displayModeBar": False})
+            st.plotly_chart(for_dark(chart.figure), theme=None, width="stretch", key=f"chart_{n}", config={"displayModeBar": False})
             with st.expander("Show the numbers"):
                 st.dataframe(chart.table, hide_index=True)
 

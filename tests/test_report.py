@@ -164,3 +164,15 @@ def test_relationship_charts_show_the_findings_numbers():
         facts = chart.finding.facts
         assert bars.iloc[0] == pytest.approx(facts["average_at_low_end"], rel=0.01), chart.title
         assert bars.iloc[-1] == pytest.approx(facts["average_at_high_end"], rel=0.01), chart.title
+
+
+def test_dark_charts_keep_the_light_ones_unchanged():
+    """The app shows charts on a dark background; the Word report still gets the light originals."""
+    from analyst.charts import DARK, SURFACE, for_dark
+    _, quality, analysis, cleaned = load("sales_orders.csv")
+    for chart in build_charts(quality, analysis, cleaned):
+        light = chart.figure.to_json()
+        dark = for_dark(chart.figure)
+        assert chart.figure.to_json() == light                        # original untouched
+        assert dark.layout.paper_bgcolor == DARK[SURFACE] and dark.layout.font.color == "#efefef"
+        assert "#257de0" not in dark.to_json().lower()

@@ -6,6 +6,9 @@ gatherUsageStats = false
 maxUploadSize = 50    # MB
 
 [theme]
-# The charts are drawn for a white background.
-base = "light"
-primaryColor = "#257de0"
+# Dark app. Charts are recoloured for it by charts.for_dark(); the Word report keeps light charts.
+base = "dark"
+primaryColor = "#338ced"
+backgroundColor = "#0b0b0b"
+secondaryBackgroundColor = "#191919"
+textColor = "#efefef"

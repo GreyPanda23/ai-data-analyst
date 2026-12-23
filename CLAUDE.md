@@ -32,6 +32,7 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 - App: keep each visitor's file in `st.session_state`, never in `st.cache_data` (shared between visitors). Every AI call must
   be behind `may_send()`. Pass text from data or AI through `safe()` before `st.markdown`.
 - Charts: colours in fixed order from `charts.SERIES`, never two y-axes, always with a table of the numbers.
+  The app is dark (`.streamlit/config.toml`): show charts through `charts.for_dark()`. Word keeps the light originals.
 
 ## Commands
 - Install: `.venv/bin/pip install -r requirements.txt`

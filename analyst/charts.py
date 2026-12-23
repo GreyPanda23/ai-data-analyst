@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+import plotly.io as pio
 from plotly.subplots import make_subplots
 
 from analyst.clean import Cleaned
@@ -19,6 +20,13 @@ from analyst.quality import Report
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 BLUE, GREY = SERIES[0], "#c2c2c2"
 INK, INK_2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
+ON_FILL, ON_YELLOW = "#fefefe", "#0b0b0b"   # labels inside a coloured bar (not SURFACE, so dark mode keeps them light)
+
+# The app has a dark background, so its charts use the same hues stepped for a dark surface. The Word report keeps
+# the light colours above. Grey context bars and the axis share one dark step, as they share #c2c2c2 in light mode.
+DARK = {SURFACE: "#191919", INK: "#efefef", INK_2: "#9c9c9c", GRID: "#303030", AXIS: "#5a5a5a", ON_YELLOW: ON_FILL,
+        **dict(zip(SERIES, ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]))}
+_DARK_PATTERN = re.compile("|".join(re.escape(c) for c in DARK), re.IGNORECASE)
 MAX_BARS = 10
 
 
@@ -40,6 +48,19 @@ def build_charts(report: Report, analysis: Analysis, cleaned: Cleaned | None) ->
 
 def _figure(height: int = 320) -> go.Figure:
     return _style(go.Figure(), height)
+
+
+def for_dark(figure: go.Figure) -> go.Figure:
+    """A copy of a chart recoloured for a dark background. Every colour is swapped in one pass, so a colour that was
+    just swapped in is never swapped again (the light ink and the dark surface are both #191919)."""
+    text = _DARK_PATTERN.sub(lambda m: DARK[m.group(0).lower()], figure.to_json())
+    dark = go.Figure(pio.from_json(text))
+    # Plotly's default template outlines bars in white: invisible on white, a bright edge on dark. Stacked bars set
+    # their own outline (a gap in the surface colour), so only bars without one lose it.
+    for trace in dark.data:
+        if trace.type == "bar" and trace.marker.line.color is None:
+            trace.marker.line.width = 0
+    return dark
 
 
 def _style(figure: go.Figure, height: int) -> go.Figure:
@@ -275,7 +296,7 @@ def _mix(name: str, values: pd.DataFrame, total: pd.Series) -> Chart:
         figure.add_bar(name=_wrap(item, 60), y=[_wrap(p, 14) for p in usable], x=row.values, orientation="h", width=0.35,
                        marker=dict(color=colour, line=dict(color=SURFACE, width=2)),
                        text=[f"{v:.0f}%" if v >= 8 else "" for v in row], textposition="inside", insidetextanchor="middle",
-                       textangle=0, textfont=dict(color="#0b0b0b" if colour == "#f2a600" else "#ffffff"),
+                       textangle=0, textfont=dict(color=ON_YELLOW if colour == "#f2a600" else ON_FILL),
                        hovertemplate="%{y}<br>" + item.replace("%", "%%") + ": %{x:.1f}%<extra></extra>")
     figure.update_layout(barmode="stack", barcornerradius=0, showlegend=True, legend_traceorder="normal")
     figure.update_xaxes(ticksuffix="%", range=[0, 100])
