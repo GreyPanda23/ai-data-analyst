@@ -12,7 +12,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from analyst.clean import Cleaned
-from analyst.eda import KEY_LINES, Analysis, Finding, _is_additive, _short
+from analyst.eda import KEY_LINES, Analysis, Finding, _short
 from analyst.layout import Statement
 from analyst.quality import Report
 
@@ -149,10 +149,11 @@ def _relationship(df: pd.DataFrame, finding) -> Chart:
     """Average of one number at each level of the other."""
     a, b = finding.facts["columns"]
     group = finding.facts["within"]
-    for size, other in ((a, b), (b, a)):
-        pair = df[[size, other] + ([group] if group else [])].dropna()
-        if group and len(pair) and (pair[size] > 0).all() and _is_additive(size):
-            return _relationship_within(pair, size, other, group, finding)
+    if group:
+        # The finding's text ranks rows by a within each group (eda.ends), so the chart does exactly the same
+        pair = df[[a, b, group]].dropna()
+        if len(pair):
+            return _relationship_within(pair, a, b, group, finding)
     x, y = (a, b) if df[a].nunique() <= df[b].nunique() else (b, a)
     if re.search(r"rating|score", x, re.IGNORECASE):
         x, y = y, x   # a rating is a result, so it belongs on the vertical axis

@@ -152,3 +152,15 @@ def test_private_files_get_a_report_without_sending_anything(monkeypatch, tmp_pa
     monkeypatch.setattr(sys, "argv", ["report", str(tmp_path / "private.csv")])
     report.main()
     assert "Nothing was sent" in capsys.readouterr().out and (tmp_path / "private.docx").exists()
+
+
+def test_relationship_charts_show_the_findings_numbers():
+    """The first and last bars must be the averages the sentence quotes (both compare rows within each group)."""
+    _, quality, analysis, cleaned = load("sales_orders.csv")
+    charts = [c for c in build_charts(quality, analysis, cleaned) if c.finding and c.finding.kind == "relationship"]
+    assert len(charts) >= 2
+    for chart in charts:
+        bars = chart.table.iloc[:, 1]
+        facts = chart.finding.facts
+        assert bars.iloc[0] == pytest.approx(facts["average_at_low_end"], rel=0.01), chart.title
+        assert bars.iloc[-1] == pytest.approx(facts["average_at_high_end"], rel=0.01), chart.title
