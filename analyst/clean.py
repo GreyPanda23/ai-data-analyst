@@ -25,6 +25,7 @@ LEFT_OUT = {
     "not_a_number": "Not a number",
     "negative": "Negative where only positive values are expected",
     "over_100_percent": "Percentage above 100",
+    "off_scale": "Above the rating scale",
     "decimal_slip": "Probably a slipped decimal point",
 }
 KEPT = {"repeated_id", "formula", "extreme", "possible_typo", "ambiguous_date"}

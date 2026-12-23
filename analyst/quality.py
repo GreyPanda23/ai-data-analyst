@@ -193,6 +193,23 @@ class _Checker:
             if over.mean() < config.RARE:
                 self.add("over_100_percent", name, "high", present.index[over],
                          f"Above 100%: {_examples(present[over])}.", "Correct them from the source.")
+        self.off_scale(name, present, numbers)
+
+    def off_scale(self, name: str, present: pd.Series, numbers: pd.Series) -> None:
+        """A rating of 9 when the rest of the column is 1 to 5. Only for columns named like a rating, and only when
+        nearly all values fit a common scale, so a 0-100 test score or a count is never judged by a 5-point scale."""
+        if not re.search(r"rating|stars|score|satisfaction", name, re.IGNORECASE):
+            return
+        values = numbers.dropna()
+        for top in (5, 10):
+            inside = values[(values >= 0) & (values <= top)]
+            # the scale must really be in use: mostly inside it, and reaching at least its upper half
+            if len(inside) >= 20 and len(inside) / len(values) >= 1 - config.RARE and inside.max() > top / 2:
+                over = numbers > top
+                self.add("off_scale", name, "high", present.index[over],
+                         f"Above the {0 if inside.min() == 0 else 1} to {top} scale the rest of the column uses: "
+                         f"{_examples(present[over])}.", "Correct them from the source.")
+                return
 
     def spelling(self, name: str, values: pd.Series) -> None:
         """Group spellings that mean the same thing; the most common one is taken as correct."""
@@ -234,7 +251,7 @@ class _Checker:
 
     def numeric_columns(self) -> dict[str, pd.Series]:
         """Number columns, without cells already reported as wrong (so one mistake isn't reported twice)."""
-        wrong = ("negative", "over_100_percent", "decimal_slip")
+        wrong = ("negative", "over_100_percent", "off_scale", "decimal_slip")
         skip = {(i.column, r) for i in self.issues if i.check in wrong for r in i.rows}
         return {n: c.values.mask([(n, r) in skip for r in c.values.index])
                 for n, c in self.columns.items() if c.kind == "number" and c.values.nunique() > 1}

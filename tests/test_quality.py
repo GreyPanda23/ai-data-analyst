@@ -97,3 +97,23 @@ def test_empty_column_and_tiny_tables():
     found, report = issues(a=["x"], b=[None])
     assert found["missing", "b"].severity == "high"
     assert report.score == 0
+
+
+def test_ratings_above_their_scale():
+    ratings = [str(v) for v in [1, 2, 3, 4, 5] * 8] + ["9", "4.5"]
+    found, _ = issues(rating=ratings)
+    assert found[("off_scale", "rating")].rows == [40] and "1 to 5 scale" in found[("off_scale", "rating")].message
+    ten = [str(v) for v in range(1, 11)] * 4 + ["12"]
+    found, _ = issues(score=ten)
+    assert found[("off_scale", "score")].rows == [40] and "to 10 scale" in found[("off_scale", "score")].message
+
+
+@pytest.mark.parametrize("name, values", [
+    ("score", [str(v) for v in range(0, 101, 3)]),          # a 0-100 test score: no 5- or 10-point scale
+    ("rating", [str(v) for v in [1, 2, 3] * 10]),            # only 1 to 3 used, so no scale can be inferred
+    ("units", [str(v) for v in [1, 2, 3, 4, 5] * 8] + ["9"]),   # not a rating
+    ("rating", [str(v) for v in [1, 2, 3, 4, 5] * 3] + ["9"]),  # too few values to be sure
+])
+def test_no_scale_alarm_without_a_clear_scale(name, values):
+    found, _ = issues(**{name: values})
+    assert ("off_scale", name) not in found

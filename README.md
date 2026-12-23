@@ -80,7 +80,7 @@ It lists every problem with its severity, the row numbers in your file and a sug
 | Duplicates | copied rows, one ID used for two orders |
 | Mixed spellings | `UAE` / `U.A.E.` / `United Arab Emirates`, possible typos |
 | Dates | mixed formats, 30 February, dates in the future, unclear day/month order |
-| Numbers | stored as text, negative, above 100%, slipped decimal points, unusually large |
+| Numbers | stored as text, negative, above 100%, ratings above their scale (a 9 when the rest are 1–5), slipped decimal points, unusually large |
 | Broken rules | finds that revenue = units × price × (1 − discount) by itself, then lists rows that don't fit |
 
 **How well does it work?** `scripts/evaluate_quality.py` plants 15 kinds of problem (332 rows) in generated data.
