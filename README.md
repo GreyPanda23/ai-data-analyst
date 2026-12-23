@@ -104,6 +104,13 @@ It prints the findings and writes an interactive HTML report to `reports/` (git-
 - **Raw data** (one row per order, customer or event) is cleaned on a copy first, and every change is logged as
   *fixed* (safe), *left out* (wrong, right value unknown) or *kept* (a person should decide). Then: growth, seasons,
   groups that suddenly changed, relationships, differences between groups, and outliers.
+
+  In the app, **Download the cleaned data (Excel)** gives the cleaned copy with every changed cell coloured
+  (green fixed, red left out, yellow please check), a comment with its original value and the reason, and a *Changes*
+  sheet listing each change as original → new value. You can also **fill in empty cells** per column (median, average,
+  most common value, "Unknown" or a value you type). Filling is a guess, so it's off unless you choose it, it's marked
+  in purple, and it goes into the download only: the analysis, charts and report keep using the real values. ID and
+  date columns can't be filled. 200,000 rows take about 15 seconds.
 - **Report-style sheets** (like a P&L, with a column per year) are read with their headings and totals. Totals are
   checked against their parts. Then: growth, turning points and what each total is made of.
 

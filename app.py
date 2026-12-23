@@ -29,6 +29,7 @@ from analyst.ask import answer_question, python_version, sends_data_out
 from analyst.charts import build_charts
 from analyst.database import Database
 from analyst.eda import analyse_report
+from analyst.export import FILL_LABELS, Fill, cleaned_excel, fill_methods, fill_missing, fillable
 from analyst.insights import (capital, column_label, describe, humanise, readable, row_noun, split_key, with_ai,
                               without_ai)
 from analyst.loader import LoadError, load_table, sheet_names
@@ -94,6 +95,35 @@ def may_send() -> bool:
 def safe(text: str) -> str:
     """Show text from the data or the AI literally. Otherwise a cell could add links or hidden pictures to the page."""
     return re.sub(r"([\\`*_{}\[\]()#+\-.!|~<>$:])", r"\\\1", text)
+
+
+def fill_choices(file: dict, report, cleaned) -> dict[str, Fill]:
+    """Let the visitor choose how to fill each column's empty cells. Off unless chosen; for the download only."""
+    empty, fills = fillable(cleaned), {}
+    if not empty:
+        return fills
+    kinds = {c.name: c.kind for c in report.columns}
+    with st.expander("Fill in empty cells (in the download only)"):
+        st.caption("Filling is a guess, so nothing is filled unless you choose it. Filled cells are purple in the Excel "
+                   "file and listed on its Changes sheet. The analysis, charts and report keep using only the real "
+                   "values. ID and date columns can't be filled: a guessed ID or date is never right.")
+        for column, count in empty.items():
+            left, right = st.columns([2, 3])
+            method = left.selectbox(f"{column}: {count:,} empty", ["leave"] + fill_methods(kinds[column]),
+                                    format_func=lambda m: "Leave empty" if m == "leave" else FILL_LABELS[m],
+                                    key=f"fill_{file['id']}_{column}")
+            if method == "leave":
+                continue
+            fill = Fill(method, right.text_input("Value", key=f"fill_value_{file['id']}_{column}") if method == "value" else "")
+            try:
+                _, done = fill_missing(cleaned, {column: fill})
+            except ValueError as e:
+                right.error(safe(str(e)))
+                continue
+            if done:
+                fills[column] = fill
+                right.caption(safe(done[0].what))
+    return fills
 
 
 # --- Sidebar ------------------------------------------------------------------------
@@ -183,8 +213,19 @@ with quality_tab:
         st.dataframe(pd.DataFrame([{"Action": ACTIONS[c.action], "Column": c.column or "whole rows", "Rows": len(c.rows),
                                     "What": c.what} for c in cleaned.changes]), hide_index=True, width="stretch")
     if cleaned:
-        st.download_button("Download the cleaned data (CSV)", cleaned.df.to_csv(index_label="file_row").encode("utf-8-sig"),
-                           f"{Path(file['name']).stem}_cleaned.csv", "text/csv", on_click="ignore")
+        fills = fill_choices(file, report, cleaned)
+        stem = Path(file["name"]).stem
+        left, right = st.columns(2)
+        # Built only when clicked (a callable), so a big file doesn't slow down every click on the page
+        left.download_button("Download the cleaned data (Excel, changes highlighted)",
+                             lambda t=table, c=cleaned, f=dict(fills): cleaned_excel(t, c, f), f"{stem}_cleaned.xlsx",
+                             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", type="primary",
+                             on_click="ignore", width="stretch")
+        right.download_button("Download as CSV" + (" (without filling, like the analysis)" if fills else ""),
+                              cleaned.df.to_csv(index_label="file_row").encode("utf-8-sig"), f"{stem}_cleaned.csv",
+                              "text/csv", on_click="ignore", width="stretch")
+        st.caption("The Excel file colours every changed cell (green fixed, red left out, yellow please check, purple "
+                   "filled) and lists each change with its original value.")
     with st.expander("See the data" + (" after cleaning" if cleaned else "")):
         st.dataframe(cleaned.df.head(500) if cleaned else report.statement.lines, width="stretch")
 

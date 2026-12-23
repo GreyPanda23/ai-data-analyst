@@ -10,6 +10,8 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 - Never print, log or commit the contents of `.env`.
 - The user's own files live in `data/` (git-ignored). Never commit them. `samples/` is fictional and is committed.
 - Never change the user's data silently: report each problem and every fix applied. An outlier isn't automatically a mistake.
+- Filled-in values (`analyst/export.py`) are opt-in per column, marked, and only in the download. Never feed them into
+  the analysis, charts, SQL or report. Never fill ID or date columns.
 - Target machine: Apple M1, 8 GB RAM.
 - Work one phase at a time. Wait for the user's go-ahead before starting the next.
 

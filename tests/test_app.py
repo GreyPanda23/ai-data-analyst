@@ -149,3 +149,13 @@ def test_cloud_models_appear_only_with_their_key(monkeypatch, keys, shown):
 def test_the_companion_app_is_linked():
     at = start()
     assert any(config.KNOWLEDGE_ASSISTANT_URL in c.value for c in at.sidebar.caption)
+
+
+def test_fill_choices_and_excel_download():
+    at = click(start(), "Sales orders (messy on purpose)")
+    downloads = [b.proto.label for b in at.get("download_button")]
+    assert "Download the cleaned data (Excel, changes highlighted)" in downloads and "Download as CSV" in downloads
+    at.selectbox(key=next(s.key for s in at.selectbox if s.key and s.key.endswith("_rating"))).select("median").run()
+    assert not at.exception
+    assert any("Filled with the median: 4" in c.value.replace("\\", "") for c in at.caption)
+    assert any(b.proto.label.startswith("Download as CSV (without filling") for b in at.get("download_button"))
