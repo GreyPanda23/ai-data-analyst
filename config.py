@@ -7,7 +7,8 @@ BASE_DIR = Path(__file__).parent
 # --- Files ---
 SAMPLES_DIR = BASE_DIR / "samples"    # made-up data, committed to git
 DATA_DIR = BASE_DIR / "data"          # your own files, git-ignored
-SUPPORTED_EXTENSIONS = {".csv", ".xlsx"}
+SUPPORTED_EXTENSIONS = {".csv", ".xlsx", ".py"}
+MAX_PYTHON_BYTES = 5_000_000   # .py files are parsed, never run; a bigger one would be slow to read
 
 # --- Data quality checks ---
 # Cells that mean "missing" although something is typed in them (compared in lower case)

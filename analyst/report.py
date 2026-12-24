@@ -402,9 +402,9 @@ def _spacer(doc) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Write a management report (Word) about a CSV or Excel file")
+    parser = argparse.ArgumentParser(description="Write a management report (Word) about a CSV, Excel or Python file")
     parser.add_argument("path")
-    parser.add_argument("--sheet", help="Excel sheet name (default: the first)")
+    parser.add_argument("--sheet", help="Excel sheet or Python table name (default: the first)")
     parser.add_argument("--measure", help="the main number to analyse (default: chosen from the column names)")
     parser.add_argument("--no-ai", action="store_true", help="use the computed wording only; nothing leaves this computer")
     parser.add_argument("--model", help="part of a model's name, e.g. nemotron or llama")

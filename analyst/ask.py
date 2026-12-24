@@ -187,10 +187,10 @@ def allowed_to_send(path: Path, what: str, yes: bool) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Ask a question about a CSV or Excel file")
+    parser = argparse.ArgumentParser(description="Ask a question about a CSV, Excel or Python file")
     parser.add_argument("path")
     parser.add_argument("question")
-    parser.add_argument("--sheet", help="Excel sheet name (default: the first)")
+    parser.add_argument("--sheet", help="Excel sheet or Python table name (default: the first)")
     parser.add_argument("--model", help="part of a model's name, e.g. nemotron or llama (llama runs on this computer)")
     parser.add_argument("--python", action="store_true", help="also show the analysis as pandas code")
     parser.add_argument("--yes", action="store_true", help="don't ask before sending data to a cloud model")

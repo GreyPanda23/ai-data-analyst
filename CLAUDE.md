@@ -5,7 +5,8 @@ This is a learning project (beginner–intermediate), so keep the code simple an
 
 ## Hard constraints
 - **The LLM never calculates.** Every number comes from pandas or SQL. The LLM writes code and prose from computed facts.
-- **Never run LLM-written Python.** Show it and let the user download it. LLM-written SQL may run, but only read-only, on an in-memory copy.
+- **Never run LLM-written Python, or uploaded .py files.** Uploaded .py is only parsed with `ast` (`analyst/pyfile.py`):
+  never `exec`, `eval`, `import` or `runpy` it. Show LLM-written Python and let the user download it. LLM-written SQL may run, but only read-only, on an in-memory copy.
 - **No paid APIs and no Anthropic API key.** Use free OpenRouter and Groq models (`config.PROVIDERS`); keys are in git-ignored `.env`.
 - Never print, log or commit the contents of `.env`.
 - The user's own files live in `data/` (git-ignored). Never commit them. `samples/` is fictional and is committed.

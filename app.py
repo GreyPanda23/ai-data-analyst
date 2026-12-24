@@ -131,7 +131,8 @@ def fill_choices(file: dict, report, cleaned) -> dict[str, Fill]:
 with st.sidebar:
     st.title("📊 AI Data Analyst")
     upload = st.file_uploader("Your data", type=[e.lstrip(".") for e in sorted(config.SUPPORTED_EXTENSIONS)], key="upload",
-                              help="CSV or Excel (.xlsx), up to 50 MB")
+                              help="CSV, Excel (.xlsx), or a Python file with data typed into it (read, never run). Up to 50 MB; "
+                                   ".py up to 5 MB.")
     if upload and state.get("upload_id") != upload.file_id:
         state.upload_id = upload.file_id
         state.pop("file", None)
@@ -160,7 +161,7 @@ with st.sidebar:
 
 if "file" not in state:
     st.header("Turn a spreadsheet into answers")
-    st.write("Open a CSV or Excel file on the left. You'll get a data-quality check, findings with charts, answers to "
+    st.write("Open a CSV, Excel or Python file on the left. You'll get a data-quality check, findings with charts, answers to "
              "questions in plain English, and a management report in Word.")
     st.info("Checking and charts use no AI. The AI only sees your file if you allow it.", icon="🔒")
     st.stop()
@@ -172,8 +173,9 @@ table, report, analysis, cleaned = file["table"], file["report"], file["analysis
 # --- Header ---------------------------------------------------------------------------
 
 st.header(file["name"])
+part = "Table" if file["name"].lower().endswith(".py") else "Sheet"   # a .py file's tables act like sheets
 if len(file["sheets"]) > 1:
-    chosen = st.selectbox("Sheet", file["sheets"], index=file["sheets"].index(table.sheet), key=f"sheet_{file['id']}")
+    chosen = st.selectbox(part, file["sheets"], index=file["sheets"].index(table.sheet), key=f"sheet_{file['id']}")
     if chosen != table.sheet:
         try:
             open_file(file["name"], file["data"], file["is_sample"], chosen)
@@ -182,7 +184,7 @@ if len(file["sheets"]) > 1:
             st.stop()
         st.rerun()
 if analysis is None:
-    st.info(report.notes[0] + (" Choose another sheet above." if len(file["sheets"]) > 1 else ""))
+    st.info(report.notes[0] + (f" Choose another {part.lower()} above." if len(file["sheets"]) > 1 else ""))
     st.stop()
 
 quality_tab, explore_tab, ask_tab, report_tab = st.tabs(["🧹 Data quality", "📈 Explore", "💬 Ask", "📄 Report"])

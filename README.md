@@ -1,6 +1,6 @@
 # AI Data Analyst
 
-Upload a CSV or Excel file and get a data-quality check, exploratory analysis, charts, answers in
+Upload a CSV, Excel or Python file and get a data-quality check, exploratory analysis, charts, answers in
 plain English (with the SQL and Python behind them) and a management report.
 
 **Live app:** https://ai-data-analyst-b5xopjcjsmtqpydyrdtdes.streamlit.app/ (hosted on Streamlit Community Cloud; try it with the built-in sample data)
@@ -220,6 +220,11 @@ invite shares your free OpenRouter and Groq limits. The local Llama model isn't 
 ## Known limits
 
 - Excel files must be `.xlsx`, with one table per sheet. Formulas are read as their last saved values.
+- **Python files (`.py`) are read, never run** (`analyst/pyfile.py`). Only data typed into the file at the top level is
+  seen: a dict of lists, a list of dicts, a list of rows, or `pd.DataFrame(...)` of those, with numbers, text, None and
+  `date(2025, 1, 31)`. Each table can be picked like a sheet, and row numbers are the file's line numbers. Anything the
+  code calculates, downloads or reads from another file can't be seen: run the code yourself, save the result with
+  `df.to_csv("data.csv", index=False)` and open the CSV. Up to 5 MB.
 - The checks know common kinds of problem. Expect real files to contain some they miss.
 - Free AI models can be slow or busy. If the chosen one is, the app tries the other cloud models (OpenRouter's and,
   with a key, Groq's) and shows which one answered. At peak times all of them can be busy.

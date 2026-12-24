@@ -159,3 +159,11 @@ def test_fill_choices_and_excel_download():
     assert not at.exception
     assert any("Filled with the median: 4" in c.value.replace("\\", "") for c in at.caption)
     assert any(b.proto.label.startswith("Download as CSV (without filling") for b in at.get("download_button"))
+
+
+def test_a_python_file_opens_and_its_tables_can_be_chosen():
+    rows = ",\n".join(f'    {{"item": "I{i}", "kind": "{"ab"[i % 2]}", "amount": {10 + i}}}' for i in range(40))
+    code = f"items = [\n{rows},\n]\nprices = {{'kind': ['a', 'b', 'c'], 'price': [1, 2, 3]}}\n".encode()
+    at = upload(start(), code, "data.py")
+    assert not at.error and at.selectbox(key=next(s.key for s in at.selectbox if s.label == "Table")).value == "items"
+    assert any("without running it" in c.value for c in at.caption)

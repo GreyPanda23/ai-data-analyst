@@ -18,6 +18,7 @@ import pandas as pd
 from openpyxl import load_workbook
 
 import config
+from analyst.pyfile import PyTable, find_tables
 
 TOTAL_ROW = re.compile(r"(grand |sub[ -]?)?totals?:?", re.IGNORECASE)
 HEADER_SEARCH_ROWS = 20
@@ -37,8 +38,10 @@ class Table:
 
 
 def sheet_names(path: str | Path) -> list[str]:
-    """Sheet names of an Excel file, or [] for a CSV."""
+    """Sheet names of an Excel file, table names of a Python file, or [] for a CSV."""
     path = Path(path)
+    if path.suffix.lower() == ".py":
+        return [t.name for t in _python_tables(path)[0]]
     if path.suffix.lower() != ".xlsx":
         return []
     book = _open_workbook(path)
@@ -49,7 +52,7 @@ def sheet_names(path: str | Path) -> list[str]:
 
 
 def load_table(path: str | Path, sheet: str | None = None) -> Table:
-    """Load a CSV file, or one sheet of an Excel file (the first sheet by default)."""
+    """Load a CSV file, one sheet of an Excel file, or one table typed into a Python file (the first by default)."""
     path = Path(path)
     if not path.exists():
         raise LoadError(f"File not found: {path}")
@@ -60,6 +63,9 @@ def load_table(path: str | Path, sheet: str | None = None) -> Table:
         raise LoadError(f"Can't read {suffix or 'this kind of'} files. Use: "
                         f"{', '.join(sorted(config.SUPPORTED_EXTENSIONS))}")
     notes: list[str] = []
+    if suffix == ".py":
+        sheet, rows = _read_python(path, sheet, notes)
+        return Table(_to_frame(rows, notes), path.name, sheet, typed=True, notes=notes)
     if suffix == ".csv":
         rows = _read_csv(path, notes)
     else:
@@ -86,6 +92,40 @@ def _read_csv(path: Path, notes: list[str]) -> list[tuple[int, list]]:
         return [(reader.line_num, row) for row in reader]
     except csv.Error as e:
         raise LoadError(f"{path.name} isn't a readable CSV file: {e}") from None
+
+
+def _python_tables(path: Path) -> tuple[list[PyTable], list[str]]:
+    raw = path.read_bytes()
+    try:
+        return find_tables(raw.decode("utf-8-sig"))
+    except UnicodeDecodeError:
+        raise LoadError(f"{path.name} isn't a UTF-8 text file.") from None
+    except ValueError as e:
+        raise LoadError(f"{path.name}: {e}") from None
+
+
+def _read_python(path: Path, name: str | None, notes: list[str]) -> tuple[str, list[tuple[int, list]]]:
+    """Read a table typed into a .py file. The file is parsed, never run (see analyst/pyfile.py)."""
+    tables, skipped = _python_tables(path)
+    if not tables:
+        raise LoadError("No table typed into this Python file was found. It can only be read, not run, so data the "
+                        "code calculates or loads isn't visible. Run it yourself, save the result with "
+                        "df.to_csv('data.csv', index=False), and open the CSV instead.")
+    names = [t.name for t in tables]
+    if name is None:
+        name = names[0]
+        if len(names) > 1:
+            notes.append(f"Read the table '{name}'. Other tables in the file: {', '.join(names[1:])}.")
+    if name not in names:
+        raise LoadError(f"No table called '{name}'. Tables: {', '.join(names)}")
+    table = tables[names.index(name)]
+    notes.append("Read from the Python file without running it." + (
+        " Row numbers are line numbers in the file." if table.numbered_by_line else
+        " Row numbers count the entries from 1, because several are on one line."))
+    if skipped:
+        notes.append(f"Not readable without running the code, so left out: {', '.join(skipped[:8])}"
+                     f"{' and more' if len(skipped) > 8 else ''}.")
+    return name, table.rows
 
 
 def _open_workbook(path: Path):
